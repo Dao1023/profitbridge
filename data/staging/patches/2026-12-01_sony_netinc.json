@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "id": "2026-12-01_sony_netinc",
+    "created": "2026-12-01",
+    "field": "netInc",
+    "scope": "SONY (CIK 313838) 5 annual netInc cells only (FY2022-FY2026, ends 2022-03-31..2026-03-31): total net income incl. non-controlling interests -> net income attributable to owners of the parent. revenue / gross / opInc and every quarterly row are frozen; the 6 quarterly rows from 2024-06 to 2025-12 keep the as-disclosed attributable-incl-discontinued value by product decision.",
+    "why": "The five annual rows carried IFRS 'ProfitLoss' (total, incl. NCI) while the rest of the series and the front-end label ('净利润（归母）') are attributable. Product decision 2026-12-01: netInc uses the company-reported attributable bottom line including discontinued operations so the headline matches news/annual reports; the continuing-ops split is documented in company notes and docs/KNOWN_CAVEATS.md §17 instead of being written into the 6 quarterly cells.",
+    "basis_rule": "new = ifrs-full:ProfitLossAttributableToOwnersOfParent for the same period and the same column as the revenue already on disk (FY2023-03 / FY2024-03 come from the FY2024 20-F restated columns; FY2026-03 from the FY2026 20-F continuing-ops presentation but still the attributable, discontinued-inclusive bottom line). NCI = total - attributable; FY2026-03 attributable = continuing ops 1,030,893 + discontinued ops -1,357,758 = -326,865.",
+    "sources_note": "Values verified two ways in tmp-audit-sony2/REPORT.md and against SEC XBRL ifrs-full:ProfitLossAttributableToOwnersOfParent; per-row accn recorded below. old values are bit-identical to the on-disk data/profit.json at baseline main 6132154.",
+    "consumers": "scripts/merge_batches.mjs (full/out-dir rebuild via DEFAULT_PATCH_FILES, applied before reconcile); row_patches refuses to run if the on-disk value is neither old nor new."
+  },
+  "patches": [
+    {
+      "ticker": "SONY",
+      "end": "2022-03-31",
+      "field": "netInc",
+      "old": 888406,
+      "new": 882178,
+      "basis": "attributable-incl-discontinued",
+      "accn": "0001193125-22-183263",
+      "note": "FY2022 20-F R4 ProfitLoss 888,406（Total，含 NCI 6,228）→ ProfitLossAttributableToOwnersOfParent 882,178；当年无终止经营"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2023-03-31",
+      "field": "netInc",
+      "old": 1011773,
+      "new": 1005277,
+      "basis": "attributable-incl-discontinued",
+      "accn": "0001193125-24-167500",
+      "note": "FY2024 20-F R4 重述列 ProfitLoss 1,011,773（Total，含 NCI 6,496）→ 归母 1,005,277；当年无终止经营（与站内重述 revenue 同列）"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2024-03-31",
+      "field": "netInc",
+      "old": 980494,
+      "new": 970573,
+      "basis": "attributable-incl-discontinued",
+      "accn": "0001193125-24-167500",
+      "note": "FY2024 20-F R4 ProfitLoss 980,494（Total，含 NCI 9,921）→ 归母 970,573；当年无终止经营"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2025-03-31",
+      "field": "netInc",
+      "old": 1159887,
+      "new": 1141600,
+      "basis": "attributable-incl-discontinued",
+      "accn": "0001193125-25-143137",
+      "note": "FY2025 20-F R4 ProfitLoss 1,159,887（Total，含 NCI 18,287）→ 归母 1,141,600；当年无终止经营（含 FS 当期口径）"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2026-03-31",
+      "field": "netInc",
+      "old": -302492,
+      "new": -326865,
+      "basis": "attributable-incl-discontinued",
+      "accn": "0001193125-26-274893",
+      "note": "FY2026 20-F R4 ProfitLoss -302,492（Total 且含终止经营，NCI 24,373）→ 归母 -326,865 = 持续经营归母 1,030,893 + 终止经营归母 -1,357,758；SFGI 金融服务转终止经营"
+    }
+  ]
+}

@@ -17018,7 +17018,7 @@
           "revenue": 9921513,
           "gross": 4075709,
           "opInc": 1202339,
-          "netInc": 888406,
+          "netInc": 882178,
           "rd": 618368,
           "sga": 1588473,
           "fxToUsd": 0.0082126,
@@ -17069,7 +17069,7 @@
           "revenue": 10974373,
           "gross": 3799650,
           "opInc": 1302389,
-          "netInc": 1011773,
+          "netInc": 1005277,
           "rd": 735698,
           "sga": 1969170,
           "fxToUsd": 0.0075088,
@@ -17120,7 +17120,7 @@
           "revenue": 13020768,
           "gross": 4931451,
           "opInc": 1208831,
-          "netInc": 980494,
+          "netInc": 970573,
           "rd": 742772,
           "sga": 2156156,
           "fxToUsd": 0.0066143,
@@ -17171,7 +17171,7 @@
           "revenue": 12957064,
           "gross": 4452254,
           "opInc": 1407163,
-          "netInc": 1159887,
+          "netInc": 1141600,
           "rd": 734578,
           "sga": 2256829,
           "fxToUsd": 0.0066925,
@@ -17222,7 +17222,7 @@
           "revenue": 12479620,
           "gross": 3844395,
           "opInc": 1447507,
-          "netInc": -302492,
+          "netInc": -326865,
           "rd": 762027,
           "sga": 2298638,
           "fxToUsd": 0.0062697,
@@ -17257,7 +17257,7 @@
         }
       ],
       "frequency": "mixed",
-      "notes": "SONY: quarterly series (periodType 'q', Q1-Q3 as-disclosed; FY-end quarter not separately reported — annual row covers FY) backfilled from stockanalysis.com quarterly income statements as-reported JPY-M, fetched 2026-10-26, window 2021-09-30..2026-06-30; existing 20-F annual rows kept as periodType 'annual'. mixed 口径：年度与季度为不同期型，禁止跨 periodType 环比/同比（Q4=FY−9M 为推导值不入库）；同期型内比较请用 periodType 过滤. fx: frankfurter per period end (currency-api fallback), fxDate = rate date. FY2025(截至2025-03-31) 四季和 12,034.9B vs 年报 12,957.1B JPY dev 7.12%（soft-pass，如实记录）：stockanalysis 季度口径不含 Financial Services 分部收入，而 20-F/年报为含 FS 总收入——季度与年度收入覆盖范围不同，跨期型比较营业收入必须注意此口径差."
+      "notes": "SONY: quarterly series (periodType 'q', Q1-Q3 as-disclosed; FY-end quarter not separately reported — annual row covers FY) backfilled from stockanalysis.com quarterly income statements as-reported JPY-M, fetched 2026-10-26, window 2021-09-30..2026-06-30; existing 20-F annual rows kept as periodType 'annual'. mixed 口径：年度与季度为不同期型，禁止跨 periodType 环比/同比（Q4=FY−9M 为推导值不入库）；同期型内比较请用 periodType 过滤. fx: frankfurter per period end (currency-api fallback), fxDate = rate date. FY2025(截至2025-03-31) 四季和 12,034.9B vs 年报 12,957.1B JPY dev 7.12%（soft-pass，如实记录）：stockanalysis 季度口径不含 Financial Services 分部收入，而 20-F/年报为含 FS 总收入——季度与年度收入覆盖范围不同，跨期型比较营业收入必须注意此口径差. 口径说明（2026-12-01 修订）：① netInc 自 2024-06 起按公司披露的归母且含终止经营口径（金融服务/SFGI 已转终止经营；FY2026 终止经营归母约 −1,357,758 百万日元，故 FY2026 归母 −326,865 = 持续经营归母 1,030,893 − 1,357,758）；② 2024-06 起 revenue/opInc 为持续经营口径，该期间的净利率与利润桥缺口不可与营收直接对比；③ 2022-03…2026-03 五个年度 netInc 原为含少数股东（Total），本次改为归母：882,178 / 1,005,277 / 970,573 / 1,141,600 / −326,865；2024-06 起六个季度行与其余所有行 netInc 一律保持原披露值不变。"
     },
     "BABA": {
       "name": "Alibaba Group Holding Ltd",
