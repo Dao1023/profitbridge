@@ -1,0 +1,215 @@
+{
+  "_meta": {
+    "id": "2026-12-01_sony_opinc",
+    "created": "2026-12-01",
+    "field": "opInc",
+    "scope": "SONY (CIK 313838) 20 opInc cells: 15 quarterly overrides + 5 annual add-field patches (FY2022-FY2026). Only opInc is touched; revenue/gross are frozen.",
+    "why": "Station quarterly opInc was stockanalysis-normalized (operating profit minus/plus share of equity-method investments a second time); annual FY2022-FY2026 opInc was simply absent. Restore the as-reported SEC values, one basis per row, so revenue and opInc stay on the same basis.",
+    "basis_rule": "A row's opInc must use the SAME basis as the station's revenue for that row: original (FY2022-03, FY2024-03, FY2025-03, 2023-06/09/12, 2021-09/12, 2025-06/09/12, 2026-06), IFRS 17 restated (FY2023-03, 2022-06/09/12), or continuing-ops after Financial Services moved to discontinued operations (2024-06/09/12, FY2026-03). Never substitute the original 6-K value when the station revenue is restated/continuing-ops.",
+    "insert_rule": "The 5 annual rows already carry gross, so add:true inserts opInc immediately after gross (fixed anchor gross -> revenue -> end); the row object is rebuilt, never appended.",
+    "sources_note": "All values come from SEC 20-F R4.htm consolidated statements of income or 6-K three-month consolidated statements of income, as recorded in tmp-audit-sony/fixlist.csv (opInc rows only). Every entry carries accn + basis + a row-level note.",
+    "consumers": "scripts/patch_rows_2026-12-01_sony_opinc.mjs (targeted write) and scripts/merge_batches.mjs (full/out-dir rebuild via DEFAULT_PATCH_FILES, applied before reconcile)."
+  },
+  "patches": [
+    {
+      "ticker": "SONY",
+      "end": "2021-09-30",
+      "field": "opInc",
+      "old": 310138,
+      "new": 318459,
+      "basis": "original",
+      "accn": "0001157523-21-001265",
+      "note": "6-K 3M 列 Operating income 318,459；旧值 = 318,459 − 权益法 8,321（站内把已含权益法的营业利润又减了一次）"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2021-12-31",
+      "field": "opInc",
+      "old": 387506,
+      "new": 465183,
+      "basis": "original",
+      "accn": "0001157523-22-000132",
+      "note": "6-K 3M 列 Operating income 465,183；旧值 387,506 属 stockanalysis 数据事故，差额 77,677 中 70,960 为 other operating income、7,475 为权益法"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2022-06-30",
+      "field": "opInc",
+      "old": 359588,
+      "new": 364865,
+      "basis": "restated-ifrs17",
+      "accn": "0001157523-23-001290",
+      "note": "站内 revenue 2,229,760 为 IFRS 17 重述值 → 必须配重述 OI 364,865（6-K 上年同期 Restated 列）；原报 306,963 属另一口径，禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2022-09-30",
+      "field": "opInc",
+      "old": 363473,
+      "new": 369403,
+      "basis": "restated-ifrs17",
+      "accn": "0001157523-23-001695",
+      "note": "站内 revenue 2,625,464 为 IFRS 17 重述值 → 配重述 OI 369,403（Restated 列）；原报 344,042 禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2022-12-31",
+      "field": "opInc",
+      "old": 414226,
+      "new": 421581,
+      "basis": "restated-ifrs17",
+      "accn": "0001193125-24-034797",
+      "note": "站内 revenue 3,078,304 为 IFRS 17 重述值 → 配重述 OI 421,581（Restated 列）；原报 428,737 禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2023-06-30",
+      "field": "opInc",
+      "old": 248402,
+      "new": 253042,
+      "basis": "original",
+      "accn": "0001157523-23-001290",
+      "note": "6-K 3M 列 Operating income 253,042；旧值 = 253,042 − 权益法 4,640"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2023-09-30",
+      "field": "opInc",
+      "old": 260066,
+      "new": 263009,
+      "basis": "original",
+      "accn": "0001157523-23-001695",
+      "note": "6-K 3M 列 Operating income 263,009；旧值 = 263,009 − 权益法 2,943"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2023-12-31",
+      "field": "opInc",
+      "old": 460017,
+      "new": 463338,
+      "basis": "original",
+      "accn": "0001193125-24-034797",
+      "note": "6-K 3M 列 Operating income 463,338；旧值 = 463,338 − 权益法 3,321"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2024-06-30",
+      "field": "opInc",
+      "old": 247465,
+      "new": 249121,
+      "basis": "restated-discontinued",
+      "accn": "0001104659-25-074877",
+      "note": "站内 revenue 2,565,361 为 Financial Services 转终止经营后的持续经营 Sales → 配持续经营 OI 249,121（上年同期列）；原报含 FS 279,106 禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2024-09-30",
+      "field": "opInc",
+      "old": 392017,
+      "new": 389341,
+      "basis": "restated-discontinued",
+      "accn": "0001104659-25-109515",
+      "note": "站内 revenue 2,971,224 为持续经营 Sales → 配持续经营 OI 389,341（上年同期列）；原报含 FS 455,077 禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2024-12-31",
+      "field": "opInc",
+      "old": 427104,
+      "new": 422969,
+      "basis": "restated-discontinued",
+      "accn": "0001104659-26-010546",
+      "note": "站内 revenue 3,693,394 为持续经营 Sales → 配持续经营 OI 422,969（上年同期列）；原报含 FS 469,331 禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2025-06-30",
+      "field": "opInc",
+      "old": 341666,
+      "new": 339955,
+      "basis": "original",
+      "accn": "0001104659-25-074877",
+      "note": "6-K Continuing operations 3M 列 Operating income 339,955；旧值 = 339,955 + 权益法 1,711（符号反）"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2025-09-30",
+      "field": "opInc",
+      "old": 462103,
+      "new": 428974,
+      "basis": "original",
+      "accn": "0001104659-25-109515",
+      "note": "6-K Continuing operations 3M 列 Operating income 428,974；旧值 462,103 比申报高 33,129，方向与权益法(−1,647)相反，属 stockanalysis 数据事故"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2025-12-31",
+      "field": "opInc",
+      "old": 510104,
+      "new": 515041,
+      "basis": "original",
+      "accn": "0001104659-26-010546",
+      "note": "6-K Continuing operations 3M 列 Operating income 515,041；旧值 = 515,041 − 4,937（权益法符号处理不一致）"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2026-06-30",
+      "field": "opInc",
+      "old": 474493,
+      "new": 476499,
+      "basis": "original",
+      "accn": "0001104659-26-088915",
+      "note": "6-K Continuing operations 3M 列 Operating income 476,499（同日另一份 6-K 0001104659-26-088922 只有封面，财务表在此件）"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2022-03-31",
+      "field": "opInc",
+      "add": true,
+      "value": 1202339,
+      "basis": "original",
+      "accn": "0001193125-22-183263",
+      "note": "FY2022 首个 IFRS 年度，20-F R4 Operating income 1,202,339（含 FS）；站内 revenue 9,921,513 同口径，opInc 原缺失"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2023-03-31",
+      "field": "opInc",
+      "add": true,
+      "value": 1302389,
+      "basis": "restated",
+      "accn": "0001193125-24-167500",
+      "note": "IFRS 17 重述值 1,302,389（FY2024 20-F 的 2023 列），配站内 revenue 10,974,373 与 netInc 1,011,773；原报 1,208,206 配 11,539,837，禁用"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2024-03-31",
+      "field": "opInc",
+      "add": true,
+      "value": 1208831,
+      "basis": "original",
+      "accn": "0001193125-24-167500",
+      "note": "20-F R4 Operating income 1,208,831（含 FS），配站内 revenue 13,020,768；该行 2026 年才被重述为 11,260,037/1,035,255，本次不采用重述口径"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2025-03-31",
+      "field": "opInc",
+      "add": true,
+      "value": 1407163,
+      "basis": "original",
+      "accn": "0001193125-25-143137",
+      "note": "20-F R4 Operating income 1,407,163（含 FS），配站内 revenue 12,957,064；opInc 原缺失"
+    },
+    {
+      "ticker": "SONY",
+      "end": "2026-03-31",
+      "field": "opInc",
+      "add": true,
+      "value": 1447507,
+      "basis": "original",
+      "accn": "0001193125-26-274893",
+      "note": "20-F R4 Operating income 1,447,507，为 Financial Services 列作终止经营后的持续经营口径；配站内 revenue 12,479,620；opInc 原缺失"
+    }
+  ]
+}

@@ -43,6 +43,7 @@ export const DEFAULT_PATCH_FILES = [
   'data/staging/patches/2026-11-26_li.json',
   'data/staging/patches/2026-11-26_opinc.json',
   'data/staging/patches/2026-11-26_opinc_wave3.json',
+  'data/staging/patches/2026-12-01_sony_opinc.json',
 ];
 
 /** Load + validate a patch file. Accepts bare array or {_meta, patches:[...]}. */
