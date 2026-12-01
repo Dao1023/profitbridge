@@ -31,7 +31,10 @@ const TAGS = {
   gross: ['GrossProfit'],
   cost: ['CostOfRevenue', 'CostOfRevenues', 'CostOfSales', 'CostOfGoodsAndServicesSold'],
   opInc: ['OperatingIncomeLoss'],
-  netInc: ['NetIncomeLoss', 'ProfitLoss'],
+  // netInc 不在这张「标签并集」表里：它需要按期末做优先级解析（us-gaap 归母 → IFRS 归母 →
+  // IFRS Total − 少数股东），见下方 collectNetInc()。历史教训：旧版把 us-gaap 的 `ProfitLoss`
+  // 与 ifrs-full 的 `ProfitLoss` 混在同一并集，两者都是「含少数股东的总利润」，IFRS 申报人因此
+  // 整体多算一个 NCI（SONY/TME/TSM/DIDIY，2026-12-01 审计）。
   rd: ['ResearchAndDevelopmentExpense', 'TechnologyAndContentExpense'],
   sga: ['SellingGeneralAndAdministrativeExpense'],
   tax: ['IncomeTaxExpenseBenefit', 'IncomeTaxExpense'],
@@ -44,7 +47,8 @@ const IFRS_TAGS = {
   gross: ['GrossProfit'],
   cost: ['CostOfSales'],
   opInc: ['OperatingIncomeLoss'],
-  netInc: ['ProfitLoss'],
+  // 同样没有 netInc：IFRS 用 ifrs-full:ProfitLossAttributableToOwnersOfParent（归母），
+  // 缺失该概念时才用 ProfitLoss − ProfitLossAttributableToNoncontrollingInterests 派生。
   rd: ['ResearchAndDevelopmentExpense'],
   sga: ['SellingGeneralAndAdministrativeExpense'],
   tax: ['IncomeTaxExpense'],
@@ -75,8 +79,10 @@ const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
 
 // For one XBRL tag: map of period-end → best fact, split into quarterly (85–100d) and
 // annual (330–400d, 10-K full-year periods used for Q4 derivation).
-function collectTag(facts, tag, cur) {
-  const units = ['us-gaap', 'ifrs-full'].flatMap(tax => {
+// `taxonomies` defaults to both; netInc passes a single taxonomy because US GAAP and IFRS tag the
+// same concept names with different meaning (us-gaap ProfitLoss = total, ifrs-full ProfitLoss = total).
+function collectTag(facts, tag, cur, taxonomies = ['us-gaap', 'ifrs-full']) {
+  const units = taxonomies.flatMap(tax => {
     const node = facts?.facts?.[tax]?.[tag];
     return node?.units && Array.isArray(node.units[cur]) ? [node.units[cur]] : [];
   }).flat();
@@ -117,6 +123,51 @@ function collectMetric(facts, tagList, cur) {
     for (const [end, f] of c.q) if (!out.q.has(end)) out.q.set(end, f.val);
     for (const [end, f] of c.a) if (!out.a.has(end)) out.a.set(end, f.val);
   }
+  return out.used.length ? out : null;
+}
+
+// Net income resolution — the station column is 归母 (net income attributable to owners of the
+// parent), so per period end the first available source wins, in this order:
+//   1. us-gaap:NetIncomeLoss — SEC's own label is "Net Income (Loss) Attributable to Parent", i.e.
+//      already 归母. This is the US GAAP branch and is intentionally unchanged.
+//   2. ifrs-full:ProfitLossAttributableToOwnersOfParent — the IFRS 归母 bottom line
+//      (includes discontinued operations, same column as the 20-F R4/R2 statement).
+//   3. ifrs-full:ProfitLoss − ifrs-full:ProfitLossAttributableToNoncontrollingInterests — derived
+//      归母 for a period that only tags the year's total plus NCI (no attributable fact).
+//   4. us-gaap:ProfitLoss — TOTAL incl. NCI, kept only as an absolute last resort for a filer that
+//      never tags NetIncomeLoss; it must never outrank 2/3 (that was the 2026-12-01 root cause).
+// `used` records which sources actually contributed, for the fetch log / spot checks.
+function collectNetInc(facts, cur) {
+  const out = { q: new Map(), a: new Map(), used: [] };
+  const valMap = (tax, tag) => {
+    const c = collectTag(facts, tag, cur, [tax]);
+    if (!c) return null;
+    const m = { q: new Map(), a: new Map() };
+    for (const [end, f] of c.q) m.q.set(end, f.val);
+    for (const [end, f] of c.a) m.a.set(end, f.val);
+    return m;
+  };
+  const merge = (m, label) => {
+    if (!m) return;
+    let hit = 0;
+    for (const s of ['q', 'a']) for (const [end, v] of m[s]) if (!out[s].has(end)) { out[s].set(end, v); hit++; }
+    if (hit) out.used.push(label);
+  };
+  merge(valMap('us-gaap', 'NetIncomeLoss'), 'us-gaap:NetIncomeLoss');
+  merge(valMap('ifrs-full', 'ProfitLossAttributableToOwnersOfParent'), 'ifrs-full:ProfitLossAttributableToOwnersOfParent');
+  const total = valMap('ifrs-full', 'ProfitLoss');
+  const nci = valMap('ifrs-full', 'ProfitLossAttributableToNoncontrollingInterests');
+  if (total) {
+    const derived = { q: new Map(), a: new Map() };
+    for (const s of ['q', 'a']) {
+      for (const [end, v] of total[s]) {
+        if (out[s].has(end) || !nci || !nci[s].has(end)) continue;
+        derived[s].set(end, v - nci[s].get(end));
+      }
+    }
+    merge(derived, 'derived:ifrs-full ProfitLoss − ProfitLossAttributableToNoncontrollingInterests');
+  }
+  merge(valMap('us-gaap', 'ProfitLoss'), 'us-gaap:ProfitLoss (total incl. NCI, last resort)');
   return out.used.length ? out : null;
 }
 
@@ -161,9 +212,15 @@ async function fetchCompany(c) {
   for (const [key, tags] of Object.entries(TAGS)) {
     const tagList = [...tags, ...(IFRS_TAGS[key] || [])];
     picked[key] = collectMetric(facts, tagList, cur);
-    if (!picked[key] && (key === 'revenue' || key === 'netInc')) {
+    if (!picked[key] && key === 'revenue') {
       failures.push({ ticker: c.ticker, kind: 'metric-missing', reason: `no XBRL facts for ${key} (tags: ${tags.join(', ')})` });
     }
+  }
+  // netInc 单独解析（归母口径，见 collectNetInc）：不能和其它 metric 一起做标签并集，
+  // 因为 us-gaap:NetIncomeLoss（归母）与 ifrs-full:ProfitLoss（含少数股东）同名字段语义不同。
+  picked.netInc = collectNetInc(facts, cur);
+  if (!picked.netInc) {
+    failures.push({ ticker: c.ticker, kind: 'metric-missing', reason: 'no XBRL facts for netInc (tried us-gaap:NetIncomeLoss, ifrs-full:ProfitLossAttributableToOwnersOfParent, derived ifrs-full ProfitLoss − ProfitLossAttributableToNoncontrollingInterests)' });
   }
   if (!picked.revenue || !picked.netInc) return { ticker: c.ticker, cik: c.cik, name: entityName, status: 'skipped', reason: 'missing revenue/net income XBRL data', failures };
 

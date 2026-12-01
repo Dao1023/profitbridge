@@ -153,6 +153,65 @@ for (const p of sonyNetIncPatch.patches) {
     `patch ${p.end} maps ${p.old} -> ${p.new} (locked value ${SONY_FY[p.end]})`);
 }
 
+// ---- F2. TME 9 + DIDIY 2 annual netInc = attributable to owners (2026-12-01) ----
+// Same root cause as SONY: these annual rows held ifrs-full:ProfitLoss (total, incl. NCI). The gap
+// per cell is exactly that year's non-controlling interest. DIDIY 2022/2023 stay at the US GAAP
+// attributable values (basis change to IFRS would be a different, product-deferred decision) and
+// TSM's four 0.05-0.09% rows are deliberately untouched. See KNOWN_CAVEATS §18.
+const TME_FY = {
+  '2016-12-31': 82, '2017-12-31': 1326, '2019-12-31': 3982, '2020-12-31': 4155,
+  '2021-12-31': 3029, '2022-12-31': 3677, '2023-12-31': 4920, '2024-12-31': 6644,
+  '2025-12-31': 11056,
+};
+const DIDIY_FY = { '2024-12-31': 1258.329, '2025-12-31': 992.647 };
+const DIDIY_USGAAP_FROZEN = { '2022-12-31': -23783.3, '2023-12-31': 493.5 };
+const TSM_FROZEN = { '2020-12-31': 511008, '2021-12-31': 592880.6, '2023-12-31': 851027.7, '2024-12-31': 1157523.9 };
+for (const [end, v] of Object.entries(TME_FY)) {
+  const hit = P.companies.TME.quarters.filter(q => q.end === end);
+  ok(hit.length === 1, `TME ${end} has exactly one row (got ${hit.length})`);
+  ok(hit[0] && hit[0].netInc === v, `TME ${end} netInc = ${v} attributable (got ${hit[0] && hit[0].netInc})`);
+}
+for (const [end, v] of Object.entries(DIDIY_FY)) {
+  const q = P.companies.DIDIY.quarters.find(x => x.end === end);
+  ok(q && q.netInc === v, `DIDIY ${end} netInc = ${v} IFRS attributable (got ${q && q.netInc})`);
+}
+for (const [end, v] of Object.entries(DIDIY_USGAAP_FROZEN)) {
+  const q = P.companies.DIDIY.quarters.find(x => x.end === end);
+  ok(q && q.netInc === v, `DIDIY ${end} netInc stays US GAAP attributable ${v} (got ${q && q.netInc})`);
+}
+for (const [end, v] of Object.entries(TSM_FROZEN)) {
+  const q = P.companies.TSM.quarters.find(x => x.end === end);
+  ok(q && q.netInc === v, `TSM ${end} netInc untouched ${v} (got ${q && q.netInc})`);
+}
+ok(String(P.companies.TME.notes || '').includes('netInc 口径（2026-12-01）')
+  && String(P.companies.TME.notes || '').includes('归母'),
+  'TME notes document the attributable basis');
+ok(String(P.companies.DIDIY.notes || '').includes('IFRS 1 首次采用')
+  && String(P.companies.DIDIY.notes || '').includes('-11,720.334')
+  && String(P.companies.DIDIY.notes || '').includes('跨准则不可直接比较'),
+  'DIDIY notes document US GAAP 2022/23 vs IFRS 2024/25 + the deferred IFRS restatement values');
+const parentPatch = loadPatches(ROOT, 'data/staging/patches/2026-12-01_netinc_parent.json');
+ok(parentPatch.patches.length === 11
+  && parentPatch.patches.every(p => (p.ticker === 'TME' || p.ticker === 'DIDIY') && p.field === 'netInc'),
+  'netInc parent patch file: exactly 11 TME/DIDIY netInc patches');
+const parentReplay = applyRowPatches(JSON.parse(JSON.stringify(P)), parentPatch.patches, { label: 'verify_netinc_parent' });
+ok(parentReplay.applied.length === 0 && parentReplay.already.length === 11,
+  `netInc parent patch re-application is a no-op (applied ${parentReplay.applied.length}, already ${parentReplay.already.length})`);
+for (const p of parentPatch.patches) {
+  const locked = p.ticker === 'TME' ? TME_FY[p.end] : DIDIY_FY[p.end];
+  ok(locked === p.new && p.old !== p.new && typeof p.accn === 'string',
+    `patch ${p.ticker} ${p.end} maps ${p.old} -> ${p.new} (locked ${locked})`);
+}
+
+// ---- F3. root cause stays fixed in the fetcher: netInc is no longer a taxonomy-blind union ----
+const FETCH_SRC = fs.readFileSync(new URL('../scripts/fetch_profit.mjs', import.meta.url), 'utf8');
+ok(!/netInc\s*:\s*\[/.test(FETCH_SRC.slice(FETCH_SRC.indexOf('const TAGS'), FETCH_SRC.indexOf('const DERIVED_KEYS'))),
+  'fetch_profit.mjs: netInc removed from the TAGS/IFRS_TAGS unions');
+ok(FETCH_SRC.includes('function collectNetInc(')
+  && FETCH_SRC.includes('ProfitLossAttributableToOwnersOfParent')
+  && FETCH_SRC.includes('ProfitLossAttributableToNoncontrollingInterests'),
+  'fetch_profit.mjs: collectNetInc() resolves the IFRS attributable concept (with NCI fallback)');
+
 // ---- G. mirror is a deep-equal copy (the patch writer keeps data/profit.json.js in sync) ----
 ok(JSON.stringify(JSON.parse(MIRROR)) === JSON.stringify(P), 'data/profit.json.js mirror deep-equals data/profit.json');
 

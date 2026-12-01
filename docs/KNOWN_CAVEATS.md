@@ -578,6 +578,79 @@ FY2026 一行是「Total → 归母」：Total −302,492 = 归母 −326,865 + 
 
 ---
 
+## 十八、netInc 归母口径：US GAAP 天然归母、IFRS 默认含少数股东（2026-12-01）
+
+`netInc` 在站内的含义是**归母净利润**（net income attributable to owners of the parent）。两种准则的
+bottom line 概念名不同，这是 2026-12-01 审计发现的唯一系统性口径错误来源：
+
+| 准则 | 概念 | 语义 | 是否归母 |
+| --- | --- | --- | --- |
+| US GAAP | `us-gaap:NetIncomeLoss` | SEC 官方标签即 "Net Income (Loss) Attributable to Parent" | **是**（无需转换） |
+| US GAAP | `us-gaap:ProfitLoss` | 合并利润（Total） | 否（含 NCI） |
+| IFRS | `ifrs-full:ProfitLoss` | 本年利润（Total） | 否（含 NCI） |
+| IFRS | `ifrs-full:ProfitLossAttributableToOwnersOfParent` | 归母（含终止经营） | **是** |
+| IFRS | `ifrs-full:ProfitLoss − ProfitLossAttributableToNoncontrollingInterests` | 归母派生值 | 是（缺失上面那条时用） |
+
+**根因**：`scripts/fetch_profit.mjs` 旧版把 `us-gaap`/`ifrs-full` 两套 taxonomy 的同名概念放进**同一个标签并集**
+（`TAGS.netInc = ['NetIncomeLoss','ProfitLoss']`、`IFRS_TAGS.netInc = ['ProfitLoss']`），IFRS 申报人于是一律取到
+`ifrs-full:ProfitLoss`（Total），整体多算了少数股东损益。
+
+**修复**（`fix(fetch)` 提交，只改取数逻辑，不重跑抓取覆盖既有数据）：`netInc` 从两张并集表里移出，改由新的
+`collectNetInc()` 按期末单独解析，优先级 1) `us-gaap:NetIncomeLoss` → 2) `ifrs-full:ProfitLossAttributableToOwnersOfParent`
+→ 3) `ifrs-full ProfitLoss − ProfitLossAttributableToNoncontrollingInterests` → 4) `us-gaap:ProfitLoss`（仅最后兜底）。
+`collectTag()` 新增 taxonomy 参数，保证 `us-gaap:ProfitLoss` 与 `ifrs-full:ProfitLoss` 不会再被混为一谈。
+用修复后的逻辑对 TME 实跑（`ONLY=TME`，annual）得到 2016–2024 九格 82 / 1326 / 1833 / 3982 / 4155 / 3029 / 3677 / 4920 / 6644，
+与下表逐位一致（2018 行 1,833 为 SEC XBRL 现值，站内 1,832 本批未动，见下）。
+
+**全站 4 家 IFRS 申报人处置**（审计见 `tmp-audit-netinc/REPORT.md` 与 `tmp-audit-didiy/REPORT.md`）：
+
+| 申报人 | 处置 | 说明 |
+| --- | --- | --- |
+| SONY | 已修（2026-12-01，5 格） | 见第十七节 7） |
+| TME | 本批修（9 格） | 见下表 |
+| DIDIY | 本批修（2024/2025 两格） | 2022/2023 为 US GAAP 归母，刻意不动，见下 |
+| TSM | 4 行**未改** | `ifrs-full:ProfitLoss` vs attributable 差 0.05–0.09%（2020 +0.05% / 2021 +0.09% / 2023 −0.08% / 2024 −0.07%），量级在展示精度内，且改动会牵动 TWD/USD 双币行，本批不动 |
+
+**审计结论**：52 家 SEC 申报人、2,219 行站内数据，其中 **1,906 行完成比对**（1,904 行 XBRL 匹配 + 2 行 20-F 人工补值），
+分类为 **19 行 `total_vs_parent`**（=总利润与归母不等，即 NCI 非零）与 **0 行 `other`**。19 行分布：
+SONY 5 + TME 9 + TSM 4 + DIDIY 2024 1；其中 SONY 5 格已于 2026-12-01 修正、TSM 4 格按上表不动。
+
+**本批 11 格（CNY-M，old = 含少数股东 Total → new = 归母）**：
+
+| ticker | end | 旧值 | 新值 | 差额（=少数股东损益） | accn |
+| --- | --- | --- | --- | --- | --- |
+| TME | 2016-12-31 | 85 | **82** | 3 | `0001564590-19-012066` |
+| TME | 2017-12-31 | 1,319 | **1,326** | −7 | `0001564590-19-012066` |
+| TME | 2019-12-31 | 3,977 | **3,982** | −5 | `0001564590-20-012674` |
+| TME | 2020-12-31 | 4,176 | **4,155** | 21 | `0001193125-21-111096` |
+| TME | 2021-12-31 | 3,215 | **3,029** | 186 | `0001193125-22-120210` |
+| TME | 2022-12-31 | 3,839 | **3,677** | 162 | `0000950170-23-014459` |
+| TME | 2023-12-31 | 5,220 | **4,920** | 300 | `0000950170-24-045593` |
+| TME | 2024-12-31 | 7,109 | **6,644** | 465 | `0000950170-25-056949` |
+| TME | 2025-12-31 | 11,353 | **11,056** | 297 | `0001193125-26-160257` |
+| DIDIY | 2024-12-31 | 1,274.8 | **1,258.329** | 16.459 | `0001410578-25-000806` |
+| DIDIY | 2025-12-31 | 1,005.2 | **992.647** | 12.509 | `0001104659-26-042350` |
+
+FY2016/FY2017 的归母值取自 FY2018 20-F 的比较列（公司 2018 年上市，无更早的 20-F）；TME FY2025 与 DIDIY FY2025
+在 SEC XBRL 中暂无事实，取当年 20-F 利润表原文。patch 文件 `data/staging/patches/2026-12-01_netinc_parent.json`
+（字段白名单只有 `netInc`，应用前校验磁盘旧值逐位相等，`old − new === nci` 带 0.1 展示容差），
+写入器 `scripts/patch_rows_2026-12-01_netinc_parent.mjs`，`DEFAULT_PATCH_FILES` 中排在 `2026-12-01_sony_netinc.json` 之后。
+
+**刻意不动的相邻格**：
+
+- **DIDIY 2022-12-31（−23,783.3）/ 2023-12-31（493.5）**：是当年 **US GAAP 归母**原值（US GAAP Total −23,782.511 / 535.062，NCI
+  0.810 / 41.550），与同年度 US GAAP 的 `opInc`/`gross` 自洽。公司自 FY2024 起首次采用 **IFRS（IFRS 1 首次采用）**，
+  重述后的 IFRS 合并 Total 为 −11,742.898 / −4,752.429、归母 −11,720.334 / −4,793.564。改这两格属**申报基准切换**
+  （差异主因：子公司优先股公允价值变动、投资净收益等，见 FY2024 20-F Note 40 桥），产品决定本批不做，只在
+  `companies.DIDIY.notes` 登记；因此 DIDIY 的 `opInc`/`gross` 在 2022/2023 为 US GAAP、2024/2025 为 IFRS，**跨准则不可直接比较**。
+- **TME 2018-12-31（站内 1,832）**：本批未核。SEC XBRL 的 attributable 现值为 1,833，差 1 百万（四舍五入/原报口径），不动。
+- **TSM 4 行**：见上表，差 0.05–0.09%，不动。
+
+**验证**：`tests/verify_historical_netinc.mjs` 锁定这 11 格 + 两家 notes 关键字；全量重建 `node scripts/merge_batches.mjs`
+经 patch 层复现同样 11 格（93 家 / 3,789 期 / `updated` 2026-12-01），镜像 deepEqual，`--out-dir` 与磁盘 CRLF 归一后逐字节相等。
+
+---
+
 ## 修订记录
 
 - **2026-11-20**：复核修正 00992.HK（4.07× → annual ratio 1.00000，旧结论为比较口径错误）；BILI 移入第五节（20/20 残差 0）；NESN.SW / MC.PA 修复后移入第五节；STM「系统性负残差」按 35 期符号分布改为「双向残差（10 负 / 25 正）」；00981 Q3 行数 20→21 并注明差分侧不可站内复算；补充清单 NXPI 7.0%→6.6%、AMD 5.4%→5.3%；opEq/netEq 行号与 netEq 描述更新为 app.js:906-907 现状。
@@ -593,3 +666,4 @@ FY2026 一行是「Total → 归母」：Total −302,492 = 归母 −326,865 + 
 - **2026-12-01（opInc wave3）**：TME 16 季 + 10 个新增年度、BABA 5 季、DIDIY 1 季共 32 格改 as-reported（明细见第十六节 5）–6））；`row_patches` 新增 `addField` 机制承载 10 条年度缺失字段；桥缺口基线重生成 775 期/42 家（batch19 合入后 +3 期 as-reported 残差），精确缺口白名单 25 期 + TME 26 期 opInc-only 白名单。
 - **2026-12-01（SONY opInc）**：新增第十七节（SONY 15 季改值 + 5 个年度新增 opInc，共 20 格）。季度按站内 revenue 的三层口径配平：2021-09~2023-12 为 original/IFRS 17 重述 Total，2024-06/09/12 为金融业务终止经营后的持续经营（249,121/389,341/422,969），明确禁用原报 279,106/455,077/469,331；2022-06 用重述 364,865 而非原报 306,963。年度 5 格用 `add:true` 紧随 `gross` 插入（FY2022–FY2026）。桥缺口基线 775→779 期（+4 SONY 年度，0 消失），门户精确白名单 25→34 期，新增 SONY 20 期 opInc-only 锁定；SONY 不再 pending。
 - **2026-12-01（SONY netInc 归母）**：SONY 5 个年度 `netInc` 由含少数股东（Total）改为归母：888,406→882,178 / 1,011,773→1,005,277 / 980,494→970,573 / 1,159,887→1,141,600 / −302,492→−326,865（patch `data/staging/patches/2026-12-01_sony_netinc.json`，应用前逐位校验旧值）。2024-06 起六个季度行与其余所有行 `netInc` 保持公司原披露值；口径 A（持续经营归母，11 格）未采用，未来切换应改的 6 个季度值为 210,153 / 291,756 / 341,080 / 259,027 / 311,425 / 377,324。`companies.SONY.notes` 与第十七节 7）登记三条口径说明；桥缺口基线不受影响（`netInc` 不参与 gap 计算，779 期 / 42 家零 diff）。
+- **2026-12-01（netInc 归母口径 · TME/DIDIY）**：新增第十八节。TME 9 个年度 + DIDIY 2024/2025 共 11 格 `netInc` 由含少数股东（`ifrs-full:ProfitLoss`）改为归母（`ifrs-full:ProfitLossAttributableToOwnersOfParent`），差额逐格等于少数股东损益：TME 85→82 / 1,319→1,326 / 3,977→3,982 / 4,176→4,155 / 3,215→3,029 / 3,839→3,677 / 5,220→4,920 / 7,109→6,644 / 11,353→11,056，DIDIY 1,274.8→1,258.329 / 1,005.2→992.647（patch `data/staging/patches/2026-12-01_netinc_parent.json`，排在 `2026-12-01_sony_netinc.json` 之后）。同时修根因：`scripts/fetch_profit.mjs` 的 `netInc` 退出标签并集并改由 `collectNetInc()` 按「us-gaap 归母 → IFRS 归母 → IFRS Total − NCI」优先级取数（不重跑抓取）。刻意不动：DIDIY 2022/2023（US GAAP 归母，与同年 US GAAP opInc/gross 自洽）、TSM 4 行（差 0.05–0.09%）、TME 2018。审计结论记入本节：1,906 行比对、19 行 `total_vs_parent`、0 行 `other`。
