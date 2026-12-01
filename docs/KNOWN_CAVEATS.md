@@ -6,7 +6,7 @@
 
 单位说明：数据以申报本位币 `-M`（百万）入库；前端默认按各期末 `fxToUsd` 折算 USD 展示。`opEq` = 营业利润 + 研发 + 销售管理 + 其他经营费用 − 毛利 ≈ 0（见 app.js:906）；`netEq` = 桑基净利润节点 vs 报表 `netInc`（折算后）的自检，阈值 0.005（见 app.js:907）。
 
-> 最近复核：**2026-11-26**（新增 `LI` 第十五节、`opInc` 口径第十六节）。证据数字、复算命令与逐条结论见 [audits/2026-11-20/README.md](../audits/2026-11-20/README.md)。
+> 最近复核：**2026-12-01**（`opInc` 口径第十六节 wave3：TME/BABA/DIDIY 32 格；此前 2026-11-26 新增 `LI` 第十五节与第十六节第一批 4 格）。证据数字、复算命令与逐条结论见 [audits/2026-11-20/README.md](../audits/2026-11-20/README.md)。
 
 ---
 
@@ -35,7 +35,7 @@
 
 补充：同机制更显著的公司还有 **MSI（中位 5.7%，最差 −210.7%）、HPQ（4.7%）、AVGO（11.2%）、AMD（5.3%）、NXPI（6.6%）、SONY（18.8%）** 等（其他经营费用/摊销未单列），此处仅标注示例。`netEq` 侧同理：净利润 ≠ 营业利润 − 所得税 时，差额为非经营项（利息/投资收益/汇兑），如 NTES 2026-06-30 净利润 6,980.7 vs 营业利润−所得税 9,630.7 差 **−2,650**、03888.HK 投资公允价值变动，前端统一并入 `nonop` 节点。
 
-> 全站「桥缺口」（`opInc − (gross − rd − sga)`，超过 1% 营收的期）已落成机读基线 `data/bridge_gap_baseline.json`（769 期 / 42 家，2026-11-26）；口径与防回归机制见第十六节。绝大多数条目是「三项之外的其他经营费用」，**不是错值**，不要为了消缺口去改 opInc。
+> 全站「桥缺口」（`opInc − (gross − rd − sga)`，超过 1% 营收的期）已落成机读基线 `data/bridge_gap_baseline.json`（775 期 / 42 家，2026-12-01）；口径与防回归机制见第十六节。绝大多数条目是「三项之外的其他经营费用」，**不是错值**，不要为了消缺口去改 opInc。
 
 ---
 
@@ -415,9 +415,9 @@ BASE=http://127.0.0.1:8490 node tests/verify_metrics.mjs   # 逐位对源 + stat
 
 ## 十六、opInc 口径：as-reported vs 聚合站标准化（2026-11-26 修正）
 
-本站 `opInc` 一律取公司利润表的 `Income/(loss) from operations`（as-reported），该行**已含**减值、资产处置、商誉减值等**经营内**其他项。stockanalysis（SA）的 `Operating Income` 会把这类项目当作非经营项剔除，所以它的标准化值不是公司口径；本站早期整段抄 SA 的季度/年度利润表，导致 4 格 opInc 被系统性抬高（亏损被缩小 / 利润被放大）。本次按一手 6-K / 20-F 改回。
+本站 `opInc` 一律取公司利润表的 `Income/(loss) from operations`（as-reported），该行**已含**减值、资产处置、商誉减值等**经营内**其他项。stockanalysis（SA）的 `Operating Income` 会把这类项目当作非经营项剔除，所以它的标准化值不是公司口径；本站早期整段抄 SA 的季度/年度利润表，导致多格 opInc 偏离 as-reported（BABA 偏高、TME 偏低）。本次按一手 6-K / 20-F 改回。2026-11-26 第二批（wave3）再修 **32 格**：TME 16 个季度行 + 10 个年度行（年度 opInc 原缺失，属新增字段）、BABA 5 个季度行、DIDIY 1 个季度行；口径机制见本节 5）–6）。
 
-**1）本次改回 as-reported 的 4 格（CNY-M）**
+**1）第一批（BIDU/BABA×2/ZH）改回 as-reported 的 4 格（CNY-M）**
 
 | ticker | end | 旧值（SA 标准化） | 现值（as-reported） | 差额（新−旧） | 一手依据 |
 | --- | --- | --- | --- | --- | --- |
@@ -433,11 +433,39 @@ BASE=http://127.0.0.1:8490 node tests/verify_metrics.mjs   # 逐位对源 + stat
 - BABA 2025Q4：+9,515 = 商誉减值 9,515；旧值另带 +620 三项残差，桥缺口 −8,895。
 - ZH：+126.344 = 商誉减值 126.344（旧值恰好等于 gross − rd − sga）。
 
-「差额（新−旧）」只等于 SA 剔除的那几项；「桥缺口」`gap = opInc − (gross − rd − sga)` 还包含未单列的其他经营费用，两者不要混用。BIDU 2025-12-31 年度行本来就是 as-reported（opInc −5,823），但同样含 16,190 减值，因此桥缺口也是 −16,190；BABA 2021Q3–2023Q3 另有 7 期 −2,431~−2,906 的既有小缺口（其他经营费用）。
+「差额（新−旧）」只等于 SA 剔除的那几项；「桥缺口」`gap = opInc − (gross − rd − sga)` 还包含未单列的其他经营费用，两者不要混用。BIDU 2025-12-31 年度行本来就是 as-reported（opInc −5,823），但同样含 16,190 减值，因此桥缺口也是 −16,190；BABA 2021Q3–2023Q3 另有 4 期 −2,431~−2,906 的既有小缺口（其他经营费用）。
 
-**3）已修门户与后续规则**：已改回 as-reported 的门户为 **LI（12 格，第十五节）+ 本次 BIDU/BABA×2/ZH（4 格）**。后续新增公司或补期，`opInc` **必须以 as-reported 为准**；补 Q4 派生行用 `FY − Q1 − Q2 − Q3`（LI 第十五节已登记 SA Q4 偏差），**禁止**直接抄 SA 的 `Operating Income` 或 `Gain (Loss) on Sale of Assets` 归一化列。4 格修正固化在 `data/staging/patches/2026-11-26_opinc.json`（字段白名单仅 opInc，应用前校验磁盘值 === old），由 `scripts/patch_rows_2026-11-26_opinc.mjs` 定向写入，并已加入 `scripts/lib/row_patches.mjs` 的 `DEFAULT_PATCH_FILES`，在全量重建里**先于 reconcile** 应用。
+**3）已修门户与后续规则**：已改回 as-reported 的门户为 **LI（12 格，第十五节）+ 第一批 BIDU/BABA×2/ZH（4 格）+ wave3 TME/BABA/DIDIY（32 格）**。后续新增公司或补期，`opInc` **必须以 as-reported 为准**；补 Q4 派生行用 `FY − Q1 − Q2 − Q3`（LI 第十五节已登记 SA Q4 偏差），**禁止**直接抄 SA 的 `Operating Income` 或 `Gain (Loss) on Sale of Assets` 归一化列。第一批 4 格固化在 `data/staging/patches/2026-11-26_opinc.json`，wave3 32 格固化在 `data/staging/patches/2026-11-26_opinc_wave3.json`（字段白名单仅 opInc，覆盖型应用前校验磁盘值 === old）；两者都由 `scripts/lib/row_patches.mjs` 的 `DEFAULT_PATCH_FILES` 加载，在全量重建里**先于 reconcile** 应用。wave3 含 10 条新增字段 patch（TME FY2016–FY2025），机制见 7）。
 
-**4）桥缺口基线与防回归**：全站 `|gap| > 1% × revenue` 的期共 **769 期 / 42 家**，绝大多数是「三项之外还有 SBC/重组/其他经营费用」，不是错值。机读快照在 `data/bridge_gap_baseline.json`（生成命令 `node scripts/gen_bridge_gap_baseline.mjs`，必须与数据修正同一 commit 更新）。`tests/verify_opinc_bridge_gap.mjs` 做两层断言：门户 LI/BIDU/BABA/ZH 逐期精确白名单（22 期，每期带理由，gap 必须等于登记值 ±0.01）；全站基线只断增——已有期允许 gap 变化，基线外的新期直接红，提示先确证 as-reported vs 取数错误再显式更新基线。SONY FY2017–FY2021 的 5 期（−608,126 ~ −943,105，Financial Services 分部口径）尚未逐格回一手 20-F，标 **pending**，暂不进精确白名单但保留在基线里。
+**4）桥缺口基线与防回归**：全站 `|gap| > 1% × revenue` 的期共 **775 期 / 42 家**（2026-12-01 batch19 合入后 +3：BABA 2024-12 −8,237 / BABA 2026-06 −4,834 / DIDIY 2021-09 −2,200，均为本次 as-reported 精确化后暴露的真实残差），绝大多数是「三项之外还有 SBC/重组/其他经营费用」，不是错值。机读快照在 `data/bridge_gap_baseline.json`（生成命令 `node scripts/gen_bridge_gap_baseline.mjs`，必须与数据修正同一 commit 更新）。`tests/verify_opinc_bridge_gap.mjs` 做三层断言：门户 LI/BIDU/BABA/ZH 逐期精确缺口白名单（25 期，每期带理由，gap 必须等于登记值 ±0.01）；TME 26 期用 opInc-only 白名单逐期锁定 as-reported 值（16 个季度行 `rd` 为 null、10 个年度行无 `sga` 键，`gross − rd − sga` 不可算，不能登记数值 gap）；全站基线只断增——已有期允许 gap 变化，基线外的新期直接红，提示先确证 as-reported vs 取数错误再显式更新基线。SONY FY2017–FY2021 的 5 期（−608,126 ~ −943,105，Financial Services 分部口径）尚未逐格回一手 20-F，标 **pending**，暂不进精确白名单但保留在基线里。
+
+**5）TME：营业利润本身含 interest income 与 other gains, net（全序列偏低）**
+
+TME 20-F（FY2025，R2 合并利润表）的原文等式：`14,535 − 941 − 3,916 + 1,054 + 2,632 = 13,364`（毛利 − 销售/市场 − 研发/管理 − 其他经营费用 + **interest income 1,054** + **other gains, net 2,632** = 营业利润 13,364）。也就是说 TME 的 `Income from operations` **把利息收入与其他收益净额算在经营利润之内**；SA 的标准化 `Operating Income` 把这两项移到营业利润之外，因此站内 TME 全序列系统性偏低（16 个季度行差额 131~2,672；2025Q1 4,836 vs SA 约 2,396 附近，差额主要来自 2,440 的 other gains, net，其中含处置投资 2,375）。
+
+wave3 把 16 个季度行改为一手 6-K 的 3M 列（2024Q3 取 2025Q3 6-K 的上年同期 2,144，因当季 6-K 只给叙述值 RMB2.14 billion），并给 10 个年度行**新增** opInc 字段：FY2016–FY2025 = **103 / 1,593 / 2,039 / 4,622 / 4,710 / 3,800 / 4,443 / 6,059 / 8,710 / 13,364**（Q4 6-K YTD 列，FY2016/FY2017 另用 20-F XBRL `ifrs-full:ProfitLossFromOperatingActivities` 交叉核对）。季度行不单列 rd、年度行不单列 sga，故 TME 不能算 `gross − rd − sga` 桥缺口；测试用 26 期 opInc-only 白名单防回退。
+
+**TME 2026Q3 特例（opInc 2,720 含利息收入与其他收益）**：2026-09-30 6-K（`0000950103-26-017589`，exhibit `dp256931_ex9901.htm`）合并利润表 3M 列原文为 `Total operating expenses (1,532)` → `Interest income 256` → `Other gains, net 173` → **`Operating profit 2,720`**（上年同期列 2,710）。因此 `gross − rd − sga = 3,823 − 0 − 1,532 = 2,291`，与 as-reported 2,720 相差 **429 = 256 + 173**，该期桥缺口登记为 **+429**。前端桑基对此仍正常渲染（节点 `revenue/gross/cogs/op=2.72/opex=1.103/net/taxOther`，连线自洽，无 NaN、无 console error；截图 `tests/.shots/tme-2026q3.png`），只是 `opex` 节点被利息与其他收益净额压低（1,103 < `sga` 1,532）。这是 TME 把 interest/other gains 计入 `Operating profit` 的口径结果，不是渲染缺陷；若改回 2,291 则桥严格闭合（opex = 1,532），但那不是一手 `Operating profit`（2,291 是扣除利息与其他收益前的经营利润）。本次选择 as-reported 2,720，并在缺口基线中保留 +429。
+
+**6）BABA 5 季 / DIDIY 2021Q3：SA 把减值加回经营利润（偏高 / 亏损变小）**
+
+| ticker | end | 旧值（SA 标准化） | 现值（as-reported） | 差额（新−旧） | SA 加回的项 | 一手依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| BABA | 2021-12-31 | 32,209 | **7,068** | −25,141 | 商誉减值 25,141 | 6-K `0001104659-22-026569` ex99-1 |
+| BABA | 2022-12-31 | 40,556 | **35,031** | −5,525 | 减值 5,525 | 6-K `0001104659-23-024752` ex99-1 |
+| BABA | 2023-06-30 | 44,521 | **42,490** | −2,031 | 减值 2,031 | 6-K `0001104659-23-089768` ex99-1 |
+| BABA | 2024-12-31 | 47,376 | **41,205** | −6,171 | 减值 6,171 | 6-K `0001104659-25-015648` ex99-1 |
+| BABA | 2026-06-30 | 19,619 | **15,161** | −4,458 | 减值 4,458 | 6-K `0001104659-26-099220` ex99-1（末列 57/86/70/83 是脚注，不是数值） |
+| DIDIY | 2021-09-30 | −6,854 | **−9,054** | −2,200 | 资产减记 asset writedown −2,200 | 6-K `0001104659-21-154310` ex99-1（Q2 2021 −24,604、9M −40,312） |
+
+BABA 的 5 期桥缺口相应为 −27,978 / −8,244 / −4,510 / −8,237 / −4,834（还含未单列的其他经营费用，不等于减值额）；DIDIY 该期桥缺口恰为 −2,200。DIDIY 2021-12-31 年度行 −48,441.7 与 FY as-reported −48,442 一致，本批不改。
+
+**7）新增字段 patch 机制（TME 年度 opInc）**：`scripts/lib/row_patches.mjs` 新增 `addField` patch 类型 `{ticker,end,field,add:true,value}`，插入位置固定为「有 `gross` 则紧随其后，否则紧随 `revenue`，否则紧随 `end`」（重建整个对象，绝不 append）；应用前校验字段**不存在**，已存在同值视为 already（第二次执行 no-op）、已存在异值报 `field-exists` 并拒绝。`merge_batches.mjs` 全量重建复现同一键序（`JSON.stringify` 逐字节一致），已由 `tests/verify_row_patch_addfield.mjs`（专属回归测试）与全量重建 `--out-dir` 比对覆盖。
+
+**8）P2 待办（只记录，本批不改）**
+
+- **`netInc` 是「本年利润（含少数股东）」而非归母净利**。TME FY2025 站内 `netInc` = 11,353，20-F 归母净利润 = 11,056（FY2024：7,109 vs 6,644）。全站字段语义若要统一为归母，需要单列 `netIncAttributable` 或回填少数股东损益，涉及全站口径，不在本批处理。
+- **TME 年度 `rd` 来源存疑**。FY2025 站内 `rd` = 2,317，但 20-F 合并利润表没有对应的「研究与开发费用」行（TME 把研发并入经营费用大类/附注披露）。该字段如何映射到 20-F 需回费用附注或换用其他来源，暂保留原值，避免在 opInc 批次里混入第二类改动。
 
 ---
 
@@ -453,3 +481,4 @@ BASE=http://127.0.0.1:8490 node tests/verify_metrics.mjs   # 逐位对源 + stat
 - **2026-11-22（分红主线 2 · 19 家）**：新增第十四节（股东回报铺到 A 股 14 家 + 港股 5 家：A 股每 10 股换算与「实施分配」过滤、含送转年度改用年末实收资本〔002594 FY2024 若用 TOTAL_SHARES 高估 88.9%〕、港股逐家股本判定〔01398/03968/00728/00762 估算，00941 无逐期股本不估算〕、除净日 ECB 汇率三个日期、`stateStake` 第一大国有股东「下限」代理口径与不可外推理由）。
 - **2026-11-26**：新增第十五节（LI 12 格改回 as-reported：8 个 opInc 差额＝SA 剔除资产处置损益、2021 年 rd/sga 两格为重分类；登记补 Q4 派生行必须用 FY−Q1−Q2−Q3 及已知 SA Q4 偏差 2023Q4 +66.107 / 2024Q4 +18.439 / 2025Q4 −48.971）。
 - **2026-11-26（opInc 主线）**：新增第十六节（BIDU/BABA×2/ZH 共 4 格 opInc 改回 as-reported：差额 16,190 / 12,084+8,490 / 9,515 / 126.344；门户合计 LI 12 + 本次 4；新增 `data/bridge_gap_baseline.json` 769 期/42 家基线与 `tests/verify_opinc_bridge_gap.mjs` 精确白名单 22 期 + 只断增回归；SONY 5 期标 pending）。
+- **2026-12-01（opInc wave3）**：TME 16 季 + 10 个新增年度、BABA 5 季、DIDIY 1 季共 32 格改 as-reported（明细见第十六节 5）–6））；`row_patches` 新增 `addField` 机制承载 10 条年度缺失字段；桥缺口基线重生成 775 期/42 家（batch19 合入后 +3 期 as-reported 残差），精确缺口白名单 25 期 + TME 26 期 opInc-only 白名单。

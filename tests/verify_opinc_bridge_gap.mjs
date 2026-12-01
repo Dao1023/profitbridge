@@ -4,10 +4,13 @@
  * 减值等**经营内**其他项；而 gross − rd − sga 只覆盖三项成本。两者之差（桥缺口 gap）本身不是错，
  * 但「口径被悄悄改回聚合站标准化值」或「补数引入新的口径差」必须被抓住。
  *
- * 两层断言:
- *   A. 精确层 — 已改 as-reported 的门户 (LI/BIDU/BABA/ZH) 逐期白名单，gap 必须等于登记值 ±0.01；
- *      白名单外的门户缺口也算失败（防止悄悄新增）。
- *   B. 基线层 — data/bridge_gap_baseline.json 是全站快照 (769 期 / 42 家，|gap|>1%×revenue)。
+ * 三层断言:
+ *   A1. 精确缺口层 — 已改 as-reported 的门户 (LI/BIDU/BABA/ZH) 逐期白名单，gap 必须等于登记值 ±0.01；
+ *       白名单外的门户缺口也算失败（防止悄悄新增）。
+ *   A2. 精确 opInc 层 — TME 26 期（16 季 + 10 年）的 opInc 逐期锁定为 as-reported 值。TME 季报不单列 rd、
+ *       年报不单列 sga，gross − rd − sga 不可算（hasAll=false），无法用数值 gap 登记；这里只断言 opInc
+ *       不回退到 stockanalysis 标准化值。SONY 5 期仍未逐格回一手，保持 pending，不进入任何精确白名单。
+ *   B. 基线层 — data/bridge_gap_baseline.json 是全站快照 (775 期 / 42 家，|gap|>1%×revenue)。
  *      已有期允许 gap 变化（修数本来就会变），但**基线外的新期** → 红；提示先确证口径再重跑
  *      `node scripts/gen_bridge_gap_baseline.mjs`，并把基线更新与数据修正放同一 commit。
  *
@@ -33,7 +36,7 @@ const rowOf = (tk, end) => (P.companies[tk]?.quarters || []).find(q => q.end ===
 const gapOf = (q) => q.opInc - (q.gross - q.rd - q.sga);
 const hasAll = (q) => [q.opInc, q.gross, q.rd, q.sga, q.revenue].every(v => typeof v === 'number' && Number.isFinite(v)) && q.revenue !== 0;
 
-// ---------- A. 精确层：门户逐期白名单 ----------
+// ---------- A1. 精确缺口层：门户逐期白名单 ----------
 // 每期一句话理由。LI 的 10 个唯一期覆盖 12 格 patch（8 格 opInc + 2021 两期 rd/sga 重分类，后者 gap=0）。
 const EXACT = [
   // LI (12 格 patch → 10 个唯一期；audits/2026-11-26-li/README.md)
@@ -50,22 +53,65 @@ const EXACT = [
   // BIDU（本次 patch: Q3 + 同源减值的 FY2025）
   { ticker: 'BIDU', end: '2025-09-30', gap: -16190, reason: '6-K 0001193125-25-285391: Impairment of long-lived assets 16,190 在 opex 内' },
   { ticker: 'BIDU', end: '2025-12-31', gap: -16190, reason: 'FY2025 20-F 同一长期资产减值 16,190；该行 opInc 本来就 as-reported（−5,823）' },
-  // BABA（本次 2 格 + 2021Q3–2023Q3 既有 7 期小缺口）
+  // BABA（本次 5 格全线改 as-reported：SA 把商誉/资产减值加回经营利润）
   { ticker: 'BABA', end: '2021-09-30', gap: -2906, reason: '三项之外的其他经营费用（SBC/重组等），SA 口径与 as-reported 差异' },
-  { ticker: 'BABA', end: '2021-12-31', gap: -2837, reason: '同上，连续小缺口（见 BABA company notes）' },
+  { ticker: 'BABA', end: '2021-12-31', gap: -27978, reason: 'SA 加回商誉减值 25,141（32,209→7,068）；as-reported 与三项成本差 −27,978' },
   { ticker: 'BABA', end: '2022-06-30', gap: -2751, reason: '同上，连续小缺口' },
   { ticker: 'BABA', end: '2022-09-30', gap: -2729, reason: '同上，连续小缺口' },
-  { ticker: 'BABA', end: '2022-12-31', gap: -2719, reason: '同上，连续小缺口' },
-  { ticker: 'BABA', end: '2023-06-30', gap: -2479, reason: '同上，连续小缺口' },
+  { ticker: 'BABA', end: '2022-12-31', gap: -8244, reason: 'SA 加回减值 5,525（40,556→35,031）；剩余 −8,244 为其他经营项' },
+  { ticker: 'BABA', end: '2023-06-30', gap: -4510, reason: 'SA 加回减值 2,031（44,521→42,490）；剩余 −4,510 为其他经营项' },
   { ticker: 'BABA', end: '2023-09-30', gap: -2431, reason: '同上，连续小缺口' },
   { ticker: 'BABA', end: '2023-12-31', gap: -23091, reason: '6-K 0001104659-24-011604: 无形资产减值 12,084 + 商誉减值 8,490，另 2,517 其他经营费用' },
+  { ticker: 'BABA', end: '2024-12-31', gap: -8237, reason: '6-K 0001104659-25-015648: SA 加回减值 6,171（47,376→41,205）' },
   { ticker: 'BABA', end: '2025-12-31', gap: -8895, reason: '6-K 0001104659-26-032060: 商誉减值 9,515，减 620 其他经营费用净额' },
+  { ticker: 'BABA', end: '2026-06-30', gap: -4834, reason: '6-K 0001104659-26-099220: SA 加回减值 4,458（19,619→15,161）' },
+  // DIDIY（本次 1 格；SA 把 2021Q3 资产减记 −2,200 移出经营利润）
+  { ticker: 'DIDIY', end: '2021-09-30', gap: -2200, reason: '6-K 0001104659-21-154310: SA 加回资产减记 −2,200（−6,854→−9,054）' },
   // ZH（本次 patch）
   { ticker: 'ZH', end: '2025-12-31', gap: -126.344, reason: 'FY2025 20-F XBRL: GoodwillImpairmentLoss 126.344 在经营费用内' },
 ];
+// DIDIY 只登记本次改动的 2021-09 一格；其余期（2023-09 / 2026-06 等）未在本批回一手，
+// 不强行列入门户白名单，避免用未确证的值把测试锁死；它们仍在基线快照里受「只断增」保护。
 const PORTALS = ['LI', 'BIDU', 'BABA', 'ZH'];
 
+// ---------- A2. 精确 opInc 层：桥不可算的 TME 逐期锁定 ----------
+// TME 季报只有 revenue/gross/sga（rd 为 null）、年报只有 revenue/gross/rd（sga undefined），
+// 因此 hasAll=false，无法进入上面的数值 gap 白名单。这里逐期锁定一手 6-K / 20-F 的 as-reported 值；
+// 理由统一为「as-reported 营业利润含 interest income 与 other gains, net，SA 把两项移到线下」，
+// 每期附一手来源 accession，便于复核。
+const TME_OPINC = [
+  // 季度（6-K 3M 列）
+  ['2021-09-30', 919, '0000950103-21-017491', '2021Q3 3M 列'],
+  ['2022-03-31', 749, '0000950103-22-008519', '2022Q1 3M 列'],
+  ['2022-06-30', 1045, '0000950103-22-014028', '2022Q2 3M 列'],
+  ['2022-09-30', 1261, '0000950103-22-019636', '2022Q3 3M 列'],
+  ['2023-03-31', 1381, '0000950103-23-007324', '2023Q1 3M 列'],
+  ['2023-06-30', 1539, '0000950103-23-012026', '2023Q2 3M 列'],
+  ['2023-09-30', 1425, '0000950103-23-016209', '2023Q3 3M 列'],
+  ['2024-03-31', 1959, '0000950103-24-006574', '2024Q1 3M 列'],
+  ['2024-06-30', 2198, '0000950103-24-012083', '2024Q2 3M 列'],
+  ['2024-09-30', 2144, '0000950103-25-014559', '2024Q3 上年同期列（当季 6-K 只给叙述值 2.14bn）'],
+  ['2025-03-31', 4836, '0000950103-25-005928', '2025Q1 3M 列'],
+  ['2025-06-30', 2978, '0000950103-25-010164', '2025Q2 3M 列'],
+  ['2025-09-30', 2710, '0000950103-25-014559', '2025Q3 3M 列'],
+  ['2026-03-31', 2647, '0000950103-26-007081', '2026Q1 3M 列'],
+  ['2026-06-30', 3035, '0000950103-26-012141', '2026Q2 3M 列'],
+  ['2026-09-30', 2720, '0000950103-26-017589', '2026Q3 3M 列'],
+  // 年度（Q4 6-K YTD 列，均与 20-F XBRL 同值）
+  ['2016-12-31', 103, '0001564590-19-012066', 'FY2016 20-F XBRL ifrs-full:ProfitLossFromOperatingActivities'],
+  ['2017-12-31', 1593, '0001564590-19-012066', 'FY2017 20-F XBRL ifrs-full:ProfitLossFromOperatingActivities'],
+  ['2018-12-31', 2039, '0000950103-19-003538', 'FY2018 Q4 6-K YTD 列'],
+  ['2019-12-31', 4622, '0000950103-20-005308', 'FY2019 Q4 6-K YTD 列'],
+  ['2020-12-31', 4710, '0000950103-21-004354', 'FY2020 Q4 6-K YTD 列'],
+  ['2021-12-31', 3800, '0000950103-22-004926', 'FY2021 Q4 6-K YTD 列'],
+  ['2022-12-31', 4443, '0000950103-23-004409', 'FY2022 Q4 6-K YTD 列'],
+  ['2023-12-31', 6059, '0000950103-24-003969', 'FY2023 Q4 6-K YTD 列'],
+  ['2024-12-31', 8710, '0000950103-25-003524', 'FY2024 Q4 6-K YTD 列'],
+  ['2025-12-31', 13364, '0000950103-26-003848', 'FY2025 Q4 6-K YTD 列'],
+];
+
 const exactKeys = new Set();
+ok(TME_OPINC.length === 26, `TME opInc whitelist has 26 periods (got ${TME_OPINC.length}: 16 quarters + 10 annuals)`);
 for (const e of EXACT) {
   const key = `${e.ticker}|${e.end}`;
   ok(!exactKeys.has(key), `whitelist key unique: ${key}`);
@@ -76,6 +122,17 @@ for (const e of EXACT) {
   ok(hasAll(q), `${e.ticker} ${e.end} has opInc/gross/rd/sga/revenue`);
   const g = gapOf(q);
   ok(Math.abs(g - e.gap) <= TOL, `${e.ticker} ${e.end} gap = ${e.gap} ±${TOL} (got ${g.toFixed(3)}) — ${e.reason}`);
+}
+
+for (const [end, value, accn, column] of TME_OPINC) {
+  const key = `TME|${end}`;
+  ok(!exactKeys.has(key), `TME ${end} 只登记一次（不与缺口白名单重叠）`);
+  exactKeys.add(key);
+  const q = rowOf('TME', end);
+  ok(!!q, `TME ${end} exists`);
+  if (!q) continue;
+  ok(typeof q.opInc === 'number' && Math.abs(q.opInc - value) <= TOL,
+    `TME ${end} opInc = ${value} ±${TOL} (got ${q.opInc}) — as-reported 含 interest income + other gains, net；${accn} ${column}`);
 }
 
 // 门户公司所有超过阈值的缺口都必须在白名单里（不允许悄悄新增/漂移出白名单）
@@ -129,6 +186,6 @@ if (newGaps.length) {
 }
 // 只断增不删：基线内的期即使 gap 降到阈值以下（不再出现在 current 里）也不报错，只有新期才红。
 
-console.log(JSON.stringify({ exactWhitelist: EXACT.length, portals: PORTALS, baselineEntries: BASELINE.entries.length, currentGapPeriods: current, changedGapValues: changed, newGapPeriods: newGaps.length, fails }, null, 2));
+console.log(JSON.stringify({ exactGapWhitelist: EXACT.length, tmeOpincWhitelist: TME_OPINC.length, portals: PORTALS, baselineEntries: BASELINE.entries.length, currentGapPeriods: current, changedGapValues: changed, newGapPeriods: newGaps.length, fails }, null, 2));
 if (fails) { console.error(`FAIL ${fails} assertion(s)`); process.exit(1); }
-console.log('PASS opInc bridge-gap: exact whitelist + baseline no-new-period');
+console.log('PASS opInc bridge-gap: exact whitelist + TME opInc whitelist + baseline no-new-period');
