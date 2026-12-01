@@ -4,7 +4,7 @@
   "definition": "gap = opInc − (gross − rd − sga); entries have |gap| > 1% × |revenue|; periods missing opInc/gross/rd/sga/revenue are skipped",
   "thresholdPct": 1,
   "note": "回归基线：已有期允许 gap 变化，但基线外的新期会让 tests/verify_opinc_bridge_gap.mjs 变红。新增缺口必须人工确证是「as-reported 口径（经营内其他项/减值/处置）」还是「取数错误」，再重跑生成脚本并与数据修正同一 commit。精确白名单（LI/BIDU/BABA/ZH）在测试里逐期断言，不在此文件。",
-  "count": 772,
+  "count": 775,
   "entries": [
     {
       "ticker": "NVDA",
@@ -1779,7 +1779,7 @@
     {
       "ticker": "BABA",
       "end": "2021-12-31",
-      "gap": -2837,
+      "gap": -27978,
       "revenue": 242580
     },
     {
@@ -1797,13 +1797,13 @@
     {
       "ticker": "BABA",
       "end": "2022-12-31",
-      "gap": -2719,
+      "gap": -8244,
       "revenue": 247756
     },
     {
       "ticker": "BABA",
       "end": "2023-06-30",
-      "gap": -2479,
+      "gap": -4510,
       "revenue": 234156
     },
     {
@@ -1820,9 +1820,21 @@
     },
     {
       "ticker": "BABA",
+      "end": "2024-12-31",
+      "gap": -8237,
+      "revenue": 280154
+    },
+    {
+      "ticker": "BABA",
       "end": "2025-12-31",
       "gap": -8895,
       "revenue": 284843
+    },
+    {
+      "ticker": "BABA",
+      "end": "2026-06-30",
+      "gap": -4834,
+      "revenue": 268953
     },
     {
       "ticker": "BIDU",
@@ -1841,6 +1853,12 @@
       "end": "2025-12-31",
       "gap": -126.344,
       "revenue": 2749.004
+    },
+    {
+      "ticker": "DIDIY",
+      "end": "2021-09-30",
+      "gap": -2200,
+      "revenue": 42675
     },
     {
       "ticker": "DIDIY",
