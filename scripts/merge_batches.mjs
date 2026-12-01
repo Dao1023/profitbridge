@@ -148,6 +148,16 @@ function applyCompanyNotes(bx, tag) {
 // 当硬错误，未打补丁的重建值(旧值)会直接 exit 1。挂在所有写盘路径上也保证全量重建复现磁盘修正值。
 const patchArg = process.argv.find(a => a.startsWith('--patch-file='));
 const PATCH_FILES = patchArg ? [patchArg.slice('--patch-file='.length)] : DEFAULT_PATCH_FILES;
+// Every cell the patch layer owns. Late batches (batch7+) run AFTER the patch layer, and batch12
+// still carries the original stockanalysis value for TME 2026-09-30 (2,291) while the patch corrects
+// it to 2,720. Their append-only conflict check must not treat that authoritative correction as a
+// conflict, otherwise a full rebuild dies on `batch12 CONFLICT ... opInc` and the only way out would
+// be editing the staging batch (which would create a second source of truth). Patch wins for exactly
+// these ticker|end|field cells; anything else still hard-fails.
+const PATCHED_CELLS = new Set();
+for (const file of PATCH_FILES) {
+  for (const p of loadPatches(ROOT, file).patches) PATCHED_CELLS.add(`${p.ticker}|${p.end}|${p.field}`);
+}
 function applyRowPatchLayer(target, rep) {
   const applied = [], already = [];
   for (const file of PATCH_FILES) {
@@ -209,6 +219,7 @@ if (ONLY_BATCH) {
       const ex = co.quarters.find(q => q.end === nq.end);
       if (ex) {
         for (const k of new Set([...Object.keys(ex), ...Object.keys(nq)])) {
+          if (PATCHED_CELLS.has(`${r.ticker}|${nq.end}|${k}`)) continue; // patch layer is authoritative
           if (JSON.stringify(ex[k]) !== JSON.stringify(nq[k])) {
             console.error(`${ONLY_BATCH} CONFLICT ${r.ticker} ${nq.end} field '${k}': existing=${JSON.stringify(ex[k])} new=${JSON.stringify(nq[k])}`);
             process.exit(1);
@@ -712,6 +723,7 @@ for (const { n: bn, data } of BATCHES.filter(x => x.n >= 7)) {
       const existing = co.quarters.find(q => q.end === nq.end);
       if (existing) {
         for (const k of new Set([...Object.keys(existing), ...Object.keys(nq)])) {
+          if (PATCHED_CELLS.has(`${r.ticker}|${nq.end}|${k}`)) continue; // patch layer is authoritative
           if (JSON.stringify(existing[k]) !== JSON.stringify(nq[k])) {
             console.error(`batch${bn} CONFLICT ${r.ticker} ${nq.end} field '${k}': existing=${JSON.stringify(existing[k])} new=${JSON.stringify(nq[k])}`);
             process.exit(1);

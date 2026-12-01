@@ -1,0 +1,334 @@
+{
+  "_meta": {
+    "id": "2026-11-26_opinc_wave3",
+    "created": "2026-11-26",
+    "field": "opInc",
+    "scope": "32 TME/BABA/DIDIY opInc cells: 22 overrides (TME 16 quarters, BABA 5 quarters, DIDIY 1 quarter) + 10 add-field patches for TME annual rows FY2016-FY2025, which never carried opInc.",
+    "why": "The station copied stockanalysis normalized operating income, which moves items that the companies report INSIDE operating profit to below the line. TME as-reported operating profit includes interest income and other gains, net (20-F FY2025 R2: 14,535 - 941 - 3,916 + 1,054 + 2,632 = 13,364), so every TME period was understated. BABA SA adds goodwill/asset impairments back, so its 5 quarters were overstated. DIDIY SA adds back the 2021Q3 asset writedown of -2,200, shrinking the loss.",
+    "insert_rule": "add:true patches insert the field with a fixed anchor: after `gross` if the row has it, else after `revenue`, else after `end` (the row object is rebuilt, never appended). applyRowPatches refuses (field-exists) if the field is present with a different value and treats an equal value as already-applied, so a second run is a no-op.",
+    "sources_note": "Every value was re-checked against the primary SEC bytes (6-K exhibit <tr> rows via the audit raw cache, or 20-F XBRL companyconcept ifrs-full:ProfitLossFromOperatingActivities for TME FY2016/FY2017). TME FY2024-09-30 uses the prior-year column of the 2025 Q3 6-K because the 2024 Q3 release only states a rounded RMB2.14 billion.",
+    "consumers": "scripts/patch_rows_2026-11-26_opinc_wave3.mjs (targeted write) and scripts/merge_batches.mjs (every write path, before reconcile) so a full --out-dir rebuild reproduces the corrected values and key order."
+  },
+  "patches": [
+    {
+      "ticker": "TME",
+      "end": "2021-09-30",
+      "field": "opInc",
+      "old": 788,
+      "new": 919,
+      "accn": "0000950103-21-017491",
+      "exhibit": "dp161422_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2022-03-31",
+      "field": "opInc",
+      "old": 599,
+      "new": 749,
+      "accn": "0000950103-22-008519",
+      "exhibit": "dp173160_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2022-06-30",
+      "field": "opInc",
+      "old": 894,
+      "new": 1045,
+      "accn": "0000950103-22-014028",
+      "exhibit": "dp178676_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2022-09-30",
+      "field": "opInc",
+      "old": 1075,
+      "new": 1261,
+      "accn": "0000950103-22-019636",
+      "exhibit": "dp184249_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2023-03-31",
+      "field": "opInc",
+      "old": 1144,
+      "new": 1381,
+      "accn": "0000950103-23-007324",
+      "exhibit": "dp193810_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2023-06-30",
+      "field": "opInc",
+      "old": 1274,
+      "new": 1539,
+      "accn": "0000950103-23-012026",
+      "exhibit": "dp198421_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2023-09-30",
+      "field": "opInc",
+      "old": 1152,
+      "new": 1425,
+      "accn": "0000950103-23-016209",
+      "exhibit": "dp202744_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2024-03-31",
+      "field": "opInc",
+      "old": 1718,
+      "new": 1959,
+      "accn": "0000950103-24-006574",
+      "exhibit": "dp211112_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2024-06-30",
+      "field": "opInc",
+      "old": 1894,
+      "new": 2198,
+      "accn": "0000950103-24-012083",
+      "exhibit": "dp216541_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2024-09-30",
+      "field": "opInc",
+      "old": 1845,
+      "new": 2144,
+      "accn": "0000950103-25-014559",
+      "exhibit": "dp237265_ex9901.htm",
+      "note": "SA 把 Interest income/Other gains, net 置于 Operating profit 之外；该季 6-K（0000950103-24-016152）只有叙述 RMB2.14 billion，精确值取 2025-09 6-K 的上年同期列 2,144"
+    },
+    {
+      "ticker": "TME",
+      "end": "2025-03-31",
+      "field": "opInc",
+      "old": 2164,
+      "new": 4836,
+      "accn": "0000950103-25-005928",
+      "exhibit": "dp228773_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2025-06-30",
+      "field": "opInc",
+      "old": 2572,
+      "new": 2978,
+      "accn": "0000950103-25-010164",
+      "exhibit": "dp232902_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2025-09-30",
+      "field": "opInc",
+      "old": 2465,
+      "new": 2710,
+      "accn": "0000950103-25-014559",
+      "exhibit": "dp237265_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2026-03-31",
+      "field": "opInc",
+      "old": 2399,
+      "new": 2647,
+      "accn": "0000950103-26-007081",
+      "exhibit": "dp246528_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2026-06-30",
+      "field": "opInc",
+      "old": 2607,
+      "new": 3035,
+      "accn": "0000950103-26-012141",
+      "exhibit": "dp251620_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2026-09-30",
+      "field": "opInc",
+      "old": 2291,
+      "new": 2720,
+      "accn": "0000950103-26-017589",
+      "exhibit": "dp256931_ex9901.htm",
+      "note": "SA 把 Interest income（及 Other gains, net）置于 Operating profit 之外，站内系统性偏低"
+    },
+    {
+      "ticker": "TME",
+      "end": "2016-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 103,
+      "accn": "0001564590-19-012066",
+      "exhibit": "20-F",
+      "note": "站内年度行 opInc 缺失（null）；20-F XBRL ifrs-full:ProfitLossFromOperatingActivities"
+    },
+    {
+      "ticker": "TME",
+      "end": "2017-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 1593,
+      "accn": "0001564590-19-012066",
+      "exhibit": "20-F",
+      "note": "站内年度行 opInc 缺失（null）；20-F XBRL ifrs-full:ProfitLossFromOperatingActivities"
+    },
+    {
+      "ticker": "TME",
+      "end": "2018-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 2039,
+      "accn": "0000950103-19-003538",
+      "exhibit": "dp103873_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2019-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 4622,
+      "accn": "0000950103-20-005308",
+      "exhibit": "dp123902_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2020-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 4710,
+      "accn": "0000950103-21-004354",
+      "exhibit": "dp148156_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2021-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 3800,
+      "accn": "0000950103-22-004926",
+      "exhibit": "dp169506_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2022-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 4443,
+      "accn": "0000950103-23-004409",
+      "exhibit": "dp190967_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2023-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 6059,
+      "accn": "0000950103-24-003969",
+      "exhibit": "dp208475_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2024-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 8710,
+      "accn": "0000950103-25-003524",
+      "exhibit": "dp226372_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；与 20-F XBRL 同值"
+    },
+    {
+      "ticker": "TME",
+      "end": "2025-12-31",
+      "field": "opInc",
+      "add": true,
+      "value": 13364,
+      "accn": "0000950103-26-003848",
+      "exhibit": "dp243494_ex9901.htm",
+      "note": "站内年度行 opInc 缺失（null）；Q4 6-K YTD 列；20-F 0001193125-26-160257 同为 13,364"
+    },
+    {
+      "ticker": "BABA",
+      "end": "2021-12-31",
+      "field": "opInc",
+      "old": 32209,
+      "new": 7068,
+      "accn": "0001104659-22-026569",
+      "exhibit": "tm227577d1_ex99-1.htm",
+      "note": "SA 把 Impairment of Goodwill/Asset Writedown 加回经营利润；SA 加回 Impairment of Goodwill 25,141"
+    },
+    {
+      "ticker": "BABA",
+      "end": "2022-12-31",
+      "field": "opInc",
+      "old": 40556,
+      "new": 35031,
+      "accn": "0001104659-23-024752",
+      "exhibit": "tm237669d2_ex99-1.htm",
+      "note": "SA 把 Impairment of Goodwill/Asset Writedown 加回经营利润；SA 加回减值 5,525"
+    },
+    {
+      "ticker": "BABA",
+      "end": "2023-06-30",
+      "field": "opInc",
+      "old": 44521,
+      "new": 42490,
+      "accn": "0001104659-23-089768",
+      "exhibit": "tm2323406d1_ex99-1.htm",
+      "note": "SA 把 Impairment of Goodwill/Asset Writedown 加回经营利润；SA 加回减值 2,031"
+    },
+    {
+      "ticker": "BABA",
+      "end": "2024-12-31",
+      "field": "opInc",
+      "old": 47376,
+      "new": 41205,
+      "accn": "0001104659-25-015648",
+      "exhibit": "tm257183d1_ex99-1.htm",
+      "note": "SA 把 Impairment of Goodwill/Asset Writedown 加回经营利润；SA 加回减值 6,171"
+    },
+    {
+      "ticker": "BABA",
+      "end": "2026-06-30",
+      "field": "opInc",
+      "old": 19619,
+      "new": 15161,
+      "accn": "0001104659-26-099220",
+      "exhibit": "tm2623667d1_ex99-1.htm",
+      "note": "SA 把 Impairment of Goodwill/Asset Writedown 加回经营利润；SA 加回减值 4,458；该 6-K 的 op 行第 4 个数字 57/86/70/83 为脚注，非 YTD"
+    },
+    {
+      "ticker": "DIDIY",
+      "end": "2021-09-30",
+      "field": "opInc",
+      "old": -6854,
+      "new": -9054,
+      "accn": "0001104659-21-154310",
+      "exhibit": "ex99-1",
+      "note": "SA 加回 Asset Writedown -2,200；原文 -9,054（Q2 2021 -24,604，9M -40,312）。2021-12-31 年度行 -48,441.7 与 FY as-reported -48,442 一致，不改"
+    }
+  ]
+}
