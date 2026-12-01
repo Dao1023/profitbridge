@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-01",
   "source": "SEC EDGAR XBRL companyfacts API (US-GAAP and ifrs-full tags; quarterly periods 85-100d, fiscal Q4 derived as FY minus Q1-Q3 where the 10-K has no quarterly facts; 20-F foreign private issuers use annual periods 300-400d with frequency:\"annual\"; foreign filers stored in their reporting currency — currency field is <ISO>-M)",
   "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/",
   "companies": {
@@ -24694,9 +24694,22 @@
           "opInc": 2691.17,
           "rd": 7670.05,
           "sga": 27961.42
+        },
+        {
+          "end": "2026-09-30",
+          "revenue": 115555.935,
+          "netInc": 2070.219,
+          "periodType": "q3",
+          "fxToUsd": 0.14915355,
+          "fxDate": "2026-09-30",
+          "gross": 37684.469,
+          "opInc": 2740.622,
+          "rd": 7721.795,
+          "sga": 30334.1,
+          "tax": 131.657
         }
       ],
-      "notes": "single-quarter series trimmed to continuous run from 2017-09-30; HKEX cumulative periods differenced to single quarters at integration (Q2=H1−Q1, Q3=9M−H1, Q4=FY−9M); periodType tags q1–q4/annual; bars render single quarters only; 环比 restricted to adjacent ≤100d periods."
+      "notes": "single-quarter series trimmed to continuous run from 2017-09-30; HKEX cumulative periods differenced to single quarters at integration (Q2=H1−Q1, Q3=9M−H1, Q4=FY−9M); periodType tags q1–q4/annual; bars render single quarters only; 环比 restricted to adjacent ≤100d periods. 2026Q3 单季 = 东财 9M（2026-09-30）− H1（2026-06-30）差分，与 2026-11-27 业绩公告单季列逐位一致；sga = 销售及营销 27,023.213 + 一般及行政 3,310.887；netInc 为归母（期內溢利 2,070.515 − NCI 0.296）。"
     },
     "00728.HK": {
       "name": "China Telecom",
@@ -27414,9 +27427,22 @@
           "opInc": 418.67,
           "rd": 930.87,
           "sga": 571.95
+        },
+        {
+          "end": "2026-09-30",
+          "revenue": 2438.536,
+          "netInc": -204.097,
+          "periodType": "q3",
+          "fxToUsd": 0.14915355,
+          "fxDate": "2026-09-30",
+          "gross": 1976.291,
+          "opInc": 387.662,
+          "rd": 948.541,
+          "sga": 603.93,
+          "tax": -69.75
         }
       ],
-      "notes": "single-quarter series trimmed to continuous run from 2013-03-31; HKEX cumulative periods differenced to single quarters at integration (Q2=H1−Q1, Q3=9M−H1, Q4=FY−9M); periodType tags q1–q4/annual; bars render single quarters only; 环比 restricted to adjacent ≤100d periods. 2017-12-31（2017Q4）归母净利 2,474.863M 中含终止经营项目「视作出售猎豹移动（Cheetah Mobile）子公司」收益 2,224.291M（HKEX 2017 年度业绩公告 Gain on deemed disposal of a subsidiary，非经常、非现金经营利得），净利率/环比与占比类派生指标请按持续经营口径剔除后解读；该季 gross/opInc/tax 取自年报第四季度单季列（768.653 / 137.492 / −5.475）。"
+      "notes": "single-quarter series trimmed to continuous run from 2013-03-31; HKEX cumulative periods differenced to single quarters at integration (Q2=H1−Q1, Q3=9M−H1, Q4=FY−9M); periodType tags q1–q4/annual; bars render single quarters only; 环比 restricted to adjacent ≤100d periods. 2017-12-31（2017Q4）归母净利 2,474.863M 中含终止经营项目「视作出售猎豹移动（Cheetah Mobile）子公司」收益 2,224.291M（HKEX 2017 年度业绩公告 Gain on deemed disposal of a subsidiary，非经常、非现金经营利得），净利率/环比与占比类派生指标请按持续经营口径剔除后解读；该季 gross/opInc/tax 取自年报第四季度单季列（768.653 / 137.492 / −5.475）。 2026Q3 直接取 2026-11-25 业绩公告「截至九月三十日止三個月」单季列（东财该期尚未更新，无第二来源）；sga = 销售及分销 418.692 + 行政 185.238，股份酬金開支 81.640 为独立费用行未并入；tax = −69.750（所得税收益）。"
     },
     "005930.KS": {
       "name": "Samsung Electronics",
@@ -37384,9 +37410,22 @@
           "gross": 11297.85,
           "opInc": 5020.6,
           "sga": 6891.35
+        },
+        {
+          "end": "2026-09-30",
+          "revenue": 10026.485,
+          "netInc": 1032.52,
+          "periodType": "interim",
+          "cumulative": true,
+          "fxToUsd": 0.14915355,
+          "fxDate": "2026-09-30",
+          "gross": 4483.419,
+          "opInc": 1393.972,
+          "sga": 3295.473,
+          "tax": 336.198
         }
       ],
-      "notes": "HKEX filer 中国旺旺 Want Want China (TW-origin, reports in RMB): annual + interim + sparse Q3 cumulative disclosures, included as-disclosed cumulative series, NOT differenced. FISCAL-YEAR CHANGE: FYE moved from 12-31 to 3-31; FY2017/18 is a 15-month transition period (2017-01-01..2018-03-31, revenue 24,854.462M RMB per HKEX announcement ltn20180605212_c.pdf) — not included as a separate row (NP attributable not machine-extractable; CY2017 annual absent from eastmoney rows). Period ends corrected to eastmoney REPORT_DATE (STD_REPORT_DATE is one quarter early for this issuer). Q3 (9M cumulative) discontinued after 2017-09-30. Early fiscal years originally reported in USD (originalCurrency flag). Source: eastmoney RPT_HKF10_FN_MAININDICATOR via batch3 staging + HKEX PDF. Watchlist ticker 0151.HK. fxToUsd(2026-10-30 修复): 原近端多期误用 0.120824(2005 年 8.28 倒数), 已改为各期期末 ECB/frankfurter 真实 USD/CNY 汇率; 数值本身未改动."
+      "notes": "HKEX filer 中国旺旺 Want Want China (TW-origin, reports in RMB): annual + interim + sparse Q3 cumulative disclosures, included as-disclosed cumulative series, NOT differenced. FISCAL-YEAR CHANGE: FYE moved from 12-31 to 3-31; FY2017/18 is a 15-month transition period (2017-01-01..2018-03-31, revenue 24,854.462M RMB per HKEX announcement ltn20180605212_c.pdf) — not included as a separate row (NP attributable not machine-extractable; CY2017 annual absent from eastmoney rows). Period ends corrected to eastmoney REPORT_DATE (STD_REPORT_DATE is one quarter early for this issuer). Q3 (9M cumulative) discontinued after 2017-09-30. Early fiscal years originally reported in USD (originalCurrency flag). Source: eastmoney RPT_HKF10_FN_MAININDICATOR via batch3 staging + HKEX PDF. Watchlist ticker 0151.HK. fxToUsd(2026-10-30 修复): 原近端多期误用 0.120824(2005 年 8.28 倒数), 已改为各期期末 ECB/frankfurter 真实 USD/CNY 汇率; 数值本身未改动. FY2027 H1（2026-04-01..2026-09-30，periodType interim，cumulative:true）取自 2026-11-23 中期业绩公佈「截至9月30日止六個月」列（HKEXnews 2026112300250_c.pdf），与东财 RPT_HKF10_FN_INCOME 2026-09-30 中报行逐位一致；3 月财年，勿按自然年 Q3 解读。"
     },
     "09633.HK": {
       "name": "Nongfu Spring",
@@ -38028,9 +38067,22 @@
           "opInc": 10870.17,
           "rd": 9231.28,
           "sga": 10130.18
+        },
+        {
+          "end": "2026-09-30",
+          "revenue": 107239.525,
+          "netInc": 3875.581,
+          "periodType": "q3",
+          "fxToUsd": 0.14915355,
+          "fxDate": "2026-09-30",
+          "gross": 21614.507,
+          "opInc": 6571.95,
+          "rd": 9242.571,
+          "sga": 10235.586,
+          "tax": 723.097
         }
       ],
-      "notes": "HKEX filer 小米集团 Xiaomi Corporation (watchlist ticker XIACF = OTC ADR, absent from EDGAR with no financial filings — data via HK listing): full quarterly cumulative disclosure chain from 2017-03-31, differenced to single quarters (q1..q4, same convention as other hk-mixed entries); 2015/2016 annual-only disclosures kept as-disclosed cumulative annual periods. Latest 2026-06-30. Source: eastmoney RPT_HKF10_FN_MAININDICATOR (fetched 2026-10-27). fx: frankfurter CNY→USD per period end, peg fallback 1/8.2765."
+      "notes": "HKEX filer 小米集团 Xiaomi Corporation (watchlist ticker XIACF = OTC ADR, absent from EDGAR with no financial filings — data via HK listing): full quarterly cumulative disclosure chain from 2017-03-31, differenced to single quarters (q1..q4, same convention as other hk-mixed entries); 2015/2016 annual-only disclosures kept as-disclosed cumulative annual periods. Latest 2026-06-30. Source: eastmoney RPT_HKF10_FN_MAININDICATOR (fetched 2026-10-27). fx: frankfurter CNY→USD per period end, peg fallback 1/8.2765. 2026Q3 单季 = 东财 9M（2026-09-30）− H1（2026-06-30）逐字段差分，已与 2026-11-24 业绩公告单季列核对（公告为人民币百万元 1 位小数，偏差 ≤0.05）；netInc 为归母（NCI 0.675 已剔除）。"
     },
     "603866.SH": {
       "name": "桃李面包",

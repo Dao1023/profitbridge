@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-26",
+  "generatedAt": "2026-12-01",
   "generator": "node scripts/gen_bridge_gap_baseline.mjs",
   "definition": "gap = opInc − (gross − rd − sga); entries have |gap| > 1% × |revenue|; periods missing opInc/gross/rd/sga/revenue are skipped",
   "thresholdPct": 1,
   "note": "回归基线：已有期允许 gap 变化，但基线外的新期会让 tests/verify_opinc_bridge_gap.mjs 变红。新增缺口必须人工确证是「as-reported 口径（经营内其他项/减值/处置）」还是「取数错误」，再重跑生成脚本并与数据修正同一 commit。精确白名单（LI/BIDU/BABA/ZH）在测试里逐期断言，不在此文件。",
-  "count": 769,
+  "count": 772,
   "entries": [
     {
       "ticker": "NVDA",
@@ -1951,6 +1951,12 @@
       "revenue": 104643.044
     },
     {
+      "ticker": "03690.HK",
+      "end": "2026-09-30",
+      "gap": 3112.048,
+      "revenue": 115555.935
+    },
+    {
       "ticker": "00981.HK",
       "end": "2007-03-31",
       "gap": 162.36,
@@ -2363,6 +2369,12 @@
       "end": "2026-06-30",
       "gap": -50.15,
       "revenue": 2510.419
+    },
+    {
+      "ticker": "03888.HK",
+      "end": "2026-09-30",
+      "gap": -36.158,
+      "revenue": 2438.536
     },
     {
       "ticker": "066570.KS",
@@ -4415,6 +4427,12 @@
       "end": "2026-06-30",
       "gap": 8622.71,
       "revenue": 108921.609
+    },
+    {
+      "ticker": "01810.HK",
+      "end": "2026-09-30",
+      "gap": 4435.6,
+      "revenue": 107239.525
     },
     {
       "ticker": "603866.SH",
