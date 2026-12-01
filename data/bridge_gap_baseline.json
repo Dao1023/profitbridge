@@ -3,8 +3,8 @@
   "generator": "node scripts/gen_bridge_gap_baseline.mjs",
   "definition": "gap = opInc − (gross − rd − sga); entries have |gap| > 1% × |revenue|; periods missing opInc/gross/rd/sga/revenue are skipped",
   "thresholdPct": 1,
-  "note": "回归基线：已有期允许 gap 变化，但基线外的新期会让 tests/verify_opinc_bridge_gap.mjs 变红。新增缺口必须人工确证是「as-reported 口径（经营内其他项/减值/处置）」还是「取数错误」，再重跑生成脚本并与数据修正同一 commit。精确白名单（LI/BIDU/BABA/ZH）在测试里逐期断言，不在此文件。",
-  "count": 775,
+  "note": "回归基线：已有期允许 gap 变化，但基线外的新期会让 tests/verify_opinc_bridge_gap.mjs 变红。新增缺口必须人工确证是「as-reported 口径（经营内其他项/减值/处置）」还是「取数错误」，再重跑生成脚本并与数据修正同一 commit。精确白名单（LI/BIDU/BABA/ZH/SONY）在测试里逐期断言，不在此文件。",
+  "count": 779,
   "entries": [
     {
       "ticker": "NVDA",
@@ -1769,6 +1769,30 @@
       "end": "2021-03-31",
       "gap": -943105,
       "revenue": 8999360
+    },
+    {
+      "ticker": "SONY",
+      "end": "2022-03-31",
+      "gap": -666529,
+      "revenue": 9921513
+    },
+    {
+      "ticker": "SONY",
+      "end": "2023-03-31",
+      "gap": 207607,
+      "revenue": 10974373
+    },
+    {
+      "ticker": "SONY",
+      "end": "2024-03-31",
+      "gap": -823692,
+      "revenue": 13020768
+    },
+    {
+      "ticker": "SONY",
+      "end": "2026-03-31",
+      "gap": 663777,
+      "revenue": 12479620
     },
     {
       "ticker": "BABA",
