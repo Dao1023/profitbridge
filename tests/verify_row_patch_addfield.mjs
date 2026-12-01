@@ -128,5 +128,34 @@ const writePatch = (name, body) => {
     'all add-field patches are TME opInc');
 }
 
+// ---------- G) SONY 20 格（15 覆盖 + 5 新增年度字段）落在磁盘上且键序正确 ----------
+{
+  const sony = loadPatches(ROOT, 'data/staging/patches/2026-12-01_sony_opinc.json').patches;
+  ok(sony.length === 20, `SONY patch file has 20 patches (got ${sony.length})`);
+  ok(sony.every(p => p.ticker === 'SONY' && p.field === 'opInc'), 'SONY patch file only touches SONY opInc');
+  const sonyAdds = sony.filter(p => p.add === true);
+  ok(sonyAdds.length === 5, `SONY has 5 add-field patches (got ${sonyAdds.length})`);
+  ok(sony.length - sonyAdds.length === 15, 'SONY has 15 override patches');
+  ok(JSON.stringify(sonyAdds.map(p => p.end).sort()) ===
+    JSON.stringify(['2022-03-31', '2023-03-31', '2024-03-31', '2025-03-31', '2026-03-31']),
+    'SONY add-field periods are exactly FY2022-FY2026 annuals');
+
+  const profit = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/profit.json'), 'utf8'));
+  for (const p of sony) {
+    const q = (profit.companies.SONY.quarters || []).find(x => x.end === p.end);
+    ok(!!q, `SONY ${p.end} exists on disk`);
+    if (!q) continue;
+    const keys = Object.keys(q);
+    if (p.add === true) {
+      ok(q[p.field] === p.value, `SONY ${p.end} add ${p.field} == ${p.value} (got ${q[p.field]})`);
+      ok(keys.indexOf(p.field) === keys.indexOf('gross') + 1,
+        `SONY ${p.end} ${p.field} sits immediately after gross`, keys);
+      ok(keys.includes('gross'), `SONY ${p.end} has a gross anchor`);
+    } else {
+      ok(q[p.field] === p.new, `SONY ${p.end} override ${p.field} == ${p.new} (got ${q[p.field]})`);
+    }
+  }
+}
+
 console.log(fails ? `\nFAILED (${fails})` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

@@ -5,17 +5,19 @@
  * 但「口径被悄悄改回聚合站标准化值」或「补数引入新的口径差」必须被抓住。
  *
  * 三层断言:
- *   A1. 精确缺口层 — 已改 as-reported 的门户 (LI/BIDU/BABA/ZH) 逐期白名单，gap 必须等于登记值 ±0.01；
+ *   A1. 精确缺口层 — 已改 as-reported 的门户 (LI/BIDU/BABA/ZH/SONY) 逐期白名单，gap 必须等于登记值 ±0.01；
  *       白名单外的门户缺口也算失败（防止悄悄新增）。
- *   A2. 精确 opInc 层 — TME 26 期（16 季 + 10 年）的 opInc 逐期锁定为 as-reported 值。TME 季报不单列 rd、
- *       年报不单列 sga，gross − rd − sga 不可算（hasAll=false），无法用数值 gap 登记；这里只断言 opInc
- *       不回退到 stockanalysis 标准化值。SONY 5 期仍未逐格回一手，保持 pending，不进入任何精确白名单。
- *   B. 基线层 — data/bridge_gap_baseline.json 是全站快照 (775 期 / 42 家，|gap|>1%×revenue)。
+ *   A2. 精确 opInc 层 — TME 26 期（16 季 + 10 年）与 SONY 20 期（15 季 + 5 年）的 opInc 逐期锁定为
+ *       as-reported 值。TME 季报不单列 rd、年报不单列 sga，gross − rd − sga 不可算（hasAll=false）；
+ *       SONY 季报 rd 为 null，同样不能登记数值 gap。这里只断言 opInc 不回退到 stockanalysis 标准化值。
+ *   B. 基线层 — data/bridge_gap_baseline.json 是全站快照 (779 期 / 42 家，|gap|>1%×revenue)。
  *      已有期允许 gap 变化（修数本来就会变），但**基线外的新期** → 红；提示先确证口径再重跑
  *      `node scripts/gen_bridge_gap_baseline.mjs`，并把基线更新与数据修正放同一 commit。
  *
- * SONY 5 期 (−608,126 … −943,105，FY2017–FY2021) 的 FS 分部口径差尚未逐格回一手 20-F，按 parent
- * 要求标 pending，不进入精确白名单；它们仍在基线里，不会被本测试当成新缺口。
+ * SONY 20 期（2026-12-01）：季报 revenue 混 original / IFRS 17 restated / 持续经营三层口径，
+ * opInc 必须配当期 revenue 的同一口径（2024-06/09/12 是持续经营 249,121/389,341/422,969，
+ * 不是原始 6-K 的 279,106/455,077/469,331）；年度 9 期有完整 gross−rd−sga，进入 A1 精确缺口白名单，
+ * 季度 11 期 rd=null 只能进 A2 opInc-only 白名单。明细见 docs/KNOWN_CAVEATS.md 第十七节。
  *
  * Run: node tests/verify_opinc_bridge_gap.mjs   (pure data assertions, no browser, no server)
  */
@@ -26,6 +28,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const P = JSON.parse(fs.readFileSync(new URL('../data/profit.json', import.meta.url), 'utf8'));
 const BASELINE = JSON.parse(fs.readFileSync(new URL('../data/bridge_gap_baseline.json', import.meta.url), 'utf8'));
 const PATCH = JSON.parse(fs.readFileSync(new URL('../data/staging/patches/2026-11-26_opinc.json', import.meta.url), 'utf8'));
+const PATCH_SONY = JSON.parse(fs.readFileSync(new URL('../data/staging/patches/2026-12-01_sony_opinc.json', import.meta.url), 'utf8'));
 
 const THRESHOLD = 0.01;      // 1% × revenue
 const TOL = 0.01;            // 精确层容差 (CNY-M)
@@ -69,10 +72,21 @@ const EXACT = [
   { ticker: 'DIDIY', end: '2021-09-30', gap: -2200, reason: '6-K 0001104659-21-154310: SA 加回资产减记 −2,200（−6,854→−9,054）' },
   // ZH（本次 patch）
   { ticker: 'ZH', end: '2025-12-31', gap: -126.344, reason: 'FY2025 20-F XBRL: GoodwillImpairmentLoss 126.344 在经营费用内' },
+  // SONY（2026-12-01 第十七节）：年度行有完整 gross/rd/sga，9 期超阈值全部逐期登记。
+  // FY2017–FY2021 为金融服务分部费用（及权益法）不在 gross−rd−sga 内；FY2022–FY2026 为本次 5 个新增年度字段。
+  { ticker: 'SONY', end: '2017-03-31', gap: -608126, reason: 'FY2017 金融服务分部费用 910,144 + other operating expense 149,001 − 权益法 3,563，均不在 gross−rd−sga 内（既有基线）' },
+  { ticker: 'SONY', end: '2018-03-31', gap: -579148, reason: 'FY2018 金融服务分部费用 1,042,163 + other operating expense 4,072 − 权益法 8,569（既有基线）' },
+  { ticker: 'SONY', end: '2019-03-31', gap: -562675, reason: 'FY2019 金融服务分部费用 1,112,446，other operating income 71,568 与权益法亏损 2,999 部分抵回（既有基线）' },
+  { ticker: 'SONY', end: '2020-03-31', gap: -659337, reason: 'FY2020 金融服务分部费用 1,171,875，other operating income 3,611 与权益法 9,637 部分抵回（既有基线）' },
+  { ticker: 'SONY', end: '2021-03-31', gap: -943105, reason: 'FY2021 金融服务分部费用 1,488,963，权益法与其他经营项净额抵回后仍有缺口（既有基线）' },
+  { ticker: 'SONY', end: '2022-03-31', gap: -666529, reason: '新增年度：rd 618,368 − 金融服务费用 1,374,037 + other operating income 65,494 + 权益法 23,646' },
+  { ticker: 'SONY', end: '2023-03-31', gap: 207607, reason: '新增年度（FY2023 restated 列）：rd 735,698 − 金融服务费用 564,561 + other operating income 12,021 + 权益法 24,449' },
+  { ticker: 'SONY', end: '2024-03-31', gap: -823692, reason: '新增年度：rd 742,772 − 金融服务费用 1,606,370 + other operating income 29,404 + 权益法 10,502' },
+  { ticker: 'SONY', end: '2026-03-31', gap: 663777, reason: '新增年度（金融业务已终止经营，无 FS 费用）：rd 762,027 − other operating expense 34,056 − 权益法 64,194' },
 ];
 // DIDIY 只登记本次改动的 2021-09 一格；其余期（2023-09 / 2026-06 等）未在本批回一手，
 // 不强行列入门户白名单，避免用未确证的值把测试锁死；它们仍在基线快照里受「只断增」保护。
-const PORTALS = ['LI', 'BIDU', 'BABA', 'ZH'];
+const PORTALS = ['LI', 'BIDU', 'BABA', 'ZH', 'SONY'];
 
 // ---------- A2. 精确 opInc 层：桥不可算的 TME 逐期锁定 ----------
 // TME 季报只有 revenue/gross/sga（rd 为 null）、年报只有 revenue/gross/rd（sga undefined），
@@ -110,6 +124,32 @@ const TME_OPINC = [
   ['2025-12-31', 13364, '0000950103-26-003848', 'FY2025 Q4 6-K YTD 列'],
 ];
 
+// ---------- A2b. 精确 opInc 层：SONY 20 期（15 季 + 5 年）逐期锁定 ----------
+// 季报 rd=null，无法登记数值 gap；年度行虽可算 gap，但 5 个新增字段本身也必须锁值。
+// [end, opInc, basis, accn]；basis: original / restated-ifrs17 / restated / restated-discontinued。
+const SONY_OPINC = [
+  ['2021-09-30', 318459, 'original', '0001157523-21-001265'],
+  ['2021-12-31', 465183, 'original', '0001157523-22-000132'],
+  ['2022-03-31', 1202339, 'original', '0001193125-22-183263'],
+  ['2022-06-30', 364865, 'restated-ifrs17', '0001157523-23-001290'],
+  ['2022-09-30', 369403, 'restated-ifrs17', '0001157523-23-001695'],
+  ['2022-12-31', 421581, 'restated-ifrs17', '0001193125-24-034797'],
+  ['2023-03-31', 1302389, 'restated', '0001193125-24-167500'],
+  ['2023-06-30', 253042, 'original', '0001157523-23-001290'],
+  ['2023-09-30', 263009, 'original', '0001157523-23-001695'],
+  ['2023-12-31', 463338, 'original', '0001193125-24-034797'],
+  ['2024-03-31', 1208831, 'original', '0001193125-24-167500'],
+  ['2024-06-30', 249121, 'restated-discontinued', '0001104659-25-074877'],
+  ['2024-09-30', 389341, 'restated-discontinued', '0001104659-25-109515'],
+  ['2024-12-31', 422969, 'restated-discontinued', '0001104659-26-010546'],
+  ['2025-03-31', 1407163, 'original', '0001193125-25-143137'],
+  ['2025-06-30', 339955, 'original', '0001104659-25-074877'],
+  ['2025-09-30', 428974, 'original', '0001104659-25-109515'],
+  ['2025-12-31', 515041, 'original', '0001104659-26-010546'],
+  ['2026-03-31', 1447507, 'original', '0001193125-26-274893'],
+  ['2026-06-30', 476499, 'original', '0001104659-26-088915'],
+];
+
 const exactKeys = new Set();
 ok(TME_OPINC.length === 26, `TME opInc whitelist has 26 periods (got ${TME_OPINC.length}: 16 quarters + 10 annuals)`);
 for (const e of EXACT) {
@@ -135,6 +175,22 @@ for (const [end, value, accn, column] of TME_OPINC) {
     `TME ${end} opInc = ${value} ±${TOL} (got ${q.opInc}) — as-reported 含 interest income + other gains, net；${accn} ${column}`);
 }
 
+// SONY 20 期：opInc-only 锁定，同时校验 basis/accn 元数据没有丢失
+const sonyKeys = new Set();
+ok(SONY_OPINC.length === 20, `SONY opInc whitelist has 20 periods (got ${SONY_OPINC.length}: 15 quarters + 5 annuals)`);
+for (const [end, value, basis, accn] of SONY_OPINC) {
+  const key = `SONY|${end}`;
+  ok(!sonyKeys.has(key), `SONY ${end} 只登记一次`);
+  sonyKeys.add(key);
+  ok(['original', 'restated', 'restated-ifrs17', 'restated-discontinued'].includes(basis), `SONY ${end} basis 合法 (${basis})`);
+  ok(/^\d{10}-\d{2}-\d{6}$/.test(accn), `SONY ${end} accn 合法 (${accn})`);
+  const q = rowOf('SONY', end);
+  ok(!!q, `SONY ${end} exists`);
+  if (!q) continue;
+  ok(typeof q.opInc === 'number' && Math.abs(q.opInc - value) <= TOL,
+    `SONY ${end} opInc = ${value} ±${TOL} (got ${q.opInc}) — ${basis} ${accn}`);
+}
+
 // 门户公司所有超过阈值的缺口都必须在白名单里（不允许悄悄新增/漂移出白名单）
 for (const tk of PORTALS) {
   for (const q of (P.companies[tk]?.quarters || [])) {
@@ -149,6 +205,15 @@ ok(PATCH.patches.length === 4, `patch file has 4 patches (got ${PATCH.patches.le
 for (const p of PATCH.patches) {
   const q = rowOf(p.ticker, p.end);
   ok(!!q && q[p.field] === p.new, `${p.ticker} ${p.end} ${p.field} == patch new ${p.new} (got ${q?.[p.field]})`);
+}
+
+// SONY 20 格 patch（15 覆盖 + 5 新增字段）必须已经落在磁盘上
+ok(PATCH_SONY.patches.length === 20, `SONY patch file has 20 patches (got ${PATCH_SONY.patches.length})`);
+ok(PATCH_SONY.patches.filter(p => p.add === true).length === 5, 'SONY patch file has 5 add-field patches');
+for (const p of PATCH_SONY.patches) {
+  const q = rowOf(p.ticker, p.end);
+  const expected = p.add === true ? p.value : p.new;
+  ok(!!q && q[p.field] === expected, `${p.ticker} ${p.end} ${p.field} == SONY patch ${expected} (got ${q?.[p.field]})`);
 }
 
 // ---------- B. 基线层：全站只断增 ----------
