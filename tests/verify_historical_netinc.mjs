@@ -5,7 +5,10 @@
 
    Run: node tests/verify_historical_netinc.mjs   (pure data assertions, no browser, no server)
    Sources: DART 연결 손익계산서 '지배기업(의) 소유주지분' single-quarter column, cross-checked with
-   Naver 금융 지배주주순이익 (억원, rounded) — see the patch file's _meta.sources for rcpNo/URLs. */
+   Naver 금융 지배주주순이익 (억원, rounded) — see the patch file's _meta.sources for rcpNo/URLs.
+   2026-12-01: SONY five annual netInc cells switched from ProfitLoss (total, incl. NCI) to
+   attributable incl. discontinued ops via data/staging/patches/2026-12-01_sony_netinc.json;
+   the six 2024-06..2025-12 quarterly rows are locked at their as-disclosed values (口径 A 未采用). */
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadPatches, applyRowPatches } from '../scripts/lib/row_patches.mjs';
@@ -112,7 +115,45 @@ for (const [tk, v] of Object.entries(FY2025)) {
   ok(approx(sum3 + impliedQ4, annual.netInc, 1e-9), `${tk} Σquarters + implied Q4 = FY2025`);
 }
 
-// ---- F. mirror is a deep-equal copy (the patch writer keeps data/profit.json.js in sync) ----
+// ---- F. SONY annual netInc = attributable to owners (2026-12-01); quarterly rows stay as disclosed ----
+// Product decision: netInc uses the company-reported attributable bottom line INCLUDING discontinued
+// operations (headline consistency). Only the five annual cells switch from ProfitLoss (total, incl.
+// NCI); the six quarterly rows from 2024-06 keep their as-disclosed values. See KNOWN_CAVEATS §17-7.
+const SONY_FY = {
+  '2022-03-31': 882178,
+  '2023-03-31': 1005277,
+  '2024-03-31': 970573,
+  '2025-03-31': 1141600,
+  '2026-03-31': -326865,
+};
+const SONY_Q_FROZEN = {
+  '2024-06-30': 231638,
+  '2024-09-30': 338496,
+  '2024-12-31': 373739,
+  '2025-06-30': 236909,
+  '2025-09-30': 361968,
+  '2025-12-31': -1008612,
+};
+for (const [end, v] of Object.entries(SONY_FY)) {
+  const q = P.companies.SONY.quarters.find(x => x.end === end);
+  ok(q && q.netInc === v, `SONY ${end} netInc = ${v} attributable (got ${q && q.netInc})`);
+}
+for (const [end, v] of Object.entries(SONY_Q_FROZEN)) {
+  const q = P.companies.SONY.quarters.find(x => x.end === end);
+  ok(q && q.netInc === v, `SONY ${end} netInc stays as-disclosed ${v} (got ${q && q.netInc})`);
+}
+ok(/归母且含终止经营/.test(String(P.companies.SONY.notes || '')),
+  'SONY notes document the attributable-incl-discontinued basis');
+const sonyNetIncPatch = loadPatches(ROOT, 'data/staging/patches/2026-12-01_sony_netinc.json');
+ok(sonyNetIncPatch.patches.length === 5
+  && sonyNetIncPatch.patches.every(p => p.ticker === 'SONY' && p.field === 'netInc'),
+  'SONY netInc patch file: exactly 5 SONY/netInc patches');
+for (const p of sonyNetIncPatch.patches) {
+  ok(SONY_FY[p.end] === p.new && p.old !== p.new,
+    `patch ${p.end} maps ${p.old} -> ${p.new} (locked value ${SONY_FY[p.end]})`);
+}
+
+// ---- G. mirror is a deep-equal copy (the patch writer keeps data/profit.json.js in sync) ----
 ok(JSON.stringify(JSON.parse(MIRROR)) === JSON.stringify(P), 'data/profit.json.js mirror deep-equals data/profit.json');
 
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS (historical netInc corrections)');
