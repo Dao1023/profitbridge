@@ -1,0 +1,135 @@
+{
+  "_meta": {
+    "id": "2026-12-01_netinc_parent",
+    "created": "2026-12-01",
+    "field": "netInc",
+    "scope": "TME (CIK 1744676) 9 annual netInc cells (2016-12-31..2025-12-31) + DIDIY (CIK 1764757) 2 annual netInc cells (2024-12-31, 2025-12-31). Only netInc; revenue / gross / opInc / rd / sga / tax and every quarterly row are frozen. DELIBERATELY NOT TOUCHED: DIDIY 2022-12-31 and 2023-12-31 (US GAAP attributable, self-consistent with the same-year US GAAP opInc/gross), TSM 4 rows (0.05-0.09% total-vs-parent gap), TME 2018-12-31 (not audited in this batch).",
+    "why": "The station column is labelled 净利润（归母）/net income attributable to owners of the parent, but these 11 annual cells were carrying the IFRS consolidated bottom line ifrs-full:ProfitLoss, i.e. total profit including non-controlling interests. Each gap below is exactly the NCI line of the same 20-F statement, so the cells were the wrong concept, not a stale/incorrect value. Root cause fixed in scripts/fetch_profit.mjs (IFRS netInc now resolves to the attributable concept; see fix(fetch) commit).",
+    "basis_rule": "new = ifrs-full:ProfitLossAttributableToOwnersOfParent for the same fiscal year (same accrued period, no restatement-column mixing) as the revenue already on disk; where XBRL has no fact yet (TME FY2025, DIDIY FY2025) the value is taken from the 20-F income statement of that year. NCI = ProfitLoss - attributable, and old = total, so old - new = NCI exactly.",
+    "sources_note": "Two-way verification: SEC XBRL ifrs-full:ProfitLossAttributableToOwnersOfParent vs the 20-F R-table columns, recorded in tmp-audit-netinc/mismatch.csv (kind=total_vs_parent) and tmp-audit-didiy/REPORT.md. Per-row accession numbers below. old values are bit-identical to the on-disk data/profit.json at baseline main e35b057.",
+    "consumers": "scripts/merge_batches.mjs (full/out-dir rebuild via DEFAULT_PATCH_FILES, applied before reconcile); row_patches refuses to run when the on-disk value is neither old nor new; tests/verify_historical_netinc.mjs asserts all 11 cells."
+  },
+  "patches": [
+    {
+      "ticker": "TME",
+      "end": "2016-12-31",
+      "field": "netInc",
+      "old": 85,
+      "new": 82,
+      "basis": "ifrs-full attributable",
+      "nci": 3,
+      "accn": "0001564590-19-012066",
+      "note": "FY2016：站内 85 = ifrs-full:ProfitLoss（Total，含少数股东 3），归母 82；取自 FY2018 20-F 比较列"
+    },
+    {
+      "ticker": "TME",
+      "end": "2017-12-31",
+      "field": "netInc",
+      "old": 1319,
+      "new": 1326,
+      "basis": "ifrs-full attributable",
+      "nci": -7,
+      "accn": "0001564590-19-012066",
+      "note": "FY2017：站内 1,319 = ProfitLoss（Total，少数股东 -7，即少数股东分担亏损），归母 1,326；取自 FY2018 20-F 比较列"
+    },
+    {
+      "ticker": "TME",
+      "end": "2019-12-31",
+      "field": "netInc",
+      "old": 3977,
+      "new": 3982,
+      "basis": "ifrs-full attributable",
+      "nci": -5,
+      "accn": "0001564590-20-012674",
+      "note": "FY2019：站内 3,977 = ProfitLoss（Total，少数股东 -5），归母 3,982；FY2019 20-F"
+    },
+    {
+      "ticker": "TME",
+      "end": "2020-12-31",
+      "field": "netInc",
+      "old": 4176,
+      "new": 4155,
+      "basis": "ifrs-full attributable",
+      "nci": 21,
+      "accn": "0001193125-21-111096",
+      "note": "FY2020：站内 4,176 = ProfitLoss（Total，少数股东 21），归母 4,155；FY2020 20-F"
+    },
+    {
+      "ticker": "TME",
+      "end": "2021-12-31",
+      "field": "netInc",
+      "old": 3215,
+      "new": 3029,
+      "basis": "ifrs-full attributable",
+      "nci": 186,
+      "accn": "0001193125-22-120210",
+      "note": "FY2021：站内 3,215 = ProfitLoss（Total，少数股东 186），归母 3,029；FY2021 20-F"
+    },
+    {
+      "ticker": "TME",
+      "end": "2022-12-31",
+      "field": "netInc",
+      "old": 3839,
+      "new": 3677,
+      "basis": "ifrs-full attributable",
+      "nci": 162,
+      "accn": "0000950170-23-014459",
+      "note": "FY2022：站内 3,839 = ProfitLoss（Total，少数股东 162），归母 3,677；FY2022 20-F"
+    },
+    {
+      "ticker": "TME",
+      "end": "2023-12-31",
+      "field": "netInc",
+      "old": 5220,
+      "new": 4920,
+      "basis": "ifrs-full attributable",
+      "nci": 300,
+      "accn": "0000950170-24-045593",
+      "note": "FY2023：站内 5,220 = ProfitLoss（Total，少数股东 300），归母 4,920；FY2023 20-F"
+    },
+    {
+      "ticker": "TME",
+      "end": "2024-12-31",
+      "field": "netInc",
+      "old": 7109,
+      "new": 6644,
+      "basis": "ifrs-full attributable",
+      "nci": 465,
+      "accn": "0000950170-25-056949",
+      "note": "FY2024：站内 7,109 = ProfitLoss（Total，少数股东 465），归母 6,644；FY2024 20-F"
+    },
+    {
+      "ticker": "TME",
+      "end": "2025-12-31",
+      "field": "netInc",
+      "old": 11353,
+      "new": 11056,
+      "basis": "ifrs-full attributable",
+      "nci": 297,
+      "accn": "0001193125-26-160257",
+      "note": "FY2025：站内 11,353 = ProfitLoss（Total，少数股东 297），归母 11,056；SEC XBRL 暂无该期事实，取 FY2025 20-F 利润表原文"
+    },
+    {
+      "ticker": "DIDIY",
+      "end": "2024-12-31",
+      "field": "netInc",
+      "old": 1274.8,
+      "new": 1258.329,
+      "basis": "ifrs-full attributable",
+      "nci": 16.459,
+      "accn": "0001410578-25-000806",
+      "note": "FY2024（IFRS 首年）：站内 1,274.8 = ifrs-full:ProfitLoss（Total 1,274.788，少数股东 16.459），归母 1,258.329；FY2024 20-F"
+    },
+    {
+      "ticker": "DIDIY",
+      "end": "2025-12-31",
+      "field": "netInc",
+      "old": 1005.2,
+      "new": 992.647,
+      "basis": "ifrs-full attributable",
+      "nci": 12.509,
+      "accn": "0001104659-26-042350",
+      "note": "FY2025（IFRS）：站内 1,005.2 = ProfitLoss（Total 1,005.156，少数股东 12.509），归母 992.647；SEC XBRL 暂无该期事实，取 FY2025 20-F 利润表原文"
+    }
+  ]
+}

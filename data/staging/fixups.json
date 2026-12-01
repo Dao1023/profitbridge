@@ -1769,7 +1769,7 @@
             "fxDate": "2026-06-30"
           }
         ],
-        "notes": "DIDIY: quarterly series (periodType 'q', Q1-Q3 as-disclosed; FY-end quarter not separately reported — annual row covers FY) backfilled from stockanalysis.com quarterly income statements as-reported CNY-M, fetched 2026-10-26, window 2021-09-30..2026-06-30; existing 20-F annual rows kept as periodType 'annual'. mixed 口径：年度与季度为不同期型，禁止跨 periodType 环比/同比（Q4=FY−9M 为推导值不入库）；同期型内比较请用 periodType 过滤. fx: frankfurter per period end (currency-api fallback), fxDate = rate date. 内部交叉校验 soft-pass（季度和 vs 年报偏差 0.5-2%，疑似年报重述/口径微调，如实记录）: 2022-12-31 dev 1.37%."
+        "notes": "DIDIY: quarterly series (periodType 'q', Q1-Q3 as-disclosed; FY-end quarter not separately reported — annual row covers FY) backfilled from stockanalysis.com quarterly income statements as-reported CNY-M, fetched 2026-10-26, window 2021-09-30..2026-06-30; existing 20-F annual rows kept as periodType 'annual'. mixed 口径：年度与季度为不同期型，禁止跨 periodType 环比/同比（Q4=FY−9M 为推导值不入库）；同期型内比较请用 periodType 过滤. fx: frankfurter per period end (currency-api fallback), fxDate = rate date. 内部交叉校验 soft-pass（季度和 vs 年报偏差 0.5-2%，疑似年报重述/口径微调，如实记录）: 2022-12-31 dev 1.37%. netInc 口径（2026-12-01）：①2022-12-31/-23,783.3 与 2023-12-31/493.5 为 US GAAP 归母（us-gaap:NetIncomeLoss），与同年度 US GAAP 的 opInc/gross 自洽；FY2024 起公司首次采用 IFRS（IFRS 1 首次采用），2024/2025 的净利原为 IFRS 合并含少数股东的本年利润（ifrs-full:ProfitLoss），本次改为 IFRS 归母 1,258.329/992.647（差额=当年少数股东损益 16.459/12.509，依据 FY2024/FY2025 20-F 利润表）。②若要把全序列统一到 IFRS 口径，2022/2023 应改为 -11,720.334/-4,793.564（差异主因：子公司优先股公允价值变动、投资净收益，见 FY2024 20-F Note 40 桥），本批未做。③2022/2023 的 opInc/gross 为 US GAAP、2024/2025 为 IFRS，跨准则不可直接比较。"
       }
     },
     {

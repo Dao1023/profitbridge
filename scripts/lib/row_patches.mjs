@@ -45,6 +45,9 @@ export const DEFAULT_PATCH_FILES = [
   'data/staging/patches/2026-11-26_opinc_wave3.json',
   'data/staging/patches/2026-12-01_sony_opinc.json',
   'data/staging/patches/2026-12-01_sony_netinc.json',
+  // 必须排在 sony_netinc 之后：TME 的 opInc 已由 opinc_wave3 打过补丁，netInc 与 opInc 互不重叠，
+  // 但 netInc 归母修正要在所有既有的「total -> 归母」修正之后落地，保证重建幂等且 last-writer 明确。
+  'data/staging/patches/2026-12-01_netinc_parent.json',
 ];
 
 /** Load + validate a patch file. Accepts bare array or {_meta, patches:[...]}. */
