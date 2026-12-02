@@ -21,7 +21,7 @@
 
 ## 覆盖范围
 
-**93 家公司 · 3,789 期（3,410 单季 + 331 年度 + 48 中期） · 7 个市场**（实测统计自合并后 `data/profit.json`，2026-12-01）。国家电网（SGCC，未上市央企）以银行间债市发行人在上海清算所披露的报表入库：2016Q1–2026Q3 共 41 个单季（`frequency:"q"`，Q1 取自一季报 `direct`，Q2/Q3/Q4 由累计数差分 `diff`，四季度求和逐位等于经审计年报），人民币百万元、as reported；2018Q1 上清所无披露、2018Q2 缺 Q1 无法差分、2026Q4 未披露，均如实留空不插值；口径断层见 `docs/KNOWN_CAVEATS.md` 第十二节。美股条目无 64 季封顶，为 EDGAR XBRL 完整连续历史（AAPL 72 季、MSFT 77 季、CSCO 73 季等）；SPCX（SpaceX）IPO 后仅 2 季、CRWV 与 CBRS 同样低于 12 季护栏，均经豁免入主序列并标注短历史；7 期尾端缺口（V/KO/NXPI 10-Q、SONY/TSM/TME/DIDIY 20-F）已从 filing 内嵌 iXBRL 实抓补齐（SEC companyfacts 未收录该批申报财务 facts）。覆盖审计（2026-11-01）另记录 2 家共 3 期缺口：CBRS 缺 2 期、00151.HK 缺 FY2018，如实留白、不插值。
+**93 家公司 · 3,790 期（3,411 单季 + 331 年度 + 48 中期） · 7 个市场**（实测统计自合并后 `data/profit.json`，2026-12-02）。国家电网（SGCC，未上市央企）以银行间债市发行人在上海清算所披露的报表入库：2016Q1–2026Q3 共 41 个单季（`frequency:"q"`，Q1 取自一季报 `direct`，Q2/Q3/Q4 由累计数差分 `diff`，四季度求和逐位等于经审计年报），人民币百万元、as reported；2018Q1 上清所无披露、2018Q2 缺 Q1 无法差分、2026Q4 未披露，均如实留空不插值；口径断层见 `docs/KNOWN_CAVEATS.md` 第十二节。美股条目无 64 季封顶，为 EDGAR XBRL 完整连续历史（AAPL 72 季、MSFT 77 季、CSCO 73 季等）；SPCX（SpaceX）IPO 后仅 2 季、CRWV 与 CBRS 同样低于 12 季护栏，均经豁免入主序列并标注短历史；7 期尾端缺口（V/KO/NXPI 10-Q、SONY/TSM/TME/DIDIY 20-F）已从 filing 内嵌 iXBRL 实抓补齐（SEC companyfacts 未收录该批申报财务 facts）。覆盖审计（2026-11-01）另记录 2 家共 3 期缺口：CBRS 缺 2 期、00151.HK 缺 FY2018，如实留白、不插值。
 
 | 市场 | 公司数 | 期数 | 口径 |
 | --- | --- | --- | --- |

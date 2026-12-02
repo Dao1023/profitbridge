@@ -651,6 +651,71 @@ FY2016/FY2017 的归母值取自 FY2018 20-F 的比较列（公司 2018 年上�
 
 ---
 
+## 十九、TCOM（携程）2026Q3 入库：HKEX 单季公告口径（2026-12-02）
+
+**数据源**：HKEXnews 公告 `2026120200003`（12 页）p.10「Unaudited Consolidated Statements of Income/(Loss)」，
+**单季 2026-07-01 ~ 09-30，CNY-M**，原表四列（Q3 2025 / Q2 2026 / Q3 2026 RMB / Q3 2026 USD）。
+**公告只有单季三列、无 9M 累计列**，故本批只入单季行，`periodType` 记 `"q"`（站内 TCOM 历史 33 行只有
+`annual` 与 `q` 两种期型，不引入 `q3` 这种第三类）；`fxToUsd` = 0.14915355（usdCny 6.7045，期末 2026-09-30）。
+**数据源为 HKEX 公告而非 EDGAR 6-K**：截至 2026-12-02 10:00 该季度 6-K 尚未在 EDGAR 发布，故本批未走 SEC 路径；
+后续 6-K 落地时应**保留本行**（数值同源），仅在差额出现时另做 patch 并在此登记。
+
+**profit 行（`data/staging/batch20.json`，已合入 `data/profit.json`）**：
+
+| 字段 | 值（CNY-M） | 原文行 |
+| --- | --- | --- |
+| `revenue` | 19,253 | Total net revenues |
+| `gross` | 15,607 | 19,253 − Cost of revenue 3,646 |
+| `rd` | 4,234 | Product development |
+| `sga` | 5,873 | Sales and marketing 4,633 + General and administrative 1,240 |
+| `opInc` | 5,500 | Income/(loss) from operations |
+| `tax` | 979 | Income tax expense |
+| `netInc` | 4,824 | 4,862 − NCI 37 − accretion 1（Net income attributable to Trip.com Group Limited） |
+
+**口径要点**（同步写入 `companies.TCOM.notes`，并与 `data/staging/fixups.json` 的 TCOM entry **同字面双写**——
+fixups 在 `scripts/merge_batches.mjs` 里是**整条目覆盖**，只改 `profit.json` 或只写 batch 都会被全量重建回退）：
+
+1. `netInc` 取**归母**：`Net income 4,862 − 少数股东损益 37 − 非控股权益 accretion 1 = 4,824`，即公告的
+   `Net income/(loss) attributable to Trip.com Group Limited`；不是合并 Total 4,862。
+2. `sga` = 销售及市场推广 4,633 + 一般及行政 1,240 = **5,873**，**不含产品研发**（`rd` 4,234 单列），
+   与站内 `sga` 定义一致；不可用「Sales and marketing」单行当 `sga`。
+3. `opInc` 取 `Income/(loss) from operations` **5,500**，不含利息收入 452、利息支出 93、其他收益 152；
+   税前利润 6,011 = 5,500 + 452 − 93 + 152，但这三项与权益法损益、所得税均不进入 `opInc`。
+4. **2026Q2 的 `sga` 含 SAMR 罚款约 5,180**（Q2 2026 G&A 6,332 vs 常态约 1,150），2026Q3 无此项，
+   两季 `sga` / `opInc`（Q2 −1,462）**不可直接环比**。
+5. 分部为 **2026Q3 起按季度分部分析披露**（此前只有年度分部），USD-M 由 CNY-M × 期末汇率 0.14915355 折算，
+   逐项 1 位小数后合计 **2,871.5**，与精确值 19,253 × 0.14915355 = 2,871.65 差约 **0.15** 属舍入，禁止据此判为口径错。
+
+**分部（`data/staging/segments_2026q3_tcom.json` → `data/segments.json`）**：
+
+| 分部（站内命名） | CNY-M | USD-M（存入） | 精确值 |
+| --- | --- | --- | --- |
+| Accommodation reservation | 8,539 | **1,273.6** | 1,273.62 |
+| Transportation ticketing | 6,222 | **928.0** | 927.87 |
+| Packaged tours | 1,834 | **273.5** | 273.55 |
+| Corporate travel | 822 | **122.6** | 122.60 |
+| Other | 1,836 | **273.8** | 273.85 |
+| 合计 | **19,253** | 2,871.5 | 2,871.65 |
+
+命名沿用站内既有 `Packaged tours` / `Other`（不用公告的 `Packaged-tour` / `Others`），否则会多出类目；
+历史 TCOM 的 17 个年度分部**未动**，`companies.TCOM.periodType` 仍为 `annual`（17 年度 > 1 季度），
+季度行由 `periodTypes["2026-09-30"] = "quarter"` 单独标注。
+
+**自洽校验**：`gross − rd − sga = 15,607 − 4,234 − 5,873 = 5,500 = opInc`（桥缺口 **0**）；
+分部五项合计 19,253 = `revenue`；4,862 − 37 − 1 = 4,824 = 归母净利。
+
+**入库面**：全站 93 家不变，期数 3,789 → **3,790**（+1 期）；`segments.json` 仅 +5 条分部 +
+1 个 `periodTypes` 键 + 顶层 `updated` 2026-11-26→2026-12-02。镜像 `data/profit.json.js` /
+`data/segments.json.js` 与源 deepEqual。
+
+**桥缺口基线**：`scripts/gen_bridge_gap_baseline.mjs` 重生成后 779 期 / 42 家，**新增 0 / 消失 0 / gap 无变化**，
+唯一改动是 `generatedAt` 2026-12-01→2026-12-02；基线里本就没有 TCOM 条目（本期 gap = 0，
+且 0 < 1% × 19,253 门槛）。**成因**：`Income/(loss) from operations` 在公告里本就是扣完研发/销售/管理后的
+5,500，与站内 `gross − rd − sga` 同口径；利息与其他收益（452 − 93 + 152 = +511）只进税前，不进桥，
+故不像某些 as-reported 公司的 opInc 那样带固定残差。
+
+---
+
 ## 修订记录
 
 - **2026-11-20**：复核修正 00992.HK（4.07× → annual ratio 1.00000，旧结论为比较口径错误）；BILI 移入第五节（20/20 残差 0）；NESN.SW / MC.PA 修复后移入第五节；STM「系统性负残差」按 35 期符号分布改为「双向残差（10 负 / 25 正）」；00981 Q3 行数 20→21 并注明差分侧不可站内复算；补充清单 NXPI 7.0%→6.6%、AMD 5.4%→5.3%；opEq/netEq 行号与 netEq 描述更新为 app.js:906-907 现状。
@@ -667,3 +732,4 @@ FY2016/FY2017 的归母值取自 FY2018 20-F 的比较列（公司 2018 年上�
 - **2026-12-01（SONY opInc）**：新增第十七节（SONY 15 季改值 + 5 个年度新增 opInc，共 20 格）。季度按站内 revenue 的三层口径配平：2021-09~2023-12 为 original/IFRS 17 重述 Total，2024-06/09/12 为金融业务终止经营后的持续经营（249,121/389,341/422,969），明确禁用原报 279,106/455,077/469,331；2022-06 用重述 364,865 而非原报 306,963。年度 5 格用 `add:true` 紧随 `gross` 插入（FY2022–FY2026）。桥缺口基线 775→779 期（+4 SONY 年度，0 消失），门户精确白名单 25→34 期，新增 SONY 20 期 opInc-only 锁定；SONY 不再 pending。
 - **2026-12-01（SONY netInc 归母）**：SONY 5 个年度 `netInc` 由含少数股东（Total）改为归母：888,406→882,178 / 1,011,773→1,005,277 / 980,494→970,573 / 1,159,887→1,141,600 / −302,492→−326,865（patch `data/staging/patches/2026-12-01_sony_netinc.json`，应用前逐位校验旧值）。2024-06 起六个季度行与其余所有行 `netInc` 保持公司原披露值；口径 A（持续经营归母，11 格）未采用，未来切换应改的 6 个季度值为 210,153 / 291,756 / 341,080 / 259,027 / 311,425 / 377,324。`companies.SONY.notes` 与第十七节 7）登记三条口径说明；桥缺口基线不受影响（`netInc` 不参与 gap 计算，779 期 / 42 家零 diff）。
 - **2026-12-01（netInc 归母口径 · TME/DIDIY）**：新增第十八节。TME 9 个年度 + DIDIY 2024/2025 共 11 格 `netInc` 由含少数股东（`ifrs-full:ProfitLoss`）改为归母（`ifrs-full:ProfitLossAttributableToOwnersOfParent`），差额逐格等于少数股东损益：TME 85→82 / 1,319→1,326 / 3,977→3,982 / 4,176→4,155 / 3,215→3,029 / 3,839→3,677 / 5,220→4,920 / 7,109→6,644 / 11,353→11,056，DIDIY 1,274.8→1,258.329 / 1,005.2→992.647（patch `data/staging/patches/2026-12-01_netinc_parent.json`，排在 `2026-12-01_sony_netinc.json` 之后）。同时修根因：`scripts/fetch_profit.mjs` 的 `netInc` 退出标签并集并改由 `collectNetInc()` 按「us-gaap 归母 → IFRS 归母 → IFRS Total − NCI」优先级取数（不重跑抓取）。刻意不动：DIDIY 2022/2023（US GAAP 归母，与同年 US GAAP opInc/gross 自洽）、TSM 4 行（差 0.05–0.09%）、TME 2018。审计结论记入本节：1,906 行比对、19 行 `total_vs_parent`、0 行 `other`。
+- **2026-12-02（TCOM 2026Q3 · HKEX 公告）**：新增第十九节。TCOM 新增 1 个季度行（`end` 2026-09-30，`periodType` `q`，revenue 19,253 / netInc 4,824 归母 / gross 15,607 / opInc 5,500 / rd 4,234 / sga 5,873 / tax 979，CNY-M，汇率 0.14915355）与 5 个季度分部（1,273.6 / 928.0 / 273.5 / 122.6 / 273.8 USD-M，合计 2,871.5，舍入差 0.15）。数据源为 HKEXnews `2026120200003` p.10 单季表（无 9M 累计列；EDGAR 6-K 截至 10:00 未出）。全站 93 家 / 3,789→3,790 期；`data/staging/batch20.json` 与 `data/staging/fixups.json`（整条目覆盖层）双写；`scripts/merge_segments.mjs` 输入改为 `data/staging/segments_2026q3*.json` 多文件合并（同 ticker+end 异值 exit 1）。桥缺口基线 779 期 / 42 家零 diff（TCOM 本期 gap = 5,500 − 15,607 + 4,234 + 5,873 = 0，天然不入基线）。
