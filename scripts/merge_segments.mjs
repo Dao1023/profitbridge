@@ -29,7 +29,31 @@ function norm(o) {
 const deepEqual = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 
 const SEG = R('data/segments.json');
-const STAGING = R('data/staging/segments_2026q3.json');
+// 输入可以是多个分批文件：data/staging/segments_2026q3.json 为主批次，后续单票/单批
+// 用 segments_2026q3_<topic>.json 追加（如 segments_2026q3_tcom.json）。按文件名排序合并，
+// 同 ticker+end 不同值视为冲突并 exit 1，保持「只追加、不静默覆盖」契约。
+const STAGING_FILES = fs.readdirSync(path.join(ROOT, 'data/staging'))
+  .filter(f => /^segments_2026q3.*\.json$/.test(f)).sort();
+if (!STAGING_FILES.length) { console.error('ERROR: no data/staging/segments_2026q3*.json found'); process.exit(1); }
+const STAGING = { _meta: {}, companies: {} };
+for (const f of STAGING_FILES) {
+  const s = R(`data/staging/${f}`);
+  const upd = s._meta && s._meta.updated;
+  if (upd && (!STAGING._meta.updated || upd > STAGING._meta.updated)) STAGING._meta.updated = upd;
+  for (const [ticker, sc] of Object.entries(s.companies || {})) {
+    const dst = STAGING.companies[ticker] ||= { quarters: {}, periodTypes: {}, periodType: sc.periodType };
+    for (const [end, arr] of Object.entries(sc.quarters || {})) {
+      if (Object.prototype.hasOwnProperty.call(dst.quarters, end) && !deepEqual(dst.quarters[end], arr)) {
+        console.error(`ERROR: staging conflict ${ticker} ${end} between ${f} and an earlier segments file`);
+        process.exit(1);
+      }
+      dst.quarters[end] = clone(arr);
+      const pt = (sc.periodTypes && sc.periodTypes[end]) || sc.periodType;
+      if (pt) dst.periodTypes[end] = pt;
+    }
+    if (!dst.periodType && sc.periodType) dst.periodType = sc.periodType;
+  }
+}
 const DRY = process.argv.includes('--dry');
 
 const report = { added: [], skipped: [], conflicts: [], initialized: [] };

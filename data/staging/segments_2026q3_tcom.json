@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "staged": [
+      "TCOM"
+    ],
+    "notes": {
+      "TCOM": "2026Q3 起按季度分部分析披露（此前仅年度）；2026-09-30 单季（2026-07-01~09-30），来源 HKEX 公告 2026120200003.pdf p.10 'Net Revenues:' 段。value = CNY-M × 0.14915355（USD-M，1 位小数，与 data/segments.json 的 TCOM 精度一致）。PDF 原文名为 'Packaged-tour' / 'Others'，此处用站内近期（2023–2025 年报）canonical 'Packaged tours' / 'Other'。五项 CNY 原值见 _meta.cnyOriginal；逐项 USD 未舍入合计 2,871.65，1 位小数合计 2,871.5，舍入差 0.15。"
+    },
+    "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200003.pdf p.10",
+    "updated": "2026-12-02",
+    "units": "USD-M (segment revenue)",
+    "fxDate": "2026-09-30",
+    "fxToUsd": 0.14915355,
+    "usdCny": 6.7045,
+    "cnyOriginal": {
+      "2026-09-30": {
+        "Accommodation reservation": 8539,
+        "Transportation ticketing": 6222,
+        "Packaged tours": 1834,
+        "Corporate travel": 822,
+        "Other": 1836,
+        "Total net revenues": 19253
+      }
+    }
+  },
+  "companies": {
+    "TCOM": {
+      "quarters": {
+        "2026-09-30": [
+          {
+            "name": "Accommodation reservation",
+            "value": 1273.6
+          },
+          {
+            "name": "Transportation ticketing",
+            "value": 928.0
+          },
+          {
+            "name": "Packaged tours",
+            "value": 273.5
+          },
+          {
+            "name": "Corporate travel",
+            "value": 122.6
+          },
+          {
+            "name": "Other",
+            "value": 273.8
+          }
+        ]
+      },
+      "periodTypes": {
+        "2026-09-30": "quarter"
+      },
+      "periodType": "quarter"
+    }
+  }
+}

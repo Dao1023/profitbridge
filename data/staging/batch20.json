@@ -1,0 +1,43 @@
+{
+  "batch": "batch20",
+  "_meta": {
+    "batch": "batch20",
+    "description": "新增 TCOM（携程）2026Q3 单季（2026-07-01..09-30）：来源 HKEX 公告 2026120200003.pdf p.10「Unaudited Consolidated Statements of Income/(Loss)」，CNY-M，公告只有单季三列、无 9M 累计列。netInc 取归母 4,824（已扣 NCI 37 与 accretion 1）；sga = 销售及市场推广 4,633 + 一般及行政 1,240 = 5,873，研发单列 rd 4,234；opInc 取 Income/(loss) from operations 5,500。",
+    "generatedAt": "2026-12-02",
+    "fetchedAt": "2026-12-02T10:00:00+08:00",
+    "sources": [
+      "【TCOM 主源·一手】Trip.com Group Limited 2026 年第三季度业绩公告（HKEXnews，2026-12-02）：https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200003.pdf —— p.10 单季表（人民币百万元）：Total net revenues 19,253；Cost of revenue (3,646)；Product development (4,234)；Sales and marketing (4,633)；General and administrative (1,240)；Income/(loss) from operations 5,500；Income tax expense (979)；Net income 4,862；Net income attributable to non-controlling interests (37)；Accretion to redemption value of redeemable non-controlling interests (1)；Net income attributable to Trip.com Group Limited 4,824。分部收入：Accommodation reservation 8,539 / Transportation ticketing 6,222 / Packaged-tour 1,834 / Corporate travel 822 / Others 1,836，合计 19,253（与 Total net revenues 逐位相等）。",
+      "【TCOM 汇率】2026-09-30 USD/CNY 期末即期 6.7045（fxToUsd 0.14915355，frankfurter.app/ECB），公告 USD 列核对：19,253→2,872 / 8,539→1,274 / 6,222→928 / 1,834→273 / 822→123 / 1,836→274，逐项一致。"
+    ]
+  },
+  "results": [
+    {
+      "ticker": "TCOM",
+      "name": "Trip.com Group Limited",
+      "currency": "CNY-M",
+      "report_type": "2026 Q3 results (three months ended 2026-09-30; single-quarter columns only)",
+      "notice_date": "2026-12-02",
+      "newQuarters": [
+        {
+          "end": "2026-09-30",
+          "revenue": 19253,
+          "netInc": 4824,
+          "periodType": "q",
+          "fxToUsd": 0.14915355,
+          "fxDate": "2026-09-30",
+          "gross": 15607,
+          "opInc": 5500,
+          "rd": 4234,
+          "sga": 5873,
+          "tax": 979
+        }
+      ]
+    }
+  ],
+  "companyNotes": [
+    {
+      "ticker": "TCOM",
+      "append": "2026Q3（2026-07-01..09-30，periodType 'q'，HKEX 公告 2026120200003.pdf p.10 单季表，CNY-M；公告只有单季三列、无 9M 累计列）：①netInc 取归母净利（Net income 4,862 − 少数股东损益 37 − 非控股权益 accretion 1 = 4,824，即 Net income attributable to Trip.com Group Limited）；②sga = 销售及市场推广 4,633 + 一般及行政 1,240 = 5,873，不含产品研发（研发 4,234 单列 rd）；③opInc 取 Income/(loss) from operations 5,500，不含利息收入 452、利息支出 93、其他收益 152（该项计入税前利润，不入 opInc）；④2026Q2 的 sga 含 SAMR 罚款约 5,180，2026Q3 无此项，两季 sga 不可直接比较（Q2 opInc −1,462 亦受此影响）；⑤分部自 2026Q3 起按季度分部分析披露（此前仅年度），USD-M 由 CNY-M × 期末汇率 0.14915355 折算，逐项 1 位小数后合计 2,871.5 与精确值 2,871.65 差约 0.15 属舍入。"
+    }
+  ]
+}

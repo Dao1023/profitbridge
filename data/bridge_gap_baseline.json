@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "generator": "node scripts/gen_bridge_gap_baseline.mjs",
   "definition": "gap = opInc − (gross − rd − sga); entries have |gap| > 1% × |revenue|; periods missing opInc/gross/rd/sga/revenue are skipped",
   "thresholdPct": 1,

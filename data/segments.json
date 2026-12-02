@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "source": "SEC EDGAR segment R files (FilingSummary.xml → R*.htm) + 东方财富 F10 分产品/分行业 + 港交所年报 PDF (HKEXnews) + 公司 IR/年报 PDF（多源合并；各批次来源与推导说明见 notes/failures）",
   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/ | https://datacenter-web.eastmoney.com/ | https://www.hkexnews.hk/ | 公司投资者关系页",
   "companies": {
@@ -14945,6 +14945,28 @@
             "name": "Other",
             "value": 914.7
           }
+        ],
+        "2026-09-30": [
+          {
+            "name": "Accommodation reservation",
+            "value": 1273.6
+          },
+          {
+            "name": "Transportation ticketing",
+            "value": 928
+          },
+          {
+            "name": "Packaged tours",
+            "value": 273.5
+          },
+          {
+            "name": "Corporate travel",
+            "value": 122.6
+          },
+          {
+            "name": "Other",
+            "value": 273.8
+          }
         ]
       },
       "periodTypes": {
@@ -14964,7 +14986,8 @@
         "2022-12-31": "annual",
         "2023-12-31": "annual",
         "2024-12-31": "annual",
-        "2025-12-31": "annual"
+        "2025-12-31": "annual",
+        "2026-09-30": "quarter"
       },
       "periodType": "annual"
     },

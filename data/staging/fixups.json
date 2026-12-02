@@ -3402,9 +3402,22 @@
             "tax": 799,
             "fxToUsd": 0.14737,
             "fxDate": "2026-06-30"
+          },
+          {
+            "end": "2026-09-30",
+            "revenue": 19253,
+            "netInc": 4824,
+            "periodType": "q",
+            "fxToUsd": 0.14915355,
+            "fxDate": "2026-09-30",
+            "gross": 15607,
+            "opInc": 5500,
+            "rd": 4234,
+            "sga": 5873,
+            "tax": 979
           }
         ],
-        "notes": "TCOM: quarterly series (periodType 'q', Q1-Q3 as-disclosed; FY-end quarter not separately reported — annual row covers FY) backfilled from stockanalysis.com quarterly income statements as-reported CNY-M, fetched 2026-10-26, window 2021-09-30..2026-06-30; existing 20-F annual rows kept as periodType 'annual'. mixed 口径：年度与季度为不同期型，禁止跨 periodType 环比/同比（Q4=FY−9M 为推导值不入库）；同期型内比较请用 periodType 过滤. fx: frankfurter per period end (currency-api fallback), fxDate = rate date."
+        "notes": "TCOM: quarterly series (periodType 'q', Q1-Q3 as-disclosed; FY-end quarter not separately reported — annual row covers FY) backfilled from stockanalysis.com quarterly income statements as-reported CNY-M, fetched 2026-10-26, window 2021-09-30..2026-06-30; existing 20-F annual rows kept as periodType 'annual'. mixed 口径：年度与季度为不同期型，禁止跨 periodType 环比/同比（Q4=FY−9M 为推导值不入库）；同期型内比较请用 periodType 过滤. fx: frankfurter per period end (currency-api fallback), fxDate = rate date. 2026Q3（2026-07-01..09-30，periodType 'q'，HKEX 公告 2026120200003.pdf p.10 单季表，CNY-M；公告只有单季三列、无 9M 累计列）：①netInc 取归母净利（Net income 4,862 − 少数股东损益 37 − 非控股权益 accretion 1 = 4,824，即 Net income attributable to Trip.com Group Limited）；②sga = 销售及市场推广 4,633 + 一般及行政 1,240 = 5,873，不含产品研发（研发 4,234 单列 rd）；③opInc 取 Income/(loss) from operations 5,500，不含利息收入 452、利息支出 93、其他收益 152（该项计入税前利润，不入 opInc）；④2026Q2 的 sga 含 SAMR 罚款约 5,180，2026Q3 无此项，两季 sga 不可直接比较（Q2 opInc −1,462 亦受此影响）；⑤分部自 2026Q3 起按季度分部分析披露（此前仅年度），USD-M 由 CNY-M × 期末汇率 0.14915355 折算，逐项 1 位小数后合计 2,871.5 与精确值 2,871.65 差约 0.15 属舍入。"
       }
     },
     {
