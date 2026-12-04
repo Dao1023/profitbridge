@@ -1287,12 +1287,16 @@ function segValueFor(ticker, qEnd, name) {
 
 /* disclosed single periods for the bar view — mixed-frequency entries (hk-mixed/mixed)
    draw only the actually disclosed single quarters; derived annual rows are excluded
-   (no double counting, no fabricated equal-spacing axis) */
+   (no double counting, no fabricated equal-spacing axis). The same applies to any entry
+   that carries FY cumulative rows alongside single-quarter rows even when its frequency
+   is not tagged `mixed` (HPQ: EDGAR quarterly 10-Q series + the FY2026 10-K row) —
+   plotting a 12-month total on the quarterly axis distorts the scale, the %-of-revenue
+   denominator and the QoQ line. Pure annual series (no single-quarter rows) keep every row. */
 function barQuarters(ticker) {
   const e = DATA.companies[ticker];
-  return (e.frequency === 'hk-mixed' || e.frequency === 'mixed')
-    ? e.quarters.filter(qv => qv.periodType !== 'annual')
-    : e.quarters;
+  const all = e.quarters || [];
+  const hasSingle = all.some(qv => qv.periodType !== 'annual');
+  return hasSingle ? all.filter(qv => qv.periodType !== 'annual') : all;
 }
 
 /* ---- segment bar item: x-axis = the sub-item's OWN disclosed period ends ----

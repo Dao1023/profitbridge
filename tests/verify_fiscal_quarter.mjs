@@ -108,8 +108,7 @@ async function barAxis(tk, end) {
     state.company = ${JSON.stringify(tk)}; state.view = 'bar'; state.barItem = 'revenue'; state.qIndex = null; render();
     const o = chart.getOption();
     const labels = o.xAxis[0].data;
-    const e = DATA.companies[${JSON.stringify(tk)}];
-    const qs = (e.frequency === 'hk-mixed' || e.frequency === 'mixed') ? e.quarters.filter(q => q.periodType !== 'annual') : e.quarters;
+    const qs = barQuarters(${JSON.stringify(tk)});
     const i = qs.findIndex(q => q.end === ${JSON.stringify(end)});
     return { last: labels[labels.length - 1], at: i >= 0 ? labels[i] : null, n: labels.length };
   })()`);

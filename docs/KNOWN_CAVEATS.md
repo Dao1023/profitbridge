@@ -714,6 +714,58 @@ fixups 在 `scripts/merge_batches.mjs` 里是**整条目覆盖**，只改 `profi
 5,500，与站内 `gross − rd − sga` 同口径；利息与其他收益（452 − 93 + 152 = +511）只进税前，不进桥，
 故不像某些 as-reported 公司的 opInc 那样带固定残差。
 
+## 二十、HPQ（HP Inc.）FY2026 10-K 入库与 Q4 派生核验（2026-12-05 登记）
+
+**数据源**：SEC XBRL companyfacts（CIK 0000047217，`us-gaap`），FY2026 10-K（accn `0000047217-26-000057`，2026-12-04 提交），
+财年 2025-11-01..2026-10-31，USD-M（原始 USD 千 ÷ 1,000）：
+`Revenues` 60,527；`CostOfRevenue` 48,931；`GrossProfit` 11,596；`OperatingIncomeLoss` 3,107；
+`ResearchAndDevelopmentExpense` 1,597；`SellingGeneralAndAdministrativeExpense` 6,001；
+`IncomeTaxExpenseBenefit` 319；`NetIncomeLoss` 2,425（US GAAP 该概念本身即归母，无 NCI 扣减）。
+
+**口径要点**：
+
+1. `gross = Revenues − CostOfRevenue = 60,527 − 48,931 = 11,596`，与 `GrossProfit` 逐位一致；
+2. `sga` = SG&A 合计 6,001，R&D 1,597 单列 `rd`；
+3. 新增 1 行：`end` 2026-10-31、`periodType` `annual`。HPQ 历史行 `periodType` 缺失属历史遗留，本次未改动，
+   也未新增任何 HPQ 分部数据。注意历史 10-31 行是 **Q4 单季**（如 2025-10-31 revenue 14,639），
+   本次 2026-10-31 是 10-K **全年累计** 60,527，故最新一期与历史各期口径不同（`periodType` 已显式标
+   `annual`）；后续 FY2027 Q1 10-Q 入库后，年度行不再是序列末点；
+4. 汇率：frankfurter.app（ECB）。2026-10-31 为周六、ECB 无报价，最近报价日 **2026-10-30**，
+   USD→CNY **6.6529**，`fxToUsd = 1 / 6.6529 = 0.15031039`；`fxDate` 按站内惯例记实际报价日 **2026-10-30**
+   （全站 138 个期末逢周末/假日的期同样处理）。来源：`https://api.frankfurter.app/2026-10-31?from=USD&to=CNY`。
+
+**Q4 派生与 8-K 交叉验证（数值已核，但未入库）**：
+
+- 派生：`Q4 = FY − (Q1+Q2+Q3)`，得 revenue **16,004** / gross **2,800** / opInc **844** / rd **384** /
+  sga **1,446** / tax **13** / netInc **769**（Q1–Q3 用站内 2026-01-31 / 04-30 / 07-31 三行）。
+- 核验：2026-11-24 8-K（accn `0000047217-26-000054`）ex99.1
+  （`hp103126exhibit991q426.htm`）`Three months ended October 31, 2026` 的 **GAAP** 单季数
+  ——Total net revenue 16,004 / Gross profit 2,800 / Research and development 384 /
+  Selling, general and administrative 1,446 / Earnings from operations 844 / Provision for taxes 13 /
+  Net earnings 769，**七项差值均为 0**（只取 GAAP，未用 non-GAAP）。
+- **未补 Q4 行的原因**：`data/profit.json` 以 `(ticker, end)` 为唯一期键（全库 3,791 行 0 重复），
+  同一 2026-10-31 只能存一行；FY 年度行已占用该日期，`merge_batches.mjs` 对同 `end` 的
+  annual/q4 直接报 `CONFLICT`，且年度行与 Q4 行并存会在季度索引/桥图中重复计数。
+  HPQ 历史序列同样每期（含每年 10-31）只存一行，故 Q4 只在 notes 与本文件记录派生值与核验结果，
+  不另入库；全站期数为 3,790 → **3,791**（+1 年度行），而非 3,792。若未来把期键改成
+  `(ticker, end, periodType)` 复合键，可再补 Q4 行。
+
+**桥缺口**：`opInc 3,107` 与 `gross − rd − sga = 11,596 − 1,597 − 6,001 = 3,998` 相差 **−891**，
+恰等于 10-K 的未单列经营项：重组 611 + 收购与处置 8 + 无形资产摊销 272 = 891。Q4 同口径为
+`844 − (2,800 − 384 − 1,446) = −126`（重组 72 + 收购处置 2 + 摊销 52 = 126）。按 `|gap| > 1% × revenue`
+门槛，FY2026（891 > 605）登记进基线，Q4（126 < 160）不登记；`data/bridge_gap_baseline.json`
+779 → **780 期**（唯一新增 HPQ 2026-10-31 / gap −891），其余公司零变化。
+
+**图表口径（`app.js` 一处通用护栏）**：HPQ 现在同时有单季行与 FY2026 年度行，若柱状图把 12 个月的
+FY 累计值画进季度轴，会同时压扁纵轴、抬高 `%占营收` 分母并让 QoQ 出现假跳水（实测最后一根柱
+标 `FY 2026`、QoQ −40%）。`barQuarters()` 改为：只要该条目**同时存在非 annual 行**就剔除 annual 行
+（纯年度序列不受影响；`mixed`/`hk-mixed` 行为与原先一致，当前仅 HPQ 触发新分支），
+`tests/verify_fiscal_quarter.mjs` 的轴标签复算同步改为调用 `barQuarters()`。
+HPQ 的柱状图恢复为截至 2026-07-31 的 Q3'26，桑基图仍可查看 2026-10-31 的 FY 全年。
+
+**入库面**：93 家不变；3,790 → **3,791 期**（3,411 单季 + 332 年度 + 48 中期）；镜像 `data/profit.json.js`
+与源 `deepEqual`；全量重建 `--out-dir=tmp-rb-hpq` 与磁盘（CRLF 归一后）逐字节一致，`guardFails {}`。
+
 ---
 
 ## 修订记录
@@ -733,3 +785,4 @@ fixups 在 `scripts/merge_batches.mjs` 里是**整条目覆盖**，只改 `profi
 - **2026-12-01（SONY netInc 归母）**：SONY 5 个年度 `netInc` 由含少数股东（Total）改为归母：888,406→882,178 / 1,011,773→1,005,277 / 980,494→970,573 / 1,159,887→1,141,600 / −302,492→−326,865（patch `data/staging/patches/2026-12-01_sony_netinc.json`，应用前逐位校验旧值）。2024-06 起六个季度行与其余所有行 `netInc` 保持公司原披露值；口径 A（持续经营归母，11 格）未采用，未来切换应改的 6 个季度值为 210,153 / 291,756 / 341,080 / 259,027 / 311,425 / 377,324。`companies.SONY.notes` 与第十七节 7）登记三条口径说明；桥缺口基线不受影响（`netInc` 不参与 gap 计算，779 期 / 42 家零 diff）。
 - **2026-12-01（netInc 归母口径 · TME/DIDIY）**：新增第十八节。TME 9 个年度 + DIDIY 2024/2025 共 11 格 `netInc` 由含少数股东（`ifrs-full:ProfitLoss`）改为归母（`ifrs-full:ProfitLossAttributableToOwnersOfParent`），差额逐格等于少数股东损益：TME 85→82 / 1,319→1,326 / 3,977→3,982 / 4,176→4,155 / 3,215→3,029 / 3,839→3,677 / 5,220→4,920 / 7,109→6,644 / 11,353→11,056，DIDIY 1,274.8→1,258.329 / 1,005.2→992.647（patch `data/staging/patches/2026-12-01_netinc_parent.json`，排在 `2026-12-01_sony_netinc.json` 之后）。同时修根因：`scripts/fetch_profit.mjs` 的 `netInc` 退出标签并集并改由 `collectNetInc()` 按「us-gaap 归母 → IFRS 归母 → IFRS Total − NCI」优先级取数（不重跑抓取）。刻意不动：DIDIY 2022/2023（US GAAP 归母，与同年 US GAAP opInc/gross 自洽）、TSM 4 行（差 0.05–0.09%）、TME 2018。审计结论记入本节：1,906 行比对、19 行 `total_vs_parent`、0 行 `other`。
 - **2026-12-02（TCOM 2026Q3 · HKEX 公告）**：新增第十九节。TCOM 新增 1 个季度行（`end` 2026-09-30，`periodType` `q`，revenue 19,253 / netInc 4,824 归母 / gross 15,607 / opInc 5,500 / rd 4,234 / sga 5,873 / tax 979，CNY-M，汇率 0.14915355）与 5 个季度分部（1,273.6 / 928.0 / 273.5 / 122.6 / 273.8 USD-M，合计 2,871.5，舍入差 0.15）。数据源为 HKEXnews `2026120200003` p.10 单季表（无 9M 累计列；EDGAR 6-K 截至 10:00 未出）。全站 93 家 / 3,789→3,790 期；`data/staging/batch20.json` 与 `data/staging/fixups.json`（整条目覆盖层）双写；`scripts/merge_segments.mjs` 输入改为 `data/staging/segments_2026q3*.json` 多文件合并（同 ticker+end 异值 exit 1）。桥缺口基线 779 期 / 42 家零 diff（TCOM 本期 gap = 5,500 − 15,607 + 4,234 + 5,873 = 0，天然不入基线）。
+- **2026-12-05（HPQ FY2026 10-K）**：新增第二十节。HPQ 新增 1 个年度行（`end` 2026-10-31，`periodType` `annual`，revenue 60,527 / gross 11,596 / opInc 3,107 / rd 1,597 / sga 6,001 / tax 319 / netInc 2,425，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30）。Q4 按 FY−Q1−Q2−Q3 派生（16,004 / 2,800 / 844 / 384 / 1,446 / 13 / 769），与 2026-11-24 8-K（accn `0000047217-26-000054`）ex99.1 GAAP 单季数七项差值均为 0；因 `profit.json` 以 `(ticker,end)` 为唯一期键、年度行已占用 2026-10-31，Q4 未入库（故 3,790→3,791 而非 3,792）。桥缺口 FY2026 −891（重组 611 + 收购处置 8 + 摊销 272）入基线，Q4 −126 低于 1% 门槛不入；基线 779→780 期。
