@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "source": "SEC EDGAR XBRL companyfacts API (US-GAAP and ifrs-full tags; quarterly periods 85-100d, fiscal Q4 derived as FY minus Q1-Q3 where the 10-K has no quarterly facts; 20-F foreign private issuers use annual periods 300-400d with frequency:\"annual\"; foreign filers stored in their reporting currency — currency field is <ISO>-M)",
   "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/",
   "companies": {
@@ -14555,8 +14555,22 @@
           "rd": 389,
           "sga": 1537,
           "tax": 137
+        },
+        {
+          "end": "2026-10-31",
+          "periodType": "annual",
+          "revenue": 60527,
+          "gross": 11596,
+          "opInc": 3107,
+          "rd": 1597,
+          "sga": 6001,
+          "tax": 319,
+          "netInc": 2425,
+          "fxToUsd": 0.15031039,
+          "fxDate": "2026-10-30"
         }
-      ]
+      ],
+      "notes": "FY2026（2025-11-01..2026-10-31，10-K accn 0000047217-26-000057，2026-12-04 提交，USD-M）：①来源为 SEC XBRL companyfacts 的 us-gaap FY2026 10-K facts；②gross = Revenues 60,527 − CostOfRevenue 48,931 = 11,596（与 GrossProfit 逐位一致）；③sga 取 SellingGeneralAndAdministrativeExpense 6,001（SG&A 合计），R&D 1,597 单列 rd；④Q4（2026-10-31 单季）由 FY − (Q1+Q2+Q3) 派生：revenue 16,004 / gross 2,800 / opInc 844 / rd 384 / sga 1,446 / tax 13 / netInc 769，并以 2026-11-24 8-K（accn 0000047217-26-000054）ex99.1 的 GAAP 单季数逐项核验（七项差值均为 0）；因 profit.json 以 end 为唯一键、同一期末只能存一行，FY 年度行已占用 2026-10-31，故 Q4 不另存入，仅在此记录；⑤opInc 与 gross−rd−sga 之间存在其他经营项目差额：FY2026 = 3,107 − (11,596 − 1,597 − 6,001) = −891（即 gross−rd−sga−opInc = 891），Q4 同口径 = 844 − (2,800 − 384 − 1,446) = −126，属 as-reported 经营口径（重组、收购处置、无形资产摊销等未单列项），桥图会出现该残差，非取数错误；⑥fxToUsd 0.15031039 = 1/6.6529，frankfurter/ECB 2026-10-30 报价（2026-10-31 为周六无报价，fxDate 记实际报价日）。"
     },
     "U": {
       "name": "UNITY SOFTWARE INC.",

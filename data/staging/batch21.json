@@ -1,0 +1,44 @@
+{
+  "batch": "batch21",
+  "_meta": {
+    "batch": "batch21",
+    "description": "新增 HPQ（HP Inc.，CIK 0000047217）FY2026 年度行（2025-11-01..2026-10-31，10-K accn 0000047217-26-000057，2026-12-04 提交），USD-M。Q4 已按 FY−(Q1+Q2+Q3) 派生并用 2026-11-24 8-K（accn 0000047217-26-000054）ex99.1 的 GAAP 单季数逐项核验（七项差 0），但 profit.json 以 end 为唯一键、同一期末只能存一行；FY 年度行已占用 2026-10-31，故不重复入库，仅在 notes 记录派生值与核验结果。注意 HPQ 历史 10-31 行是 Q4 单季（periodType 缺失，如 2025-10-31 revenue 14,639），本次新增的 2026-10-31 是 10-K 全年累计，故最新一期 periodType=annual 与历史各期口径不同；柱状图已按 annual 行剔除，避免 12 个月值混入季度轴。",
+    "generatedAt": "2026-12-05",
+    "fetchedAt": "2026-12-05T07:20:00+08:00",
+    "sources": [
+      "【HPQ 主源】SEC XBRL companyfacts，CIK0000047217，us-gaap，FY2026 10-K（start 2025-11-01 / end 2026-10-31 / accn 0000047217-26-000057 / filed 2026-12-04）：https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json —— Revenues 60,527,000,000；CostOfRevenue 48,931,000,000；GrossProfit 11,596,000,000；OperatingIncomeLoss 3,107,000,000；ResearchAndDevelopmentExpense 1,597,000,000；SellingGeneralAndAdministrativeExpense 6,001,000,000；IncomeTaxExpenseBenefit 319,000,000；NetIncomeLoss 2,425,000,000（USD 千 ÷ 1,000 = USD 百万）。",
+      "【HPQ Q4 交叉验证】HP Inc. 2026-11-24 8-K（accn 0000047217-26-000054）ex99.1：https://www.sec.gov/Archives/edgar/data/47217/000004721726000054/hp103126exhibit991q426.htm —— Three months ended October 31, 2026（GAAP，USD-M）：Total net revenue 16,004；Gross profit 2,800；Research and development 384；Selling, general and administrative 1,446；Earnings from operations 844；Provision for taxes 13；Net earnings 769。与 FY−(Q1+Q2+Q3) 逐项完全一致（差 0）。",
+      "【HPQ 汇率】frankfurter.app（ECB）2026-10-31 请求返回最近报价日 2026-10-30：USD→CNY 6.6529，fxToUsd = 1 / 6.6529 = 0.15031039。URL: https://api.frankfurter.app/2026-10-31?from=USD&to=CNY （2026-10-31 为周六，ECB 无报价，按站内惯例 fxDate 记实际报价日）。"
+    ]
+  },
+  "results": [
+    {
+      "ticker": "HPQ",
+      "name": "HP Inc.",
+      "currency": "USD-M",
+      "report_type": "FY2026 Form 10-K (fiscal year ended 2026-10-31); Q4 derived only for cross-verification against 2026-11-24 8-K exhibit 99.1",
+      "notice_date": "2026-12-04",
+      "newQuarters": [
+        {
+          "end": "2026-10-31",
+          "periodType": "annual",
+          "revenue": 60527,
+          "gross": 11596,
+          "opInc": 3107,
+          "rd": 1597,
+          "sga": 6001,
+          "tax": 319,
+          "netInc": 2425,
+          "fxToUsd": 0.15031039,
+          "fxDate": "2026-10-30"
+        }
+      ]
+    }
+  ],
+  "companyNotes": [
+    {
+      "ticker": "HPQ",
+      "append": "FY2026（2025-11-01..2026-10-31，10-K accn 0000047217-26-000057，2026-12-04 提交，USD-M）：①来源为 SEC XBRL companyfacts 的 us-gaap FY2026 10-K facts；②gross = Revenues 60,527 − CostOfRevenue 48,931 = 11,596（与 GrossProfit 逐位一致）；③sga 取 SellingGeneralAndAdministrativeExpense 6,001（SG&A 合计），R&D 1,597 单列 rd；④Q4（2026-10-31 单季）由 FY − (Q1+Q2+Q3) 派生：revenue 16,004 / gross 2,800 / opInc 844 / rd 384 / sga 1,446 / tax 13 / netInc 769，并以 2026-11-24 8-K（accn 0000047217-26-000054）ex99.1 的 GAAP 单季数逐项核验（七项差值均为 0）；因 profit.json 以 end 为唯一键、同一期末只能存一行，FY 年度行已占用 2026-10-31，故 Q4 不另存入，仅在此记录；⑤opInc 与 gross−rd−sga 之间存在其他经营项目差额：FY2026 = 3,107 − (11,596 − 1,597 − 6,001) = −891（即 gross−rd−sga−opInc = 891），Q4 同口径 = 844 − (2,800 − 384 − 1,446) = −126，属 as-reported 经营口径（重组、收购处置、无形资产摊销等未单列项），桥图会出现该残差，非取数错误；⑥fxToUsd 0.15031039 = 1/6.6529，frankfurter/ECB 2026-10-30 报价（2026-10-31 为周六无报价，fxDate 记实际报价日）。"
+    }
+  ]
+}
