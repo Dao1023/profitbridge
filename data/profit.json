@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "source": "SEC EDGAR XBRL companyfacts API (US-GAAP and ifrs-full tags; quarterly periods 85-100d, fiscal Q4 derived as FY minus Q1-Q3 where the 10-K has no quarterly facts; 20-F foreign private issuers use annual periods 300-400d with frequency:\"annual\"; foreign filers stored in their reporting currency — currency field is <ISO>-M)",
   "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/",
   "companies": {
@@ -14080,8 +14080,22 @@
           "rd": 1109,
           "sga": 3336,
           "tax": 998
+        },
+        {
+          "end": "2026-10-30",
+          "periodType": "q",
+          "revenue": 54937,
+          "gross": 11559,
+          "opInc": 7442,
+          "netInc": 5673,
+          "rd": 973,
+          "sga": 3144,
+          "tax": 1414,
+          "fxToUsd": 0.15031039,
+          "fxDate": "2026-10-30"
         }
-      ]
+      ],
+      "notes": "FY2027 Q3（2026-08-01..2026-10-30，10-Q accn 0001571996-26-000054，2026-12-08 提交，USD-M）：①来源为 SEC XBRL companyfacts 的 us-gaap 单季 facts；②gross = Revenues 54,937 − CostOfRevenue 43,378 = 11,559（与 GrossProfit 逐位一致）；③sga 取 SellingGeneralAndAdministrativeExpense 3,144（SG&A 合计），R&D 973 单列 rd；④2026-11-24 8-K（accn 0001571996-26-000050）ex99.1 的 GAAP 单季 revenue 54,937 / operating income 7,442 / net income 5,673 与 XBRL 一致，七项差值均为 0（只取 GAAP）；⑤opInc 7,442 = gross − rd − sga，桥缺口 0。"
     },
     "HPQ": {
       "name": "HP INC.",

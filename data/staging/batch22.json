@@ -1,0 +1,44 @@
+{
+  "batch": "batch22",
+  "_meta": {
+    "batch": "batch22",
+    "description": "新增 DELL（Dell Technologies Inc.，CIK 0001571996）FY2027 Q3 单季行（2026-08-01..2026-10-30，10-Q accn 0001571996-26-000054，2026-12-08 提交），USD-M。数据取自 SEC XBRL companyfacts 的 us-gaap 单季 facts（USD 千 ÷ 1,000），并用 2026-11-24 8-K（accn 0001571996-26-000050）ex99.1 的 GAAP 单季数七项交叉核验，差值均为 0。DELL 财年末为 1 月，历史行 periodType 普遍缺失属历史遗留，本次仅新行写 q，未改动任何历史行。",
+    "generatedAt": "2026-12-09",
+    "fetchedAt": "2026-12-09T07:02:00+08:00",
+    "sources": [
+      "【DELL 主源】SEC XBRL companyfacts，CIK0001571996，us-gaap，FY2027 Q3 10-Q（start 2026-08-01 / end 2026-10-30 / accn 0001571996-26-000054 / filed 2026-12-08）：https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json —— Revenues 54,937,000,000；CostOfRevenue 43,378,000,000；GrossProfit 11,559,000,000；OperatingIncomeLoss 7,442,000,000；ResearchAndDevelopmentExpense 973,000,000；SellingGeneralAndAdministrativeExpense 3,144,000,000；IncomeTaxExpenseBenefit 1,414,000,000；NetIncomeLoss 5,673,000,000（USD，÷1,000 → USD-M）。",
+      "【DELL 交叉验证】2026-11-24 8-K（accn 0001571996-26-000050）ex99.1：https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm —— Three Months Ended October 30, 2026 的 GAAP 表：Total net revenue 54,937；Total cost of revenue 43,378；Gross margin 11,559；Selling, general, and administrative 3,144；Research and development 973；Operating income 7,442；Income tax expense 1,414；Net income 5,673（USD-M），七项与 XBRL 差值均为 0（只取 GAAP）。",
+      "【汇率】frankfurter/ECB 2026-10-30 USD→CNY = 6.6529 → fxToUsd = 1/6.6529 = 0.15031039：https://api.frankfurter.dev/v1/2026-10-30?base=USD&symbols=CNY"
+    ]
+  },
+  "results": [
+    {
+      "ticker": "DELL",
+      "name": "Dell Technologies Inc.",
+      "currency": "USD-M",
+      "report_type": "FY2027 Q3 Form 10-Q (quarter ended 2026-10-30)",
+      "notice_date": "2026-12-08",
+      "newQuarters": [
+        {
+          "end": "2026-10-30",
+          "periodType": "q",
+          "revenue": 54937,
+          "gross": 11559,
+          "opInc": 7442,
+          "netInc": 5673,
+          "rd": 973,
+          "sga": 3144,
+          "tax": 1414,
+          "fxToUsd": 0.15031039,
+          "fxDate": "2026-10-30"
+        }
+      ]
+    }
+  ],
+  "companyNotes": [
+    {
+      "ticker": "DELL",
+      "append": "FY2027 Q3（2026-08-01..2026-10-30，10-Q accn 0001571996-26-000054，2026-12-08 提交，USD-M）：①来源为 SEC XBRL companyfacts 的 us-gaap 单季 facts；②gross = Revenues 54,937 − CostOfRevenue 43,378 = 11,559（与 GrossProfit 逐位一致）；③sga 取 SellingGeneralAndAdministrativeExpense 3,144（SG&A 合计），R&D 973 单列 rd；④2026-11-24 8-K（accn 0001571996-26-000050）ex99.1 的 GAAP 单季 revenue 54,937 / operating income 7,442 / net income 5,673 与 XBRL 一致，七项差值均为 0（只取 GAAP）；⑤opInc 7,442 = gross − rd − sga，桥缺口 0。"
+    }
+  ]
+}
