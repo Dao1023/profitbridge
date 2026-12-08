@@ -766,6 +766,37 @@ HPQ 的柱状图恢复为截至 2026-07-31 的 Q3'26，桑基图仍可查看 202
 **入库面**：93 家不变；3,790 → **3,791 期**（3,411 单季 + 332 年度 + 48 中期）；镜像 `data/profit.json.js`
 与源 `deepEqual`；全量重建 `--out-dir=tmp-rb-hpq` 与磁盘（CRLF 归一后）逐字节一致，`guardFails {}`。
 
+## 二十一、DELL（Dell Technologies）FY2027 Q3 10-Q 入库与 8-K 核验（2026-12-09 登记）
+
+**数据源**：SEC XBRL companyfacts（CIK 0001571996，`us-gaap`），FY2027 Q3 10-Q（start 2026-08-01 / end 2026-10-30，
+accn `0001571996-26-000054`，2026-12-08 提交），USD-M（原始 USD 千 ÷ 1,000）：
+`Revenues` 54,937；`CostOfRevenue` 43,378；`GrossProfit` 11,559；`OperatingIncomeLoss` 7,442；
+`ResearchAndDevelopmentExpense` 973；`SellingGeneralAndAdministrativeExpense` 3,144；
+`IncomeTaxExpenseBenefit` 1,414；`NetIncomeLoss` 5,673（US GAAP 该概念本身即归母，
+`NetIncomeLossAvailableToCommonStockholdersBasic` 同为 5,673）。
+
+**口径要点**：
+
+1. `gross = Revenues − CostOfRevenue = 54,937 − 43,378 = 11,559`，与 `GrossProfit` 逐位一致；
+2. `sga` = SG&A 合计 3,144，R&D 973 单列 `rd`；`opInc` 7,442 = 11,559 − 973 − 3,144，桥缺口 0；
+3. 新增 1 行：`end` 2026-10-30、`periodType` `q`。DELL 财年末为 1 月，历史行 `periodType` 普遍缺失属历史遗留，
+   本次未改动任何历史行，仅新行显式标 `q`；
+4. 汇率：frankfurter/ECB **2026-10-30** USD→CNY **6.6529**，`fxToUsd = 1 / 6.6529 = 0.15031039`，`fxDate` 2026-10-30。
+
+**8-K 交叉验证**：2026-11-24 8-K（accn `0001571996-26-000050`，Item 2.02）ex99.1
+（`exhibit991earnings8kq3fy27.htm`）`Three Months Ended October 30, 2026` 的 **GAAP** 表
+——Total net revenue 54,937 / Total cost of revenue 43,378 / Gross margin 11,559 /
+Selling, general, and administrative 3,144 / Research and development 973 /
+Operating income 7,442 / Income tax expense 1,414 / Net income 5,673，
+**七项与 XBRL 差值均为 0**（只取 GAAP，未用 non-GAAP）。注：该业绩 8-K 实际提交日为 2026-11-24，
+早于 10-Q 的 2026-12-08，并非同日申报。
+
+**入库面**：93 家不变；3,791 → **3,792 期**（3,412 单季 + 332 年度 + 48 中期）；仅 DELL 新增 1 行，
+其余 92 家 `JSON.stringify` 零差异；镜像 `data/profit.json.js` 与源 `deepEqual`；全量重建
+`--out-dir=tmp-rb-dell` 与磁盘（CRLF 归一后）逐字节一致，`guardFails {}`。
+桥缺口基线 780 期 / 42 家零 diff（DELL 本期 `gap = 7,442 − (11,559 − 973 − 3,144) = 0`，
+天然不入基线；0 新增）。
+
 ---
 
 ## 修订记录
@@ -786,3 +817,4 @@ HPQ 的柱状图恢复为截至 2026-07-31 的 Q3'26，桑基图仍可查看 202
 - **2026-12-01（netInc 归母口径 · TME/DIDIY）**：新增第十八节。TME 9 个年度 + DIDIY 2024/2025 共 11 格 `netInc` 由含少数股东（`ifrs-full:ProfitLoss`）改为归母（`ifrs-full:ProfitLossAttributableToOwnersOfParent`），差额逐格等于少数股东损益：TME 85→82 / 1,319→1,326 / 3,977→3,982 / 4,176→4,155 / 3,215→3,029 / 3,839→3,677 / 5,220→4,920 / 7,109→6,644 / 11,353→11,056，DIDIY 1,274.8→1,258.329 / 1,005.2→992.647（patch `data/staging/patches/2026-12-01_netinc_parent.json`，排在 `2026-12-01_sony_netinc.json` 之后）。同时修根因：`scripts/fetch_profit.mjs` 的 `netInc` 退出标签并集并改由 `collectNetInc()` 按「us-gaap 归母 → IFRS 归母 → IFRS Total − NCI」优先级取数（不重跑抓取）。刻意不动：DIDIY 2022/2023（US GAAP 归母，与同年 US GAAP opInc/gross 自洽）、TSM 4 行（差 0.05–0.09%）、TME 2018。审计结论记入本节：1,906 行比对、19 行 `total_vs_parent`、0 行 `other`。
 - **2026-12-02（TCOM 2026Q3 · HKEX 公告）**：新增第十九节。TCOM 新增 1 个季度行（`end` 2026-09-30，`periodType` `q`，revenue 19,253 / netInc 4,824 归母 / gross 15,607 / opInc 5,500 / rd 4,234 / sga 5,873 / tax 979，CNY-M，汇率 0.14915355）与 5 个季度分部（1,273.6 / 928.0 / 273.5 / 122.6 / 273.8 USD-M，合计 2,871.5，舍入差 0.15）。数据源为 HKEXnews `2026120200003` p.10 单季表（无 9M 累计列；EDGAR 6-K 截至 10:00 未出）。全站 93 家 / 3,789→3,790 期；`data/staging/batch20.json` 与 `data/staging/fixups.json`（整条目覆盖层）双写；`scripts/merge_segments.mjs` 输入改为 `data/staging/segments_2026q3*.json` 多文件合并（同 ticker+end 异值 exit 1）。桥缺口基线 779 期 / 42 家零 diff（TCOM 本期 gap = 5,500 − 15,607 + 4,234 + 5,873 = 0，天然不入基线）。
 - **2026-12-05（HPQ FY2026 10-K）**：新增第二十节。HPQ 新增 1 个年度行（`end` 2026-10-31，`periodType` `annual`，revenue 60,527 / gross 11,596 / opInc 3,107 / rd 1,597 / sga 6,001 / tax 319 / netInc 2,425，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30）。Q4 按 FY−Q1−Q2−Q3 派生（16,004 / 2,800 / 844 / 384 / 1,446 / 13 / 769），与 2026-11-24 8-K（accn `0000047217-26-000054`）ex99.1 GAAP 单季数七项差值均为 0；因 `profit.json` 以 `(ticker,end)` 为唯一期键、年度行已占用 2026-10-31，Q4 未入库（故 3,790→3,791 而非 3,792）。桥缺口 FY2026 −891（重组 611 + 收购处置 8 + 摊销 272）入基线，Q4 −126 低于 1% 门槛不入；基线 779→780 期。
+- **2026-12-09（DELL FY2027 Q3）**：新增第二十一节。DELL 新增 1 个季度行（`end` 2026-10-30，`periodType` `q`，revenue 54,937 / gross 11,559 / opInc 7,442 / rd 973 / sga 3,144 / tax 1,414 / netInc 5,673，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30），来源 10-Q accn `0001571996-26-000054`（2026-12-08）；2026-11-24 8-K（accn `0001571996-26-000050`）ex99.1 GAAP 七项差值均为 0。全站 93 家 / 3,791→3,792 期；桥缺口基线 780 期 / 42 家零 diff（本期 gap 0，0 新增）。
