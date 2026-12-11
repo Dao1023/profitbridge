@@ -532,7 +532,12 @@ async function verifyDividends() {
     const rows = (await getJ(emUrl('RPT_SHAREBONUS_DET', '(SECURITY_CODE="600887")'), EM)).result.data;
     ok('600887 分红明细行数 ≥ 20', rows.length >= 20, String(rows.length));
     const impl = rows.filter((r) => r.ASSIGN_PROGRESS === '实施分配');
-    ok('600887 只把「实施分配」计入（其余进度不计）', impl.length < rows.length, `${impl.length}/${rows.length}`);
+    // 2026-12-12 起东财只返回「实施分配」行（31 行，无预案/取消），其中 2010/2007/1996-06 三次
+    // 为纯送转股（PRETAX_BONUS_RMB = null，现金 0）。旧断言 impl.length < rows.length 恒假。
+    // 改为：现金实施分配 ≥ 20 次，且确实存在非现金（送转）行 —— 证明金额过滤必须生效。
+    const cashImpl = impl.filter((r) => Number(r.PRETAX_BONUS_RMB) > 0);
+    ok('600887 现金实施分配 ≥ 20 次（另有纯送转行现金为 0）',
+      cashImpl.length >= 20 && cashImpl.length < rows.length, `cash=${cashImpl.length}/rows=${rows.length}`);
     const totalOf = (r) => (Number(r.PRETAX_BONUS_RMB) / 10) * Number(r.TOTAL_SHARES) / 1e6;
     const per10Of = (r) => Number(r.PRETAX_BONUS_RMB) / 10;
     for (const y of MET.companies[tk].years) {
