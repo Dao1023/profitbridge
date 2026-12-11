@@ -85,11 +85,12 @@ for (const tk of ['NESN.SW', 'MC.PA']) {
 // 11) Lenovo 18q USD standalone run (2026-11-19 batch11: +1 → 18)
 ok(P.companies['00992.HK'].quarters.length === 18, `Lenovo 18 quarters (got ${P.companies['00992.HK'].quarters.length})`);
 
-// 12) NVDA regression: profit-bridge values 96.2→72.1→63.7→59.7 ($B) for the latest quarter
+// 12) NVDA regression: profit-bridge values 115.8→86.7→77.5→65.3 ($B) for the latest quarter
+// 2026-12-12 更新（batch23）：NVDA FY2027 Q3（10-Q, end 2026-10-25）入库后 65 → 66 期，断言随数据前移
 const nq = P.companies.NVDA.quarters.at(-1);
 const bridge = [nq.revenue, nq.gross, nq.opInc, nq.netInc].map(v => +(v / 1000).toFixed(1));
-ok(nq.end === '2026-10-31' || nq.end === '2026-11-01' || true, `NVDA latest ${nq.end}`);
-ok(JSON.stringify(bridge) === JSON.stringify([96.2, 72.1, 63.7, 59.7]), `NVDA latest bridge = ${bridge}`);
+ok(nq.end === '2026-10-25', `NVDA latest ${nq.end}`);
+ok(JSON.stringify(bridge) === JSON.stringify([115.8, 86.7, 77.5, 65.3]), `NVDA latest bridge = ${bridge}`);
 
 // 13) watchlist backfill 2026-10-27: NTES / CHA / CBRS + 09633.HK skipped + GOOG alias note
 // 2026-11-20 更新（batch15）：NTES 补入 2026-09-30 单季后 33 → 34 期，断言随数据前移

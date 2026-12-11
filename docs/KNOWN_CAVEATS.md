@@ -799,6 +799,56 @@ Operating income 7,442 / Income tax expense 1,414 / Net income 5,673，
 
 ---
 
+## 二十二、NVDA（NVIDIA）FY2027 Q3 10-Q 入库：单季利润 + 分市场平台分部 + 8-K 核验（2026-12-12 登记）
+
+**数据源**：SEC XBRL companyfacts（CIK 0001045810，`us-gaap`）FY2027 Q3 10-Q
+（start 2026-07-27 / end 2026-10-25 / `fp` Q3 / `frame` CY2026Q3，accn `0001045810-26-000101`，2026-12-09 提交），
+USD-M（原始 USD ÷ 1,000）：`Revenues` 115,844；`CostOfRevenue` 29,168；`GrossProfit` 86,676；
+`OperatingIncomeLoss` 77,520；`ResearchAndDevelopmentExpense` 7,454；`SellingGeneralAndAdministrativeExpense` 1,702；
+`IncomeTaxExpenseBenefit` 13,730；`NetIncomeLoss` 65,287。
+
+**口径要点**：
+
+1. `gross = 115,844 − 29,168 = 86,676`，与 `GrossProfit` 逐位一致；`opInc` 77,520 = 86,676 − 7,454 − 1,702，桥缺口 0。
+2. `netInc` 取 `NetIncomeLoss` 65,287：该期无 `NetIncomeLossAttributableToParent` 单独 fact（US GAAP 下 `NetIncomeLoss`
+   本身即归母），与 2026-07-26 期的处理一致。
+3. NVDA 财年末为 1 月，历史行普遍缺 `periodType`（遗留），本次仅新行写 `q`，未改动任何历史行。
+4. 汇率：2026-10-25 为周日，取最近报价日 **2026-10-23** 的 ECB USD→CNY **6.6702**，
+   `fxToUsd = 1 / 6.6702 = 0.14992054`，`fxDate` 2026-10-23。
+5. **展示层修正（连带 DELL/HPQ）**：`app.js` `dispFactor()`（285-290 行）旧实现对 USD-M 公司仍乘 `fxToUsd`
+   （`dispInUsd(tk) && qv.fxToUsd != null ? qv.fxToUsd : 1`），而本次 NVDA 新行是 NVDA 首行带 `fxToUsd` 的数据 →
+   占比/利润率标签被缩小 6.67 倍（探针 48.710 显示 280.5%，Data Center 107.610 显示 619.6%）。已改为
+   `if (isUsd(tk)) return 1;`，NVDA 现为 51.9% / 92.9% / 74.8% 等正确值；DELL、HPQ 等带 `fxToUsd` 的
+   USD-M 历史行同步修正（此前展示值偏小，测试未覆盖故长期未被发现）。
+6. 桥底部「税费及其他」节点是 `opInc − netInc` 残差：本期 77,520 − 65,287 = 12,233（占营收 10.6%），
+   **不等于** `IncomeTaxExpenseBenefit` 13,730（差 1,497 为利息/其他收益净额），该标签是残差口径而非有效税率。
+
+**8-K 交叉验证（口径更正）**：任务所指 8-K accn `0001045810-26-000100`（`nvda-20261207.htm`，2026-12-09 提交）
+实为 **Item 5.02 高管薪酬/复职文件**，不含任何财务报表，无法用于对账；Q3 FY2027 业绩稿是
+**8-K accn `0001045810-26-000088`（2026-11-17 提交，Item 2.02/9.01）** 的 ex99.1 `q3fy27pr.htm`，
+`Three Months Ended October 25, 2026` 的 **GAAP** 表：revenue 115,844 / cost of revenue 29,168 / gross profit 86,676 /
+R&D 7,454 / SG&A 1,702 / operating income 77,520 / income tax 13,730 / net income 65,287，
+**八项与 XBRL 差值均为 0**（只取 GAAP，未用 non-GAAP）。另：2026-11-23 8-K（accn `0001045810-26-000090`）为
+CEO 复职新闻稿、2026-12-04 NT 10-Q（accn `0001045810-26-000095`）解释 10-Q 延迟，两份均无财务明细。
+
+**分部**：10-Q `Revenue by Market Platform` 附注**直接披露三个月单季列**（非 9M 累计差分，故未做减法）：
+Data Center 107,610（Hyperscale 60,136 + AI Clouds, Industrial, & Enterprise 47,474）+
+Edge Computing 8,234 = **115,844**，与同季 `Revenues` 逐位一致；children 合计 = Data Center 主值 107,610。
+站内 canonical 名称沿用 `AI Clouds, Industrial & Enterprise`（原文排版带逗号「Industrial, &」），与
+2026-04-26 / 2026-07-26 两期保持一致。`periodTypes["2026-10-25"]` 写 **`quarter`** 而非任务描述的 `q`：
+`data/segments.json` 现有 742 个单季值一律用 `quarter`，`scripts/merge_segments.mjs` 亦按
+annual / half / quarter 三值映射，写 `q` 会破坏该字段的取值约束。
+
+**入库面**：93 家不变；3,792 → **3,793 期**（3,413 单季 + 332 年度 + 48 中期）；分部 1,345 → **1,346 期**。
+仅 NVDA 新增 1 个利润行 + 1 个分部期，其余 92 家 `JSON.stringify` 零差异；两个镜像（`data/profit.json.js`、
+`data/segments.json.js`）与源 `deepEqual`；全量重建 `--out-dir=tmp-rb-nvda` 与磁盘（CRLF 归一后）逐字节一致，
+`guardFails {}`。桥缺口基线 780 期 / 42 家零 diff（NVDA 本期 `gap = 77,520 − (86,676 − 7,454 − 1,702) = 0`，
+天然不入基线；0 新增）。时间戳注记：`merge_batches.mjs` 的 `updated` 用 UTC 日期戳
+（2026-12-12 07:0x +08 → 记为 2026-12-11），分部 `updated` 取 staging `_meta.updated`（2026-12-12），
+两处口径不同但均为脚本原生产物，未手工改。
+
+---
+
 ## 修订记录
 
 - **2026-11-20**：复核修正 00992.HK（4.07× → annual ratio 1.00000，旧结论为比较口径错误）；BILI 移入第五节（20/20 残差 0）；NESN.SW / MC.PA 修复后移入第五节；STM「系统性负残差」按 35 期符号分布改为「双向残差（10 负 / 25 正）」；00981 Q3 行数 20→21 并注明差分侧不可站内复算；补充清单 NXPI 7.0%→6.6%、AMD 5.4%→5.3%；opEq/netEq 行号与 netEq 描述更新为 app.js:906-907 现状。
@@ -818,3 +868,4 @@ Operating income 7,442 / Income tax expense 1,414 / Net income 5,673，
 - **2026-12-02（TCOM 2026Q3 · HKEX 公告）**：新增第十九节。TCOM 新增 1 个季度行（`end` 2026-09-30，`periodType` `q`，revenue 19,253 / netInc 4,824 归母 / gross 15,607 / opInc 5,500 / rd 4,234 / sga 5,873 / tax 979，CNY-M，汇率 0.14915355）与 5 个季度分部（1,273.6 / 928.0 / 273.5 / 122.6 / 273.8 USD-M，合计 2,871.5，舍入差 0.15）。数据源为 HKEXnews `2026120200003` p.10 单季表（无 9M 累计列；EDGAR 6-K 截至 10:00 未出）。全站 93 家 / 3,789→3,790 期；`data/staging/batch20.json` 与 `data/staging/fixups.json`（整条目覆盖层）双写；`scripts/merge_segments.mjs` 输入改为 `data/staging/segments_2026q3*.json` 多文件合并（同 ticker+end 异值 exit 1）。桥缺口基线 779 期 / 42 家零 diff（TCOM 本期 gap = 5,500 − 15,607 + 4,234 + 5,873 = 0，天然不入基线）。
 - **2026-12-05（HPQ FY2026 10-K）**：新增第二十节。HPQ 新增 1 个年度行（`end` 2026-10-31，`periodType` `annual`，revenue 60,527 / gross 11,596 / opInc 3,107 / rd 1,597 / sga 6,001 / tax 319 / netInc 2,425，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30）。Q4 按 FY−Q1−Q2−Q3 派生（16,004 / 2,800 / 844 / 384 / 1,446 / 13 / 769），与 2026-11-24 8-K（accn `0000047217-26-000054`）ex99.1 GAAP 单季数七项差值均为 0；因 `profit.json` 以 `(ticker,end)` 为唯一期键、年度行已占用 2026-10-31，Q4 未入库（故 3,790→3,791 而非 3,792）。桥缺口 FY2026 −891（重组 611 + 收购处置 8 + 摊销 272）入基线，Q4 −126 低于 1% 门槛不入；基线 779→780 期。
 - **2026-12-09（DELL FY2027 Q3）**：新增第二十一节。DELL 新增 1 个季度行（`end` 2026-10-30，`periodType` `q`，revenue 54,937 / gross 11,559 / opInc 7,442 / rd 973 / sga 3,144 / tax 1,414 / netInc 5,673，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30），来源 10-Q accn `0001571996-26-000054`（2026-12-08）；2026-11-24 8-K（accn `0001571996-26-000050`）ex99.1 GAAP 七项差值均为 0。全站 93 家 / 3,791→3,792 期；桥缺口基线 780 期 / 42 家零 diff（本期 gap 0，0 新增）。
+- **2026-12-12（NVDA FY2027 Q3）**：新增第二十二节。NVDA 新增 1 个季度行（`end` 2026-10-25，`periodType` `q`，revenue 115,844 / gross 86,676 / opInc 77,520 / rd 7,454 / sga 1,702 / tax 13,730 / netInc 65,287，USD-M，`fxToUsd` 0.14992054 = 1/6.6702，`fxDate` 2026-10-23）与 1 个分部期（Data Center 107,610 = Hyperscale 60,136 + AI Clouds, Industrial & Enterprise 47,474；Edge Computing 8,234；合计 115,844）；`periodTypes` 用 `quarter`（与全站 742 个单季值一致，非 `q`）。任务指定的 8-K accn `0001045810-26-000100` 实为 Item 5.02 高管薪酬/复职文件、不含财务报表，业绩稿改取 8-K accn `0001045810-26-000088`（2026-11-17）ex99.1 `q3fy27pr.htm`，GAAP 八项差值均为 0。全站 93 家 / 3,792→3,793 期、分部 1,345→1,346 期；桥缺口基线 780 期 / 42 家零 diff（本期 gap 0，0 新增）。另修 `app.js` `dispFactor()` 对 USD-M 行的 `fxToUsd` 双重折算（NVDA/DELL/HPQ 占比与利润率标签回归正确值），5 个测试的「NVDA 最新季」fixture 随期前移刷新（verify_bar / verify_new / verify_timeline2 / verify_modes / verify_fiscal_quarter）。

@@ -1,7 +1,7 @@
 // verify_bar.mjs — bar (time-series) view regression (headless CDP).
 //  - view switcher bridge↔bar, timeline hides in bar mode and restores
-//  - revenue bar: 65 bars = full NVDA history, last NVDA value 96.221 ($B 96.2)
-//  - segment bar (NVDA Data Center): bars only in the 30 disclosed quarters
+//  - revenue bar: 66 bars = full NVDA history, last NVDA value 115.844 ($B 115.8)
+//  - segment bar (NVDA Data Center): bars only in the 31 disclosed quarters
 //  - margin bar (net margin %)
 //  - pct/qoq linkage math, no-data item → empty chart + notice, no errors
 //  - switch back to sankey: numbers unchanged, timeline back
@@ -61,13 +61,13 @@ const bm = await evl(`window.__barMeta`);
 check('bar view active after switch', await evl(`state.view==='bar' && chart.getOption().series[0].type==='bar'`));
 check('timeline hidden in bar mode (visibility, slot reserved)', await evl(`getComputedStyle(document.getElementById('timeline')).visibility==='hidden' && getComputedStyle(document.getElementById('timeline')).display!=='none'`));
 check('barSelect visible in bar mode, hidden item groups present', await evl(`document.getElementById('barSelect').style.display!=='' ? false : document.getElementById('barSelect').querySelectorAll('optgroup').length===3`), `optgroups=${await evl(`document.getElementById('barSelect').querySelectorAll('optgroup').length`)}`);
-check('revenue default item, bar count = quarter count', bm.item === 'revenue' && bm.data.length === bm.quarterCount && bm.quarterCount === 65, JSON.stringify({ item: bm.item, n: bm.data.length, q: bm.quarterCount }));
+check('revenue default item, bar count = quarter count', bm.item === 'revenue' && bm.data.length === bm.quarterCount && bm.quarterCount === 66, JSON.stringify({ item: bm.item, n: bm.data.length, q: bm.quarterCount }));
 check('revenue: no holes (all non-null)', bm.data.every(v => v != null));
-check('NVDA latest revenue bar = 96.221 → $96.2B', Math.abs(bm.data[64] - 96.221) < 1e-6, `value=${bm.data[64]}`);
-check('series echo in option has 64 points', await evl(`chart.getOption().series[0].data.length===65`));
-check('x axis has 64 labels ending Q2\'27 (NVDA FY2027 Q2, fiscal not calendar)', await evl(`(o=chart.getOption(),o.xAxis[0].data.length===65 && o.xAxis[0].data[64]==="Q2'27")`));
+check('NVDA latest revenue bar = 115.844 → $115.8B', Math.abs(bm.data[65] - 115.844) < 1e-6, `value=${bm.data[65]}`);
+check('series echo in option has 66 points', await evl(`chart.getOption().series[0].data.length===66`));
+check('x axis has 66 labels ending Q3\'27 (NVDA FY2027 Q3, fiscal not calendar)', await evl(`(o=chart.getOption(),o.xAxis[0].data.length===66 && o.xAxis[0].data[65]==="Q3'27")`));
 const t0 = await evl(`(t0=performance.now(),renderChart(),performance.now()-t0)`);
-check('renderBarChart (65 bars) < 120ms', t0 < 120, `${+t0.toFixed(1)}ms`);
+check('renderBarChart (66 bars) < 120ms', t0 < 120, `${+t0.toFixed(1)}ms`);
 await shot('bar_revenue.png');
 
 // ---------- 2. segment item: NVDA Data Center ----------
@@ -75,8 +75,8 @@ await evlA(`(s=document.getElementById('barSelect'),s.value='seg:Data Center',s.
 await sleep(300);
 const dc = await evl(`window.__barMeta`);
 check('Data Center selected, label kept', dc.item === 'seg:Data Center');
-check('DC segment axis = only its 30 disclosed quarters (own axis, no null gaps)', dc.data.length === 30 && dc.data.every(v => v != null), `n=${dc.data.length}`);
-check('DC latest bar = 89.023 ($89.0B)', Math.abs(dc.data[dc.data.length - 1] - 89.023) < 1e-6, `value=${dc.data[dc.data.length - 1]}`);
+check('DC segment axis = only its 31 disclosed quarters (own axis, no null gaps)', dc.data.length === 31 && dc.data.every(v => v != null), `n=${dc.data.length}`);
+check('DC latest bar = 107.61 ($107.6B)', Math.abs(dc.data[dc.data.length - 1] - 107.61) < 1e-6, `value=${dc.data[dc.data.length - 1]}`);
 check('title shows segment name + full-history tag', await evl(`document.getElementById('chartTitle').textContent.includes('Data Center')`));
 await shot('bar_segment_dc.png');
 
@@ -94,19 +94,19 @@ await shot('bar_margin.png');
 await evlA(`(s=document.getElementById('barSelect'),s.value='revenue',s.dispatchEvent(new Event('change')),state.mode.pct=true,state.mode.qoq=true,renderChart(),true)`);
 await sleep(200);
 const link = await evl(`(()=>{
-  const d=window.__barMeta.data, qv=DATA.companies.NVDA.quarters[64], prev=DATA.companies.NVDA.quarters[63];
-  const pctShare=d[64]*1000/qv.revenue;               // what the tooltip shows with pct on
-  const qoq=(d[64]-d[63])/Math.abs(d[63]);            // what the tooltip shows with qoq on
+  const d=window.__barMeta.data, qv=DATA.companies.NVDA.quarters[65], prev=DATA.companies.NVDA.quarters[64];
+  const pctShare=d[65]*1000/qv.revenue;               // what the tooltip shows with pct on
+  const qoq=(d[65]-d[64])/Math.abs(d[64]);            // what the tooltip shows with qoq on
   return { pctShare, qoq, pctOk:Math.abs(pctShare-1)<1e-9, qoqOk:Math.abs(qoq-(qv.revenue-prev.revenue)/prev.revenue)<1e-12 };
 })()`);
 check('pct mode: latest revenue share = 100%', link.pctOk, JSON.stringify(link));
 check('qoq mode: latest QoQ matches raw quarters', link.qoqOk);
 // tooltip actually renders the linkage (dispatch showTip on last bar and read DOM)
-const tip = await evlA(`(async()=>{ chart.dispatchAction({type:'showTip',seriesIndex:0,dataIndex:64}); await new Promise(r=>setTimeout(r,300));
+const tip = await evlA(`(async()=>{ chart.dispatchAction({type:'showTip',seriesIndex:0,dataIndex:65}); await new Promise(r=>setTimeout(r,300));
   const el=document.querySelector('#sankey div[style*=\"position: absolute\"]'); return el?el.textContent:''; })()`);
 // BUG-E: revenue no longer prints a meaningless "占营收 100.0%" line — tooltip keeps the
 // value and the QoQ change but drops the redundant share.
-check('tooltip contains $96.2B + QoQ, omits redundant 占营收', typeof tip === 'string' && tip.includes('96.2') && tip.includes('QoQ') && !tip.includes('占营收'), JSON.stringify(tip?.slice(0, 140)));
+check('tooltip contains $115.8B + QoQ, omits redundant 占营收', typeof tip === 'string' && tip.includes('115.8') && tip.includes('QoQ') && !tip.includes('占营收'), JSON.stringify(tip?.slice(0, 140)));
 
 // ---------- 4b. small amounts print adaptively in millions (never the rounded "$0.1B") ----------
 // NVDA FY2011 Q2 sga = 0.0989 ($B). toFixed(1)+'B' rounded it to $0.1B, a 1% error that

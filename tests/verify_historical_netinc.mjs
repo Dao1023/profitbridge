@@ -66,9 +66,10 @@ for (const [tk, rows] of Object.entries(FIX)) {
 // 2026-12-05: batch21 adds HPQ annual FY2026 (10-K) -> 3791. Q4 derived but not stored:
 // profit.json keys periods by `end` alone, so the 2026-10-31 FY row and Q4 row cannot coexist.
 // 2026-12-09: batch22 adds DELL FY2027 Q3 (10-Q, 2026-10-30) -> 3792.
+// 2026-12-12: batch23 adds NVDA FY2027 Q3 (10-Q, 2026-10-25) -> 3793.
 const totalQ = Object.values(P.companies).reduce((s, c) => s + c.quarters.length, 0);
 ok(Object.keys(P.companies).length === 93, `companies = 93 (got ${Object.keys(P.companies).length})`);
-ok(totalQ === 3792, `quarters = 3792 (got ${totalQ})`);
+ok(totalQ === 3793, `quarters = 3793 (got ${totalQ})`);
 
 // ---- C. the committed patch layer is still in sync with the data: re-applying it is a no-op ----
 const { patches } = loadPatches(ROOT);

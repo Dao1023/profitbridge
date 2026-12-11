@@ -35,40 +35,41 @@ const svgText = async () => await evl(`chart.renderToSVGString()`);
 
 // ---------- default mode ----------
 let svg = await svgText();
-check('default shows $B amounts, no %', svg.includes('$96.2B') && !svg.includes('50.6%'));
+check('default shows $B amounts, no %', svg.includes('$115.8B') && !svg.includes('51.9%'));
 
 // ---------- pct mode ----------
 check('pct click', await evl(`document.getElementById('btnPct').click(), true`));
 await new Promise(r => setTimeout(r, 400));
 svg = await svgText();
-const P = { hyperscale: 48710 / 96221, ai: 40313 / 96221, edge: 7198 / 96221, dc: 89023 / 96221 };
-check('hyperscale 50.6%', svg.includes('50.6%'), (P.hyperscale * 100).toFixed(2));
-check('AI cloud 41.9%', svg.includes('41.9%'), (P.ai * 100).toFixed(2));
-check('edge 7.5%', svg.includes('7.5%'), (P.edge * 100).toFixed(2));
-check('data center agg 92.5%', svg.includes('92.5%'), (P.dc * 100).toFixed(2));
-// margins vs hand calc: 72.142/96.221, 63.734/96.221, 59.688/96.221
-check('gross margin 75.0%', svg.includes('75.0%'), (72.142 / 96.221 * 100).toFixed(3));
-check('op margin 66.2%', svg.includes('66.2%'), (63.734 / 96.221 * 100).toFixed(3));
-check('net margin 62.0%', svg.includes('62.0%'), (59.688 / 96.221 * 100).toFixed(3));
-// expense shares of revenue
-check('cogs 25.0%', svg.includes('25.0%'), ((96.221 - 72.142) / 96.221 * 100).toFixed(3));
-check('rd 7.3%', svg.includes('7.3%'), (7.054 / 96.221 * 100).toFixed(3));
-check('sga 1.4%', svg.includes('1.4%'), (1.354 / 96.221 * 100).toFixed(3));
-check('tax 4.2%', svg.includes('4.2%'), (4.046 / 96.221 * 100).toFixed(3));
+const P = { hyperscale: 60136 / 115844, ai: 47474 / 115844, edge: 8234 / 115844, dc: 107610 / 115844 };
+check('hyperscale 51.9%', svg.includes('51.9%'), (P.hyperscale * 100).toFixed(2));
+check('AI cloud 41.0%', svg.includes('41.0%'), (P.ai * 100).toFixed(2));
+check('edge 7.1%', svg.includes('7.1%'), (P.edge * 100).toFixed(2));
+check('data center agg 92.9%', svg.includes('92.9%'), (P.dc * 100).toFixed(2));
+// margins vs hand calc: 86.676/115.844, 77.520/115.844, 65.287/115.844
+check('gross margin 74.8%', svg.includes('74.8%'), (86.676 / 115.844 * 100).toFixed(3));
+check('op margin 66.9%', svg.includes('66.9%'), (77.520 / 115.844 * 100).toFixed(3));
+check('net margin 56.4%', svg.includes('56.4%'), (65.287 / 115.844 * 100).toFixed(3));
+// expense shares of revenue; the bottom "税费及其他" node is the opInc→netInc residual
+// (FY2027 Q3: 77.520−65.287=12.233 → 10.6%), which now differs from tax expense 13.730 (other income/expense)
+check('cogs 25.2%', svg.includes('25.2%'), ((115.844 - 86.676) / 115.844 * 100).toFixed(3));
+check('rd 6.4%', svg.includes('6.4%'), (7.454 / 115.844 * 100).toFixed(3));
+check('sga 1.5%', svg.includes('1.5%'), (1.702 / 115.844 * 100).toFixed(3));
+check('tax & other 10.6%', svg.includes('10.6%'), ((77.520 - 65.287) / 115.844 * 100).toFixed(3));
 check('revenue 100%', svg.includes('100%'));
 // shares of segment leaves sum to 100% (from meta, same data the labels use)
-const segSum = await evl(`(()=>{const s=SEG.companies.NVDA.quarters['2026-07-26'];return s.reduce((a,x)=>a+(x.children?x.children.reduce((b,c)=>b+c.value,0):x.value),0)})()`);
-check('segment leaves sum = revenue', Math.abs(segSum - 96221) < 0.5, `${segSum}`);
+const segSum = await evl(`(()=>{const s=SEG.companies.NVDA.quarters['2026-10-25'];return s.reduce((a,x)=>a+(x.children?x.children.reduce((b,c)=>b+c.value,0):x.value),0)})()`);
+check('segment leaves sum = revenue', Math.abs(segSum - 115844) < 0.5, `${segSum}`);
 await shot('nvda_pct.png');
 
 // ---------- pct + qoq stacked ----------
 check('qoq click (stacked)', await evl(`document.getElementById('btnQoQ').click(), true`));
 await new Promise(r => setTimeout(r, 400));
 svg = await svgText();
-check('rev QoQ +17.9%', svg.includes('+17.9%'), ((96221 - 81615) / 81615 * 100).toFixed(2));
-check('hyperscale QoQ +28.6%', svg.includes('+28.6%'), ((48710 - 37869) / 37869 * 100).toFixed(2));
-check('AI cloud QoQ +7.9%', svg.includes('+7.8%') || svg.includes('+7.9%'), ((40313 - 37377) / 37377 * 100).toFixed(2));
-check('gross margin pp +0.0pp', svg.includes('+0.0pp'), ((72.142 / 96.221 - 61.157 / 81.615) * 100).toFixed(3));
+check('rev QoQ +20.4%', svg.includes('+20.4%'), ((115844 - 96221) / 96221 * 100).toFixed(2));
+check('hyperscale QoQ +23.5%', svg.includes('+23.5%'), ((60136 - 48710) / 48710 * 100).toFixed(2));
+check('AI cloud QoQ +17.8%', svg.includes('+17.8%'), ((47474 - 40313) / 40313 * 100).toFixed(2));
+check('gross margin pp -0.2pp', svg.includes('-0.2pp'), ((86.676 / 115.844 - 72.142 / 96.221) * 100).toFixed(3));
 check('net margin pp shown', svg.includes('pp'));
 await shot('nvda_pct_qoq.png');
 
@@ -76,8 +77,8 @@ await shot('nvda_pct_qoq.png');
 check('pct off (qoq only)', await evl(`document.getElementById('btnPct').click(), true`));
 await new Promise(r => setTimeout(r, 400));
 svg = await svgText();
-check('qoq-only: +17.9% kept', svg.includes('+17.9%'));
-check('qoq-only: no share pct', !svg.includes('50.6%') && !svg.includes('毛利率') && !svg.includes('Gross margin'));
+check('qoq-only: +20.4% kept', svg.includes('+20.4%'));
+check('qoq-only: no share pct', !svg.includes('51.9%') && !svg.includes('毛利率') && !svg.includes('Gross margin'));
 await shot('nvda_qoq.png');
 
 // ---------- earliest quarter: no prior data → '—' ----------
@@ -98,7 +99,7 @@ const evlA = async ex => (await send('Runtime.evaluate', { expression: ex, retur
 const exp = await evlA(`(async()=>{
   const opt = window.__lastOption;
   const f = opt.series[0].label.formatter;
-  const probe = { name:'seg:Hyperscale', value:48.710 };
+  const probe = { name:'seg:Hyperscale', value:60.136 };
   const lbl = f(probe);
   const off = echarts.init(document.createElement('div'), null, { renderer:'canvas', width:1600, height:900 });
   off.setOption(opt);
@@ -106,7 +107,7 @@ const exp = await evlA(`(async()=>{
   const len = url.length; off.dispose();
   return { len, lbl };
 })()`);
-check('export option keeps pct formatter', exp && exp.lbl.includes('50.6%'), exp && exp.lbl.replace(/\n/g,' / '));
+check('export option keeps pct formatter', exp && exp.lbl.includes('51.9%'), exp && exp.lbl.replace(/\n/g,' / '));
 check('pct-mode PNG dataURL renders', exp && exp.len > 100000, exp && exp.len + ' chars');
 await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: SHOTS });
 check('export PNG clicked', await evl(`document.getElementById('btnExportPNG').click(), true`));

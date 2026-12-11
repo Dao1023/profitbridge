@@ -283,6 +283,7 @@ const canToggleCur = (tk = state.company) => curOf(tk) === 'CNY-M';
 const dispInUsd = (tk = state.company) => isUsd(tk) || !canToggleCur(tk) || state.curMode === 'usd';
 /* native value → display-unit scale (unitless); per-period fxToUsd, 1 for USD/native */
 function dispFactor(qv, tk = state.company) {
+  if (isUsd(tk)) return 1; // USD filers: fxToUsd is recorded, never a rescale (was double-converting)
   return dispInUsd(tk) && qv && qv.fxToUsd != null ? qv.fxToUsd : 1;
 }
 /* scale for segments.json values (always USD $M): to USD display 1, to native CNY 1/fx */

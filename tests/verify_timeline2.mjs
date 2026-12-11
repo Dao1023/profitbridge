@@ -3,7 +3,7 @@
 //  - year-only timeline ticks (dedup by year, first/last/active kept, active shows full date)
 //  - snap dots: one per quarter, nearest highlighted during drag, release snaps
 //  - modeNote / asof annotations removed
-//  - NVDA stability: 96.2 → 72.1 → 63.7 → 59.7
+//  - NVDA stability: 115.8 → 86.7 → 77.5 → 65.3
 import fs from 'fs';
 import { execFile } from 'child_process';
 const BASE = process.env.BASE || 'http://127.0.0.1:8440';
@@ -72,7 +72,7 @@ check('all tick labels are bare years (no Qxx/date)', ticks.allYears, JSON.strin
 check('no year appears twice', ticks.uniqueYears, JSON.stringify(ticks.years));
 check('first/last/active ticks kept', ticks.hasFirst && ticks.hasLast && ticks.hasActive);
 check('active tick shows full date, others none',
-  ticks.dates.filter(Boolean).length === 1 && ticks.dates[ticks.activeIdx] === '2026-07-26', JSON.stringify(ticks.dates));
+  ticks.dates.filter(Boolean).length === 1 && ticks.dates[ticks.activeIdx] === '2026-10-25', JSON.stringify(ticks.dates));
 check('tick year matches quarter-end calendar year', await evl(`(()=>{
   const qs=DATA.companies.NVDA.quarters;
   return [...document.querySelectorAll('.tl-tick')].every(e=>e.querySelector('.q').textContent==String(new Date(qs[Number(e.dataset.i)].end+'T00:00:00Z').getUTCFullYear()));
@@ -137,7 +137,7 @@ check('#chartAsof removed', await evl(`document.getElementById('chartAsof')===nu
 await evl(`state.qIndex=null; render(); true`);
 await sleep(400);
 let svg = await evl(`chart.renderToSVGString()`);
-for (const v of ['$96.2B','$72.1B','$63.7B','$59.7B']) check(`NVDA sankey contains ${v}`, svg.includes(v));
+for (const v of ['$115.8B','$86.7B','$77.5B','$65.3B']) check(`NVDA sankey contains ${v}`, svg.includes(v));
 await shot('timeline_years.png');
 await shot('avgo_logo.png', railBox);
 // mid-drag visual: pointerdown on thumb near idx30, screenshot with .near visible

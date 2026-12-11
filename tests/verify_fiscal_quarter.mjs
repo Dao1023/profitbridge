@@ -31,7 +31,7 @@ const CASES = [
   ['AVGO', '2026-08-02', 11, 'FY2026 Q3', "Q3'26"],  // 11-01 FYE, quarter ended Sun 08-02
   ['HPQ', '2026-07-31', 10, 'FY2026 Q3', "Q3'26"],   // HP FY2026 Q3 ended 2026-07-31
   ['MU', '2026-09-03', 9, 'FY2026 Q4', "Q4'26"],     // 53-week year: "Aug" end fell on 09-03
-  ['NVDA', '2026-07-26', 1, 'FY2027 Q2', "Q2'27"],   // NVDA FY2027 Q2 = May–Jul
+  ['NVDA', '2026-10-25', 1, 'FY2027 Q3', "Q3'27"],   // NVDA FY2027 Q3 = Jul–Oct (10-Q)
   ['DELL', '2026-10-30', 1, 'FY2027 Q3', "Q3'27"],   // Dell FY2027 Q3 = Aug–Oct
 ];
 // companies the OLD calendar label got wrong (title text differs on these ends)
