@@ -1,0 +1,240 @@
+{
+  "scannedAt": "2026-12-11T23:00:09.113Z",
+  "siteUpdated": "2026-12-08",
+  "counts": {
+    "total": 93,
+    "scanned": 83,
+    "newPeriods": 1,
+    "fillCandidates": 0,
+    "filingAlerts": 14,
+    "longTermMissing": 0,
+    "errors": 0,
+    "skipped": 10
+  },
+  "newPeriods": [
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORP",
+      "market": "US",
+      "currency": "USD-M",
+      "siteMaxEnd": "2026-07-26",
+      "latestEnd": "2026-10-25",
+      "latestNotice": "2026-12-09",
+      "reportType": "10-Q"
+    }
+  ],
+  "fillCandidates": [],
+  "filingAlerts": [
+    {
+      "ticker": "NTES",
+      "name": "NetEase, Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-11",
+      "count": 6,
+      "recent": [
+        "2026-12-11",
+        "2026-12-07",
+        "2026-12-04"
+      ]
+    },
+    {
+      "ticker": "BIDU",
+      "name": "Baidu, Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-10",
+      "count": 6,
+      "recent": [
+        "2026-12-10",
+        "2026-12-10",
+        "2026-12-04"
+      ]
+    },
+    {
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "market": "US",
+      "latestSixK": "2026-12-10",
+      "count": 3,
+      "recent": [
+        "2026-12-10",
+        "2026-11-25",
+        "2026-11-25"
+      ]
+    },
+    {
+      "ticker": "PDD",
+      "name": "PDD Holdings Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-09",
+      "count": 2,
+      "recent": [
+        "2026-12-09",
+        "2026-11-24"
+      ]
+    },
+    {
+      "ticker": "SPOT",
+      "name": "Spotify Technology S.A.",
+      "market": "US",
+      "latestSixK": "2026-12-09",
+      "count": 1,
+      "recent": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "ticker": "BILI",
+      "name": "Bilibili Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-07",
+      "count": 2,
+      "recent": [
+        "2026-12-07",
+        "2026-11-25"
+      ]
+    },
+    {
+      "ticker": "LI",
+      "name": "Li Auto Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-07",
+      "count": 3,
+      "recent": [
+        "2026-12-07",
+        "2026-12-01",
+        "2026-11-25"
+      ]
+    },
+    {
+      "ticker": "ZH",
+      "name": "Zhihu Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-07",
+      "count": 3,
+      "recent": [
+        "2026-12-07",
+        "2026-11-25",
+        "2026-11-23"
+      ]
+    },
+    {
+      "ticker": "BABA",
+      "name": "Alibaba Group Holding Ltd",
+      "market": "US",
+      "latestSixK": "2026-12-04",
+      "count": 3,
+      "recent": [
+        "2026-12-04",
+        "2026-12-01",
+        "2026-11-23"
+      ]
+    },
+    {
+      "ticker": "SONY",
+      "name": "Sony Group Corp",
+      "market": "US",
+      "latestSixK": "2026-12-03",
+      "count": 1,
+      "recent": [
+        "2026-12-03"
+      ]
+    },
+    {
+      "ticker": "STM",
+      "name": "STMicroelectronics N.V.",
+      "market": "US",
+      "latestSixK": "2026-12-03",
+      "count": 3,
+      "recent": [
+        "2026-12-03",
+        "2026-11-30",
+        "2026-11-23"
+      ]
+    },
+    {
+      "ticker": "TCOM",
+      "name": "Trip.com Group Limited",
+      "market": "US",
+      "latestSixK": "2026-12-02",
+      "count": 2,
+      "recent": [
+        "2026-12-02",
+        "2026-12-02"
+      ]
+    },
+    {
+      "ticker": "CHA",
+      "name": "Chagee Holdings Limited",
+      "market": "US",
+      "latestSixK": "2026-11-30",
+      "count": 1,
+      "recent": [
+        "2026-11-30"
+      ]
+    },
+    {
+      "ticker": "ARM",
+      "name": "ARM HOLDINGS PLC /UK",
+      "market": "US",
+      "latestSixK": "2026-11-23",
+      "count": 1,
+      "recent": [
+        "2026-11-23"
+      ]
+    }
+  ],
+  "longTermMissing": [],
+  "errors": [],
+  "skipped": [
+    {
+      "ticker": "000660.KS",
+      "market": "KR",
+      "reason": "KR：未接免费数据源"
+    },
+    {
+      "ticker": "005930.KS",
+      "market": "KR",
+      "reason": "KR：未接免费数据源"
+    },
+    {
+      "ticker": "066570.KS",
+      "market": "KR",
+      "reason": "KR：未接免费数据源"
+    },
+    {
+      "ticker": "2330.TW",
+      "market": "TW",
+      "reason": "TW：无 CIK（未接台股源）"
+    },
+    {
+      "ticker": "2454.TW",
+      "market": "TW",
+      "reason": "TW：无 CIK（未接台股源）"
+    },
+    {
+      "ticker": "HUAWEI",
+      "market": "US",
+      "reason": "私有/无 CIK（人工关注）"
+    },
+    {
+      "ticker": "LEGO",
+      "market": "US",
+      "reason": "私有/无 CIK（人工关注）"
+    },
+    {
+      "ticker": "MC.PA",
+      "market": "EU",
+      "reason": "EU：无 CIK（未接欧股源）"
+    },
+    {
+      "ticker": "NESN.SW",
+      "market": "EU",
+      "reason": "EU：无 CIK（未接欧股源）"
+    },
+    {
+      "ticker": "SGCC",
+      "market": "US",
+      "reason": "私有/无 CIK（人工关注）"
+    }
+  ]
+}
