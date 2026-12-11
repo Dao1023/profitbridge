@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "staged": [
+      "NVDA"
+    ],
+    "notes": {
+      "NVDA": "FY2027 Q3（2026-07-27~2026-10-25）单季分市场平台收入，来源 10-Q accn 0001045810-26-000101（nvda-20261025.htm）'Revenue by Market Platform' 附注的单季列（10-Q 直接披露三个月单季值，未用 9M 累计差分）。Data Center 107,610 = Hyperscale 60,136 + AI Clouds, Industrial, & Enterprise 47,474；加 Edge Computing 8,234 = 115,844，与同季 Revenues 逐位一致。金额单位 USD-M（10-Q 用 USD 百万原值）。站内 canonical 名称沿用 'AI Clouds, Industrial & Enterprise'（原文排版带逗号 'AI Clouds, Industrial, & Enterprise'），与 2026-04-26 / 2026-07-26 两期保持一致。"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "updated": "2026-12-12",
+    "units": "USD-M (segment revenue)",
+    "fxDate": "2026-10-23",
+    "fxToUsd": 0.14992054,
+    "usdCny": 6.6702
+  },
+  "companies": {
+    "NVDA": {
+      "quarters": {
+        "2026-10-25": [
+          {
+            "name": "Data Center",
+            "value": 107610,
+            "children": [
+              {
+                "name": "Hyperscale",
+                "value": 60136
+              },
+              {
+                "name": "AI Clouds, Industrial & Enterprise",
+                "value": 47474
+              }
+            ]
+          },
+          {
+            "name": "Edge Computing",
+            "value": 8234
+          }
+        ]
+      },
+      "periodTypes": {
+        "2026-10-25": "quarter"
+      },
+      "periodType": "quarter"
+    }
+  }
+}

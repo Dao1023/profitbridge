@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-12",
   "source": "SEC EDGAR segment R files (FilingSummary.xml → R*.htm) + 东方财富 F10 分产品/分行业 + 港交所年报 PDF (HKEXnews) + 公司 IR/年报 PDF（多源合并；各批次来源与推导说明见 notes/failures）",
   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/ | https://datacenter-web.eastmoney.com/ | https://www.hkexnews.hk/ | 公司投资者关系页",
   "companies": {
@@ -660,6 +660,26 @@
             "name": "Edge Computing",
             "value": 7198
           }
+        ],
+        "2026-10-25": [
+          {
+            "name": "Data Center",
+            "value": 107610,
+            "children": [
+              {
+                "name": "Hyperscale",
+                "value": 60136
+              },
+              {
+                "name": "AI Clouds, Industrial & Enterprise",
+                "value": 47474
+              }
+            ]
+          },
+          {
+            "name": "Edge Computing",
+            "value": 8234
+          }
         ]
       },
       "periodTypes": {
@@ -692,7 +712,8 @@
         "2025-07-27": "quarter",
         "2025-10-26": "quarter",
         "2026-04-26": "quarter",
-        "2026-07-26": "quarter"
+        "2026-07-26": "quarter",
+        "2026-10-25": "quarter"
       },
       "periodType": "quarter"
     },

@@ -1,0 +1,44 @@
+{
+  "batch": "batch23",
+  "_meta": {
+    "batch": "batch23",
+    "description": "新增 NVDA（NVIDIA CORP，CIK 0001045810）FY2027 Q3 单季行（2026-07-27..2026-10-25，10-Q accn 0001045810-26-000101），USD-M。数据取自 SEC XBRL companyfacts 的 us-gaap 单季 facts（USD 千 ÷ 1,000）；2026-10-25 为周日，汇率取最近报价日 2026-10-23（ECB 6.6702 → 0.14992054）。NVDA 财年末为 1 月；历史行 periodType 普遍缺失属历史遗留，本次未改动任何历史行，仅新行显式标 q。",
+    "generatedAt": "2026-12-12",
+    "fetchedAt": "2026-12-12T06:40:00+08:00",
+    "sources": [
+      "【NVDA 主源】SEC XBRL companyfacts，CIK0001045810，us-gaap，FY2027 Q3 10-Q（start 2026-07-27 / end 2026-10-25 / fp Q3 / frame CY2026Q3 / accn 0001045810-26-000101）：https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json —— Revenues 115,844,000,000；CostOfRevenue 29,168,000,000；GrossProfit 86,676,000,000；OperatingIncomeLoss 77,520,000,000；ResearchAndDevelopmentExpense 7,454,000,000；SellingGeneralAndAdministrativeExpense 1,702,000,000；IncomeTaxExpenseBenefit 13,730,000,000；NetIncomeLoss 65,287,000,000（USD，÷1,000 → USD-M）。该期无 NetIncomeLossAttributableToParent 单独 fact，US GAAP 的 NetIncomeLoss 本身即归母，故 netInc 取 65,287。",
+      "【NVDA 交叉验证】Q3 FY2027 业绩稿 8-K（accn 0001045810-26-000088，2026-11-17 提交，Item 2.02/9.01）ex99.1：https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm —— Three Months Ended October 25, 2026 的 GAAP 表：Revenue 115,844；Cost of revenue 29,168；Gross profit 86,676；Research and development 7,454；Selling, general and administrative 1,702；Operating income 77,520；Income tax expense 13,730；Net income 65,287（USD-M），八项与 XBRL 差值均为 0（只取 GAAP，未用 non-GAAP）。注：任务提及的 accn 0001045810-26-000100（nvda-20261207.htm，2026-12-09 提交）仅为 Item 5.02 高管薪酬/复职文件，不含任何财务报表明细。",
+      "【汇率】frankfurter/ECB 2026-10-23 USD→CNY = 6.6702（2026-10-25 为周日，取最近报价日）→ fxToUsd = 1/6.6702 = 0.14992054：https://api.frankfurter.dev/v1/2026-10-25?base=USD&symbols=CNY"
+    ]
+  },
+  "results": [
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORP",
+      "currency": "USD-M",
+      "report_type": "FY2027 Q3 Form 10-Q (quarter ended 2026-10-25)",
+      "notice_date": "2026-12-09",
+      "newQuarters": [
+        {
+          "end": "2026-10-25",
+          "periodType": "q",
+          "revenue": 115844,
+          "gross": 86676,
+          "opInc": 77520,
+          "netInc": 65287,
+          "rd": 7454,
+          "sga": 1702,
+          "tax": 13730,
+          "fxToUsd": 0.14992054,
+          "fxDate": "2026-10-23"
+        }
+      ]
+    }
+  ],
+  "companyNotes": [
+    {
+      "ticker": "NVDA",
+      "append": "FY2027 Q3（2026-07-27..2026-10-25，10-Q accn 0001045810-26-000101，2026-12-09 提交，USD-M）：①来源为 SEC XBRL companyfacts 的 us-gaap 单季 facts（fp Q3，frame CY2026Q3）；②gross = Revenues 115,844 − CostOfRevenue 29,168 = 86,676（与 GrossProfit 逐位一致）；③sga 取 SellingGeneralAndAdministrativeExpense 1,702（SG&A 合计），R&D 7,454 单列 rd，opInc 77,520 = 86,676 − 7,454 − 1,702，桥缺口 0；④netInc 用 NetIncomeLoss 65,287（该期无 NetIncomeLossAttributableToParent 单独 fact，US GAAP 下 NetIncomeLoss 即归母）；⑤业绩稿 8-K（accn 0001045810-26-000088，2026-11-17）ex99.1 的 GAAP 单季 revenue 115,844 / operating income 77,520 / net income 65,287，八项与 XBRL 差值均为 0（只取 GAAP）；⑥汇率取 2026-10-23 ECB USD→CNY 6.6702（2026-10-25 为周日），fxToUsd 0.14992054。"
+    }
+  ]
+}

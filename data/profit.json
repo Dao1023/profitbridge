@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "source": "SEC EDGAR XBRL companyfacts API (US-GAAP and ifrs-full tags; quarterly periods 85-100d, fiscal Q4 derived as FY minus Q1-Q3 where the 10-K has no quarterly facts; 20-F foreign private issuers use annual periods 300-400d with frequency:\"annual\"; foreign filers stored in their reporting currency — currency field is <ISO>-M)",
   "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/",
   "companies": {
@@ -657,8 +657,22 @@
           "rd": 7054,
           "sga": 1354,
           "tax": 11819
+        },
+        {
+          "end": "2026-10-25",
+          "periodType": "q",
+          "revenue": 115844,
+          "gross": 86676,
+          "opInc": 77520,
+          "netInc": 65287,
+          "rd": 7454,
+          "sga": 1702,
+          "tax": 13730,
+          "fxToUsd": 0.14992054,
+          "fxDate": "2026-10-23"
         }
-      ]
+      ],
+      "notes": "FY2027 Q3（2026-07-27..2026-10-25，10-Q accn 0001045810-26-000101，2026-12-09 提交，USD-M）：①来源为 SEC XBRL companyfacts 的 us-gaap 单季 facts（fp Q3，frame CY2026Q3）；②gross = Revenues 115,844 − CostOfRevenue 29,168 = 86,676（与 GrossProfit 逐位一致）；③sga 取 SellingGeneralAndAdministrativeExpense 1,702（SG&A 合计），R&D 7,454 单列 rd，opInc 77,520 = 86,676 − 7,454 − 1,702，桥缺口 0；④netInc 用 NetIncomeLoss 65,287（该期无 NetIncomeLossAttributableToParent 单独 fact，US GAAP 下 NetIncomeLoss 即归母）；⑤业绩稿 8-K（accn 0001045810-26-000088，2026-11-17）ex99.1 的 GAAP 单季 revenue 115,844 / operating income 77,520 / net income 65,287，八项与 XBRL 差值均为 0（只取 GAAP）；⑥汇率取 2026-10-23 ECB USD→CNY 6.6702（2026-10-25 为周日），fxToUsd 0.14992054。"
     },
     "AAPL": {
       "name": "Apple Inc.",
