@@ -849,6 +849,17 @@ annual / half / quarter 三值映射，写 `q` 会破坏该字段的取值约束
 
 ---
 
+## 二十三、现金流流出科目的符号约定（2026-12-12 登记）
+
+指标层（metrics.json）里 `capex` / `dividendsPaid` / `buyback` 三个流出科目，**站内统一存正数**；行情源（东财 `RPT_HKF10_FN_CASHFLOW_PC`）与港股年报现金流量表**以负数列示**。这不是数据错误，是两套约定：
+
+- 依赖正数的下游：`app.js` `case 'fcf': return C.ocf - C.capex`（capex 必须正）、`mvNum` 不做 abs、`tests/verify_metrics.mjs` 断言 00700 2025 已付股息显示 `39,907.00`。
+- 原来 `sources` 里记录的 raw 值是**符号被翻转过的**（写 `capex: 购建固定资产 22679000000`，而 API 实给 `-22679000000`），导致 `tests/verify_metrics.mjs:314`（`live === p.raw`）在 00700.HK 2022–2025 × 3 字段共 **12 格**上长期失败，被误记为「13 项基线失败」的一部分。
+- 本次修正：`sources` 改回 **API 原始带符号值**（12 格，`data/metrics.json` + `.js` 同步，json 数值一字未动）；`tests/verify_metrics.mjs` 新增 `OUTFLOW_POS` 集合，这 3 个字段的 json 比对改为**只比量级**（`|val|` vs `|raw/1e6|`），其余字段仍严格比符号。`verify_metrics` 由 15,872 通过 / 13 失败 → **15,884 / 1**，唯一剩余失败 `600887 只把「实施分配」计入` 为与本议题无关的既有基线。
+- 一手核对（Agent `audit_tencent_cashflow.mjs`，可复跑）：00700.HK 12 格与港交所年报 AR2022 p.141 / AR2023 p.138 / AR2024 p.133 / AR2025 p.139 逐格 0.000% 相同（RMB 百万元）：capex (22,679)/(21,008)/(62,927)/(87,482)、已付股息 15,117/21,788/31,244/39,907（股东+非控股）、回购 32,189/48,145/105,751/78,181（回购+代扣奖励）。
+
+---
+
 ## 修订记录
 
 - **2026-11-20**：复核修正 00992.HK（4.07× → annual ratio 1.00000，旧结论为比较口径错误）；BILI 移入第五节（20/20 残差 0）；NESN.SW / MC.PA 修复后移入第五节；STM「系统性负残差」按 35 期符号分布改为「双向残差（10 负 / 25 正）」；00981 Q3 行数 20→21 并注明差分侧不可站内复算；补充清单 NXPI 7.0%→6.6%、AMD 5.4%→5.3%；opEq/netEq 行号与 netEq 描述更新为 app.js:906-907 现状。
@@ -869,3 +880,4 @@ annual / half / quarter 三值映射，写 `q` 会破坏该字段的取值约束
 - **2026-12-05（HPQ FY2026 10-K）**：新增第二十节。HPQ 新增 1 个年度行（`end` 2026-10-31，`periodType` `annual`，revenue 60,527 / gross 11,596 / opInc 3,107 / rd 1,597 / sga 6,001 / tax 319 / netInc 2,425，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30）。Q4 按 FY−Q1−Q2−Q3 派生（16,004 / 2,800 / 844 / 384 / 1,446 / 13 / 769），与 2026-11-24 8-K（accn `0000047217-26-000054`）ex99.1 GAAP 单季数七项差值均为 0；因 `profit.json` 以 `(ticker,end)` 为唯一期键、年度行已占用 2026-10-31，Q4 未入库（故 3,790→3,791 而非 3,792）。桥缺口 FY2026 −891（重组 611 + 收购处置 8 + 摊销 272）入基线，Q4 −126 低于 1% 门槛不入；基线 779→780 期。
 - **2026-12-09（DELL FY2027 Q3）**：新增第二十一节。DELL 新增 1 个季度行（`end` 2026-10-30，`periodType` `q`，revenue 54,937 / gross 11,559 / opInc 7,442 / rd 973 / sga 3,144 / tax 1,414 / netInc 5,673，USD-M，`fxToUsd` 0.15031039 = 1/6.6529，`fxDate` 2026-10-30），来源 10-Q accn `0001571996-26-000054`（2026-12-08）；2026-11-24 8-K（accn `0001571996-26-000050`）ex99.1 GAAP 七项差值均为 0。全站 93 家 / 3,791→3,792 期；桥缺口基线 780 期 / 42 家零 diff（本期 gap 0，0 新增）。
 - **2026-12-12（NVDA FY2027 Q3）**：新增第二十二节。NVDA 新增 1 个季度行（`end` 2026-10-25，`periodType` `q`，revenue 115,844 / gross 86,676 / opInc 77,520 / rd 7,454 / sga 1,702 / tax 13,730 / netInc 65,287，USD-M，`fxToUsd` 0.14992054 = 1/6.6702，`fxDate` 2026-10-23）与 1 个分部期（Data Center 107,610 = Hyperscale 60,136 + AI Clouds, Industrial & Enterprise 47,474；Edge Computing 8,234；合计 115,844）；`periodTypes` 用 `quarter`（与全站 742 个单季值一致，非 `q`）。任务指定的 8-K accn `0001045810-26-000100` 实为 Item 5.02 高管薪酬/复职文件、不含财务报表，业绩稿改取 8-K accn `0001045810-26-000088`（2026-11-17）ex99.1 `q3fy27pr.htm`，GAAP 八项差值均为 0。全站 93 家 / 3,792→3,793 期、分部 1,345→1,346 期；桥缺口基线 780 期 / 42 家零 diff（本期 gap 0，0 新增）。另修 `app.js` `dispFactor()` 对 USD-M 行的 `fxToUsd` 双重折算（NVDA/DELL/HPQ 占比与利润率标签回归正确值），5 个测试的「NVDA 最新季」fixture 随期前移刷新（verify_bar / verify_new / verify_timeline2 / verify_modes / verify_fiscal_quarter）。
+- **2026-12-12（现金流符号约定）**：新增第二十三节。`metrics.json` 中 00700.HK 2022–2025 的 `capex`/`dividendsPaid`/`buyback` 共 12 格 `sources` 改回 API 原始负号（json 正数约定不变），`tests/verify_metrics.mjs` 对这 3 个流出字段改按量级比对（新增 `OUTFLOW_POS`）；`verify_metrics` 15,872/13 → 15,884/1（仅剩 600887 既有基线）。新增只读审计脚本 `scripts/audit_tencent_cashflow.mjs`（年报/东财/站内三方逐格比对，Δ>1% 退出码 1）。

@@ -181,6 +181,10 @@ async function getJSON(url, headers) {
 const stripSuffix = (seg) => seg.replace(/（[^）]*）\s*$/, '').trim();
 // fields whose JSON value is an aggregate of several source lines (checked separately)
 const SKIP_JSON = new Set(['sga', 'debtShort', 'debtLong']);
+// 流出类科目：行情源（东财/年报现金流量表）以负数列示，站内统一存正数
+// （app.js fcf = ocf − capex 依赖正数；浏览器断言显示 39,907.00）。
+// sources 保留 API 原始带符号值（:314 逐位校验），json 只比量级。
+const OUTFLOW_POS = new Set(['capex', 'dividendsPaid', 'buyback']);
 function parseSeg(seg) {
   const m = seg.match(/^([A-Za-z][A-Za-z0-9]*): (.+) (-?[\d.]+)$/);
   if (!m) return null;
@@ -315,7 +319,8 @@ async function verifyHK() {
         if (!ALL.includes(p.field) || SKIP_JSON.has(p.field)) continue;
         const exp = r2(p.raw / 1e6);
         const val = (y[stmt] || {})[p.field];
-        ok(`${tk} ${y.end} ${p.field} == 原始值÷1e6`, val != null && Math.abs(val - exp) < 0.005, `json=${val} src=${p.raw}`);
+        const delta = OUTFLOW_POS.has(p.field) ? Math.abs(Math.abs(val) - Math.abs(exp)) : Math.abs(val - exp);
+        ok(`${tk} ${y.end} ${p.field} == 原始值÷1e6`, val != null && delta < 0.005, `json=${val} src=${p.raw}`);
       }
     }
     const epsLine = y.sources.find((s) => s.includes('每股数据'));
