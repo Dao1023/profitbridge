@@ -22,15 +22,14 @@
         {
           "end": "2026-10-30",
           "periodType": "q",
+          "derivation": "diff",
           "revenue": 54937,
           "gross": 11559,
           "opInc": 7442,
           "netInc": 5673,
           "rd": 973,
           "sga": 3144,
-          "tax": 1414,
-          "fxToUsd": 0.15031039,
-          "fxDate": "2026-10-30"
+          "tax": 1414
         }
       ]
     }
