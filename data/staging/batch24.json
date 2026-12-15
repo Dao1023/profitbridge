@@ -1,0 +1,39 @@
+{
+  "batch": "batch24",
+  "_meta": {
+    "batch": "batch24",
+    "description": "新增 ORCL（Oracle Corporation，CIK 0001341439）FY2027 Q2 单季行（2026-09-01..2026-11-30，10-Q accn 0001193125-26-497485，2026-12-15 提交），USD-M。数据取自 SEC 10-Q 原文 iXBRL 实例（orcl-20261130_htm.xml）的 us-gaap 单季 facts（USD 原值 ÷ 1,000），并与 SEC XBRL companyfacts 逐项一致。ORCL 财年末为 5 月 31 日；ORCL 最近历史行只含 revenue/opInc/netInc/rd/tax（无 gross/sga），本行沿用同字段集、未造新字段；USD-M 公司不写 fxToUsd/fxDate。",
+    "generatedAt": "2026-12-16",
+    "fetchedAt": "2026-12-16T07:05:00+08:00",
+    "sources": [
+      "【ORCL 主源】SEC EDGAR 10-Q（accn 0001193125-26-497485，2026-12-15 提交，period 2026-11-30，primary doc orcl-20261130.htm）：https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm ；iXBRL 实例：https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130_htm.xml 。Condensed Consolidated Statements of Operations（Three Months Ended November 30, 2026 列，USD millions）：Total revenues 22,089（Cloud 14,328 + Software 5,637 + Hardware 723 + Services 1,401）；Total operating expenses 14,659；Operating income 7,430；Provision for income taxes 1,279；Net income 4,958；Research and development 2,524；Sales and marketing 1,823；General and administrative 425。",
+      "【XBRL 复核】SEC XBRL companyfacts（CIK0001341439，us-gaap，2026-09-01..2026-11-30 三个月）：RevenueFromContractWithCustomerExcludingAssessedTax 22,089,000,000；OperatingIncomeLoss 7,430,000,000；ResearchAndDevelopmentExpense 2,524,000,000；IncomeTaxExpenseBenefit 1,279,000,000；NetIncomeLoss 4,958,000,000；SellingAndMarketingExpense 1,823,000,000；GeneralAndAdministrativeExpense 425,000,000；CostsAndExpenses 14,659,000,000（USD，÷1,000 → USD-M）。https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json —— 与 10-Q iXBRL 逐项一致。",
+      "【分部附注】10-Q 附注 10 SEGMENT INFORMATION 的 'The following table presents summary results for each of our three businesses'（Three Months Ended November 30, 2026 列，USD millions）：Cloud and software Revenues 19,965；Hardware Revenues 723；Services Revenues 1,401；Totals Revenues 22,089。XBRL 维度 facts（us-gaap:StatementBusinessSegmentsAxis 的 CloudAndSoftwareBusinessMember / HardwareBusinessMember / ServicesBusinessMember）逐项一致。"
+    ]
+  },
+  "results": [
+    {
+      "ticker": "ORCL",
+      "name": "Oracle Corporation",
+      "currency": "USD-M",
+      "report_type": "FY2027 Q2 Form 10-Q (quarter ended 2026-11-30)",
+      "notice_date": "2026-12-15",
+      "newQuarters": [
+        {
+          "end": "2026-11-30",
+          "revenue": 22089,
+          "opInc": 7430,
+          "netInc": 4958,
+          "rd": 2524,
+          "tax": 1279
+        }
+      ]
+    }
+  ],
+  "companyNotes": [
+    {
+      "ticker": "ORCL",
+      "append": "FY2027 Q2（2026-09-01..2026-11-30，10-Q accn 0001193125-26-497485，2026-12-15 提交，USD-M）：①来源为 SEC 10-Q 原文 iXBRL 实例（orcl-20261130_htm.xml）的 us-gaap 单季 facts，与 SEC XBRL companyfacts 与 10-Q 合并利润表逐项一致（USD ÷ 1,000）；②Total revenues 22,089 = Cloud 14,328 + Software 5,637 + Hardware 723 + Services 1,401；Total operating expenses 14,659 = Cloud and software 7,783 + Hardware 254 + Services 1,083 + Sales and marketing 1,823 + R&D 2,524 + G&A 425 + Amortization of intangibles 179 + Restructuring and other 588；Operating income 7,430 = 22,089 − 14,659；Provision for income taxes 1,279；Net income 4,958；③ORCL 最近历史行只存 revenue/opInc/netInc/rd/tax 五字段（无 gross/sga），本行沿用同字段集未补；④netInc 取 NetIncomeLoss 4,958（Net income available to common shareholders 4,877 = 4,958 − 优先股股息 81，是另一口径，不采用）；⑤无 gross/sga，不参与 opInc 桥缺口判定。"
+    }
+  ]
+}

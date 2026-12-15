@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-16",
   "source": "SEC EDGAR segment R files (FilingSummary.xml → R*.htm) + 东方财富 F10 分产品/分行业 + 港交所年报 PDF (HKEXnews) + 公司 IR/年报 PDF（多源合并；各批次来源与推导说明见 notes/failures）",
   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/ | https://datacenter-web.eastmoney.com/ | https://www.hkexnews.hk/ | 公司投资者关系页",
   "companies": {
@@ -4417,6 +4417,20 @@
             "name": "Hardware",
             "value": 774
           }
+        ],
+        "2026-11-30": [
+          {
+            "name": "Cloud and Software",
+            "value": 19965
+          },
+          {
+            "name": "Services",
+            "value": 1401
+          },
+          {
+            "name": "Hardware",
+            "value": 723
+          }
         ]
       },
       "periodTypes": {
@@ -4449,7 +4463,8 @@
         "2025-11-30": "quarter",
         "2026-02-28": "quarter",
         "2026-05-31": "quarter",
-        "2026-08-31": "quarter"
+        "2026-08-31": "quarter",
+        "2026-11-30": "quarter"
       },
       "periodType": "quarter"
     },

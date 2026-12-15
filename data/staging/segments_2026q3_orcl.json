@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "staged": [
+      "ORCL"
+    ],
+    "notes": {
+      "ORCL": "FY2027 Q2（2026-09-01~2026-11-30）三分部收入，来源 10-Q accn 0001193125-26-497485（orcl-20261130.htm）附注 10 SEGMENT INFORMATION「The following table presents summary results for each of our three businesses」Three Months Ended November 30, 2026 列（10-Q 直接披露三个月单季值）。Cloud and software Revenues 19,965；Hardware Revenues 723；Services Revenues 1,401；Totals Revenues 22,089（USD millions，与合并利润表 Total revenues 一致）。站内 canonical 名称沿用前一期 Cloud and Software / Services / Hardware 及同序；原文写作 'Cloud and software'。XBRL 维度 facts（StatementBusinessSegmentsAxis 的 CloudAndSoftwareBusinessMember / ServicesBusinessMember / HardwareBusinessMember）逐项一致。USD-M，10-Q 原值，未换算。"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+    "updated": "2026-12-16",
+    "units": "USD-M (segment revenue)"
+  },
+  "companies": {
+    "ORCL": {
+      "quarters": {
+        "2026-11-30": [
+          {
+            "name": "Cloud and Software",
+            "value": 19965
+          },
+          {
+            "name": "Services",
+            "value": 1401
+          },
+          {
+            "name": "Hardware",
+            "value": 723
+          }
+        ]
+      },
+      "periodTypes": {
+        "2026-11-30": "quarter"
+      },
+      "periodType": "quarter"
+    }
+  }
+}
