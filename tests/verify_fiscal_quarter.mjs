@@ -25,7 +25,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const CASES = [
   ['AAPL', '2026-09-26', 9, 'FY2026 Q4', "Q4'26"],   // FY2026 ended 2026-09-26
   ['MSFT', '2026-09-30', 6, 'FY2027 Q1', "Q1'27"],   // FY2027 Q1 ended 2026-09-30
-  ['ORCL', '2026-08-31', 5, 'FY2027 Q1', "Q1'27"],   // FY2027 Q1 ended 2026-08-31
+  ['ORCL', '2026-11-30', 5, 'FY2027 Q2', "Q2'27"],   // FY2027 Q2 ended 2026-11-30
   ['CSCO', '2026-10-24', 7, 'FY2027 Q1', "Q1'27"],   // old heuristic called this "Q4 2026"
   ['ADBE', '2026-08-28', 11, 'FY2026 Q3', "Q3'26"],  // Adobe FY2026 Q3 = Jun–Aug
   ['AVGO', '2026-08-02', 11, 'FY2026 Q3', "Q3'26"],  // 11-01 FYE, quarter ended Sun 08-02

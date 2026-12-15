@@ -860,6 +860,15 @@ annual / half / quarter 三值映射，写 `q` 会破坏该字段的取值约束
 
 ---
 
+## 二十四、ORCL FY2027 Q2 10-Q 入库（2026-12-16 登记）
+
+- **来源**：SEC EDGAR 10-Q，CIK `0001341439`，accession `0001193125-26-497485`，2026-12-15 提交，期间 2026-11-30（FY2027 Q2），primary doc `orcl-20261130.htm`（iXBRL instance `orcl-20261130_htm.xml`）。
+- **单季利润（USD-M，Three Months Ended November 30, 2026）**：`revenue` 22,089；`opInc` 7,430；`netInc` 4,958；`rd` 2,524；`tax` 1,279。与 XBRL 实例 `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax` / `OperatingIncomeLoss` / `NetIncomeLoss` / `ResearchAndDevelopmentExpense` / `IncomeTaxExpenseBenefit` 一致（原始 USD ÷ 1,000,000）。同表单季另有 `SellingAndMarketingExpense` 1,823、`GeneralAndAdministrativeExpense` 425、`CostsAndExpenses` 14,659，未入行（ORCL 最近 50 个历史行只有 `{end,revenue,opInc,netInc,rd,tax}`，无 gross/sga，不硬造字段、不填 null）。USD-M 不写 `fxToUsd`/`fxDate`。合并利润表：Total revenues 22,089 = Cloud 14,328 + Software 5,637 + Hardware 723 + Services 1,401；Operating income 7,430；Income before income taxes 6,237；Provision for income taxes 1,279；Net income 4,958（= NetIncomeLoss；Net income available to common shareholders 4,877 = 4,958 − 优先股股息 81，不采用）。
+- **分部**：10-Q 附注 10 SEGMENT INFORMATION（"The following table presents summary results for each of our three businesses"）Three Months Ended November 30, 2026：Cloud and software 19,965、Hardware 723、Services 1,401，Totals 22,089（= 合并营收；XBRL 维度 `srt:ConsolidationItemsAxis=us-gaap:OperatingSegmentsMember` 同）。沿用站内 `quarter` periodTypes；`data/staging/segments_2026q3_orcl.json` → `data/segments.json` / `.js` 增 1 期、总期 1,346→1,347。
+- **记账**：93 家 / 3,793→3,794 期（3,414 单季 + 332 年度 + 48 中期）；`data/staging/batch24.json`；`data/profit.json` `updated` 2026-12-11→2026-12-15（merge_batches UTC 日期），`data/segments.json` `updated` 2026-12-12→2026-12-16。`guardFails {}`，其余 92 家零 diff；连续重建逐字节一致。桥缺口：新行无 gross/sga 不满足 `hasAll`，recompute 780 期 / 42 家不变，未触发 `gen_bridge_gap_baseline`。
+
+---
+
 ## 修订记录
 
 - **2026-11-20**：复核修正 00992.HK（4.07× → annual ratio 1.00000，旧结论为比较口径错误）；BILI 移入第五节（20/20 残差 0）；NESN.SW / MC.PA 修复后移入第五节；STM「系统性负残差」按 35 期符号分布改为「双向残差（10 负 / 25 正）」；00981 Q3 行数 20→21 并注明差分侧不可站内复算；补充清单 NXPI 7.0%→6.6%、AMD 5.4%→5.3%；opEq/netEq 行号与 netEq 描述更新为 app.js:906-907 现状。
@@ -883,3 +892,4 @@ annual / half / quarter 三值映射，写 `q` 会破坏该字段的取值约束
 - **2026-12-12（现金流符号约定）**：新增第二十三节。`metrics.json` 中 00700.HK 2022–2025 的 `capex`/`dividendsPaid`/`buyback` 共 12 格 `sources` 改回 API 原始负号（json 正数约定不变），`tests/verify_metrics.mjs` 对这 3 个流出字段改按量级比对（新增 `OUTFLOW_POS`）；`verify_metrics` 15,872/13 → 15,884/1（仅剩 600887 既有基线）。新增只读审计脚本 `scripts/audit_tencent_cashflow.mjs`（年报/东财/站内三方逐格比对，Δ>1% 退出码 1）。
 - **2026-12-12（600887 分红源变更 · 测试清零）**：东财 `RPT_SHAREBONUS_DET` 对 600887 现只返回「实施分配」31 行（无预案/取消），其中 2010/2007/1996-06 三次为纯送转股（`PRETAX_BONUS_RMB = null`，现金 0）。`tests/verify_metrics.mjs` 原断言 `impl.length < rows.length`（证明进度过滤生效）因此恒假，改为「现金实施分配 ≥ 20 次且存在纯送转行」。`verify_metrics` 15,884/1 → **15,885 / 0**，全套基线转绿。
 - **2026-12-13（USD 行清理 · fxToUsd 移除）**：HPQ 2026-10-31 / DELL 2026-10-30 / NVDA 2026-10-25 三行去掉 `fxToUsd`/`fxDate`（`USD-M` 公司 `app.js dispInUsd()` 恒为 1、该字段无用途，且正是 `dispFactor()` 双重折算 bug 的触发条件）；DELL 该行补 `derivation:"diff"`（10-Q 9M−H1）。汇率仍保留在 `batch21/22/23.json` 的 `_meta` 注记中可溯源。第二十/二十一/二十二节保留当日原文（历史记录），以此条为准。重建 `guardFails {}`，`verify_metrics 15885/0`、`verify_bar 35/35`、`verify_rebuild_idempotent`、`verify_currency 6/6`、`verify_units_guard`、`verify_graph_coverage 31/31`、`verify_seg_notes 55/55` 全绿；93 家 / 3,793 期不变。
+- **2026-12-16（ORCL FY2027 Q2）**：新增第二十四节。ORCL 新增 1 个季度行（`end` 2026-11-30，revenue 22,089 / opInc 7,430 / netInc 4,958 / rd 2,524 / tax 1,279，USD-M，字段仅 `{end,revenue,opInc,netInc,rd,tax}`，无 gross/sga、无 fx）与 1 个分部期（Cloud and Software 19,965 / Services 1,401 / Hardware 723，合计 22,089）；来源 10-Q accn `0001193125-26-497485`（2026-12-15 提交，FY2027 Q2）。全站 93 家 / 3,793→3,794 期、分部 1,346→1,347 期；`guardFails {}`，桥缺口基线 780 期 / 42 家零 diff（新行无 gross/sga 不参评）。
