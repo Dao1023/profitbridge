@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "source": "SEC EDGAR XBRL companyfacts API (US-GAAP and ifrs-full tags; quarterly periods 85-100d, fiscal Q4 derived as FY minus Q1-Q3 where the 10-K has no quarterly facts; 20-F foreign private issuers use annual periods 300-400d with frequency:\"annual\"; foreign filers stored in their reporting currency — currency field is <ISO>-M)",
   "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/",
   "companies": {
@@ -13383,8 +13383,21 @@
           "rd": 2895,
           "sga": 996,
           "tax": 2187
+        },
+        {
+          "end": "2026-11-01",
+          "periodType": "q",
+          "derivation": "diff",
+          "revenue": 35442,
+          "gross": 23985,
+          "opInc": 19436,
+          "netInc": 15719,
+          "rd": 2971,
+          "sga": 1023,
+          "tax": 2936
         }
-      ]
+      ],
+      "notes": "FY2026 Q4（2025-11-03..2026-11-01，10-K accn 0001730168-26-000094，2026-12-16 提交，USD-M）：①10-K 的 CONSOLIDATED STATEMENTS OF OPERATIONS 只有 Fiscal Year Ended November 1, 2026 全年列，XBRL 亦无 3 个月单季财务 facts（该上下文仅 4 个 ecd 非财务事实）→ Q4 = FY2026 − 9M 差分（derivation diff）；②FY2026：Total revenue 106,531；Total cost of revenue 33,518；Gross profit 73,013；Operating income 54,742；Research and development 11,826；Selling, general and administrative 4,093；Provision for (benefit from) income taxes 6,789；Net income 45,466；③9M（10-Q accn 0001730168-26-000080，2026-09-10 提交，2025-11-03..2026-08-02）= Q1 19,311 + Q2 22,187 + Q3 29,591 = 71,089，其余同式求和：gross 49,028 / opInc 35,306 / netInc 29,747 / rd 8,855 / sga 3,070 / tax 3,853；④Q4 差分：revenue 35,442；gross 23,985；opInc 19,436；netInc 15,719；rd 2,971；sga 1,023；tax 2,936；⑤桥缺口 opInc 19,436 − (gross 23,985 − rd 2,971 − sga 1,023) = −555（1.57% 营收），来自未入行的 Amortization of acquisition-related intangible assets（FY 2,026）与 Restructuring and other charges（FY 326），已入 bridge_gap_baseline；⑥USD-M 不写 fxToUsd/fxDate；⑦新行显式 periodType q（历史 39 行缺 periodType 属历史遗留，未改历史行）。"
     },
     "PLTR": {
       "name": "Palantir Technologies Inc.",

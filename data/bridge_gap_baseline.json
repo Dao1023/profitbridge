@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-16",
   "generator": "node scripts/gen_bridge_gap_baseline.mjs",
   "definition": "gap = opInc − (gross − rd − sga); entries have |gap| > 1% × |revenue|; periods missing opInc/gross/rd/sga/revenue are skipped",
   "thresholdPct": 1,
   "note": "回归基线：已有期允许 gap 变化，但基线外的新期会让 tests/verify_opinc_bridge_gap.mjs 变红。新增缺口必须人工确证是「as-reported 口径（经营内其他项/减值/处置）」还是「取数错误」，再重跑生成脚本并与数据修正同一 commit。精确白名单（LI/BIDU/BABA/ZH/SONY）在测试里逐期断言，不在此文件。",
-  "count": 780,
+  "count": 781,
   "entries": [
     {
       "ticker": "NVDA",
@@ -1433,6 +1433,12 @@
       "end": "2026-08-02",
       "gap": -610,
       "revenue": 29591
+    },
+    {
+      "ticker": "AVGO",
+      "end": "2026-11-01",
+      "gap": -555,
+      "revenue": 35442
     },
     {
       "ticker": "DELL",
