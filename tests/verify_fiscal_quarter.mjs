@@ -28,7 +28,7 @@ const CASES = [
   ['ORCL', '2026-11-30', 5, 'FY2027 Q2', "Q2'27"],   // FY2027 Q2 ended 2026-11-30
   ['CSCO', '2026-10-24', 7, 'FY2027 Q1', "Q1'27"],   // old heuristic called this "Q4 2026"
   ['ADBE', '2026-08-28', 11, 'FY2026 Q3', "Q3'26"],  // Adobe FY2026 Q3 = Jun–Aug
-  ['AVGO', '2026-08-02', 11, 'FY2026 Q3', "Q3'26"],  // 11-01 FYE, quarter ended Sun 08-02
+  ['AVGO', '2026-11-01', 11, 'FY2026 Q4', "Q4'26"],  // 11-01 FYE, quarter ended Sun 11-01
   ['HPQ', '2026-07-31', 10, 'FY2026 Q3', "Q3'26"],   // HP FY2026 Q3 ended 2026-07-31
   ['MU', '2026-09-03', 9, 'FY2026 Q4', "Q4'26"],     // 53-week year: "Aug" end fell on 09-03
   ['NVDA', '2026-10-25', 1, 'FY2027 Q3', "Q3'27"],   // NVDA FY2027 Q3 = Jul–Oct (10-Q)

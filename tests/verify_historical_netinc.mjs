@@ -68,9 +68,10 @@ for (const [tk, rows] of Object.entries(FIX)) {
 // 2026-12-09: batch22 adds DELL FY2027 Q3 (10-Q, 2026-10-30) -> 3792.
 // 2026-12-12: batch23 adds NVDA FY2027 Q3 (10-Q, 2026-10-25) -> 3793.
 // 2026-12-16: batch24 adds ORCL FY2027 Q2 (10-Q, 2026-11-30) -> 3794.
+// 2026-12-17: batch25 adds AVGO FY2026 Q4 (10-K, 2026-11-01) -> 3795.
 const totalQ = Object.values(P.companies).reduce((s, c) => s + c.quarters.length, 0);
 ok(Object.keys(P.companies).length === 93, `companies = 93 (got ${Object.keys(P.companies).length})`);
-ok(totalQ === 3794, `quarters = 3794 (got ${totalQ})`);
+ok(totalQ === 3795, `quarters = 3795 (got ${totalQ})`);
 
 // ---- C. the committed patch layer is still in sync with the data: re-applying it is a no-op ----
 const { patches } = loadPatches(ROOT);
