@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-18T23:00:06.194Z",
+  "scannedAt": "2026-12-18T23:00:06.192Z",
   "siteUpdated": "2026-12-16",
   "counts": {
     "total": 93,
@@ -85,6 +85,16 @@
       ]
     },
     {
+      "ticker": "JD",
+      "name": "JD.com, Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-15",
+      "count": 1,
+      "recent": [
+        "2026-12-15"
+      ]
+    },
+    {
       "ticker": "LI",
       "name": "Li Auto Inc.",
       "market": "US",
@@ -94,16 +104,6 @@
         "2026-12-15",
         "2026-12-07",
         "2026-12-01"
-      ]
-    },
-    {
-      "ticker": "JD",
-      "name": "JD.com, Inc.",
-      "market": "US",
-      "latestSixK": "2026-12-15",
-      "count": 1,
-      "recent": [
-        "2026-12-15"
       ]
     },
     {
