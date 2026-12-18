@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "source": "SEC EDGAR XBRL companyfacts API (US-GAAP and ifrs-full tags; quarterly periods 85-100d, fiscal Q4 derived as FY minus Q1-Q3 where the 10-K has no quarterly facts; 20-F foreign private issuers use annual periods 300-400d with frequency:\"annual\"; foreign filers stored in their reporting currency — currency field is <ISO>-M)",
   "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/",
   "companies": {
@@ -4720,8 +4720,21 @@
           "rd": 1913,
           "sga": 859,
           "tax": 6583
+        },
+        {
+          "end": "2026-12-03",
+          "periodType": "q",
+          "derivation": "direct",
+          "revenue": 63613,
+          "gross": 55165,
+          "opInc": 52763,
+          "netInc": 47211,
+          "rd": 1855,
+          "sga": 544,
+          "tax": 8038
         }
-      ]
+      ],
+      "notes": "FY2027 Q1（2026-09-04..2026-12-03，10-Q accn 0000723125-26-000044，2026-12-18 提交，USD-M）：①来源为 SEC 10-Q 原文 iXBRL 实例（mu-20261203_htm.xml）的 us-gaap 单季 facts：RevenueFromContractWithCustomerExcludingAssessedTax 63,613；CostOfGoodsAndServicesSold 8,448；GrossProfit 55,165；OperatingIncomeLoss 52,763；ResearchAndDevelopmentExpense 1,855；SellingGeneralAndAdministrativeExpense 544；IncomeTaxExpenseBenefit 8,038；NetIncomeLoss 47,211（USD ÷ 1,000,000），与 10-Q 合并利润表 Three months ended December 3, 2026 列逐项一致（context c-1 = 2026-09-04..2026-12-03，无维度）→ derivation:\"direct\"；②10-Q 表列：Revenue 63,613；Cost of goods sold 8,448；Gross margin 55,165；Research and development 1,855；Selling, general, and administrative 544；Other operating (income) expense, net 3；Operating income 52,763；Income tax (provision) benefit 8,038；Net income 47,211；③桥缺口 = 52,763 − (55,165 − 1,855 − 544) = −3（0.0047% 营收，<1%），由未入字段的 Other operating (income) expense, net 3 构成，未入基线；④同表 2025-11-27 对比列 13,643 / 5,997 / 7,646 / 6,136 / 1,171 / 337 / 829 / 5,240 与站内 2025-11-27 历史行一致；⑤8-K 2026-12-17 accn 0000723125-26-000042 ex99.1 业绩稿 GAAP 同数（Revenue 63,613 / Gross margin 55,165 / Operating income 52,763 / Net income 47,211）；⑥新行照 AVGO 先例写 periodType:\"q\"、derivation:\"direct\"，历史 68 行无 periodType 属遗留未动，USD-M 不写 fxToUsd/fxDate。"
     },
     "V": {
       "name": "VISA INC.",

@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "staged": [
+      "MU"
+    ],
+    "notes": {
+      "MU": "MU FY2027 Q1（2026-09-04~2026-12-03）单季及 2026-09-03 单季五分部收入，来源 10-Q accn 0000723125-26-000044（mu-20261203.htm）MD&A「Revenue by Business Unit」表三列（First Quarter 2027 / Fourth Quarter 2026 / First Quarter 2026，USD millions）：CMBU 20,909 / 16,283 / 5,284；CDBU 20,892 / 18,002 / 2,379；MCBU 13,485 / 13,114 / 4,255；AEBU 8,323 / 6,824 / 1,720；All other 4 / 6 / 5；total $ 63,613 / 54,229 / 13,643（与同季合并利润表 Revenue 一致）。2026-09-03 的 Fourth Quarter 2026 列与 10-K 全年减 9M 一致（FY2026 10-K accn 0000723125-26-000023：CMBU 43,085 − (5,284+7,749+13,769) = 16,283；CDBU 37,592 − 19,590 = 18,002；MCBU 36,601 − 23,487 = 13,114；AEBU 15,886 − 9,062 = 6,824；All other 24 − 18 = 6），已双核对。XBRL 维度 facts（StatementBusinessSegmentsAxis 的 mu:CMBUMember / CDBUMember / MCBUMember / AEBUMember / us-gaap:AllOtherSegmentsMember，2026-09-04..2026-12-03）逐项一致。此前 MU 7 期止于 2026-05-28，本次补 2026-09-03 与 2026-12-03 两期。站内 canonical 名称与最近一期 2026-05-28 同序：CMBU / CDBU / MCBU / AEBU / All other。USD-M，原值未换算。"
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+    "updated": "2026-12-19",
+    "units": "USD-M (segment revenue)"
+  },
+  "companies": {
+    "MU": {
+      "quarters": {
+        "2026-09-03": [
+          {
+            "name": "CMBU",
+            "value": 16283
+          },
+          {
+            "name": "CDBU",
+            "value": 18002
+          },
+          {
+            "name": "MCBU",
+            "value": 13114
+          },
+          {
+            "name": "AEBU",
+            "value": 6824
+          },
+          {
+            "name": "All other",
+            "value": 6
+          }
+        ],
+        "2026-12-03": [
+          {
+            "name": "CMBU",
+            "value": 20909
+          },
+          {
+            "name": "CDBU",
+            "value": 20892
+          },
+          {
+            "name": "MCBU",
+            "value": 13485
+          },
+          {
+            "name": "AEBU",
+            "value": 8323
+          },
+          {
+            "name": "All other",
+            "value": 4
+          }
+        ]
+      },
+      "periodTypes": {
+        "2026-09-03": "quarter",
+        "2026-12-03": "quarter"
+      },
+      "periodType": "quarter"
+    }
+  }
+}

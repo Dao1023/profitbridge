@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-19",
   "source": "SEC EDGAR segment R files (FilingSummary.xml → R*.htm) + 东方财富 F10 分产品/分行业 + 港交所年报 PDF (HKEXnews) + 公司 IR/年报 PDF（多源合并；各批次来源与推导说明见 notes/failures）",
   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/ | https://datacenter-web.eastmoney.com/ | https://www.hkexnews.hk/ | 公司投资者关系页",
   "companies": {
@@ -4943,6 +4943,50 @@
             "name": "All other",
             "value": 8
           }
+        ],
+        "2026-09-03": [
+          {
+            "name": "CMBU",
+            "value": 16283
+          },
+          {
+            "name": "CDBU",
+            "value": 18002
+          },
+          {
+            "name": "MCBU",
+            "value": 13114
+          },
+          {
+            "name": "AEBU",
+            "value": 6824
+          },
+          {
+            "name": "All other",
+            "value": 6
+          }
+        ],
+        "2026-12-03": [
+          {
+            "name": "CMBU",
+            "value": 20909
+          },
+          {
+            "name": "CDBU",
+            "value": 20892
+          },
+          {
+            "name": "MCBU",
+            "value": 13485
+          },
+          {
+            "name": "AEBU",
+            "value": 8323
+          },
+          {
+            "name": "All other",
+            "value": 4
+          }
         ]
       },
       "periodTypes": {
@@ -4952,7 +4996,9 @@
         "2025-08-28": "quarter",
         "2025-11-27": "quarter",
         "2026-02-26": "quarter",
-        "2026-05-28": "quarter"
+        "2026-05-28": "quarter",
+        "2026-09-03": "quarter",
+        "2026-12-03": "quarter"
       },
       "periodType": "quarter"
     },

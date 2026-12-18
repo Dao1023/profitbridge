@@ -1,0 +1,44 @@
+{
+  "batch": "batch26",
+  "_meta": {
+    "batch": "batch26",
+    "description": "新增 MU（Micron Technology, Inc.，CIK 0000723125）FY2027 Q1 单季行（2026-09-04..2026-12-03，10-Q accn 0000723125-26-000044，2026-12-18 提交），USD-M。10-Q 的 CONSOLIDATED STATEMENTS OF OPERATIONS AND COMPREHENSIVE INCOME 直接披露 Three months ended December 3, 2026 单季列（iXBRL context c-1，2026-09-04..2026-12-03，无维度），八项 us-gaap facts 均为 USD 原值 ÷ 1,000,000 直接取数（derivation direct），与 SEC XBRL companyfacts 逐项一致。MU 财年末为 9 月（52/53 周）；历史 68 行无 periodType（历史遗留，未改任何历史行），仅新行显式标 q。USD-M 不写 fxToUsd/fxDate。",
+    "generatedAt": "2026-12-19",
+    "fetchedAt": "2026-12-19T07:05:00+08:00",
+    "sources": [
+      "【MU 主源】SEC EDGAR 10-Q（CIK 0000723125，accn 0000723125-26-000044，2026-12-18 提交，period 2026-12-03，FY2027 Q1，primary doc mu-20261203.htm）：https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm ；iXBRL 实例：https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203_htm.xml 。CONSOLIDATED STATEMENTS OF OPERATIONS AND COMPREHENSIVE INCOME（Unaudited，Three months ended December 3, 2026 列，USD millions）：Revenue 63,613；Cost of goods sold 8,448；Gross margin 55,165；Research and development 1,855；Selling, general, and administrative 544；Other operating (income) expense, net 3；Operating income 52,763；Income tax (provision) benefit (8,038)；Net income 47,211。表头两列为 Three months ended December 3, 2026 / November 27, 2025。",
+      "【XBRL 复核】SEC XBRL companyfacts（CIK0000723125，us-gaap，2026-09-04..2026-12-03 三个月，10-Q accn 0000723125-26-000044）：RevenueFromContractWithCustomerExcludingAssessedTax 63,613,000,000；CostOfGoodsAndServicesSold 8,448,000,000；GrossProfit 55,165,000,000；OperatingIncomeLoss 52,763,000,000；ResearchAndDevelopmentExpense 1,855,000,000；SellingGeneralAndAdministrativeExpense 544,000,000；IncomeTaxExpenseBenefit 8,038,000,000；NetIncomeLoss 47,211,000,000（USD ÷ 1,000,000 → USD-M）。https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json —— 与 10-Q iXBRL 实例逐项一致（context c-1，startDate 2026-09-04，endDate 2026-12-03，无维度）。前年同期（context c-3，2025-08-29..2025-11-27）13,643 / 5,997 / 7,646 / 6,136 / 1,171 / 337 / 829 / 5,240 与站内 2025-11-27 历史行一致。",
+      "【勾稽 / 桥缺口】Three months ended December 3, 2026（USD-M）：Gross margin 55,165；Operating income 52,763 = 55,165 − 1,855 − 544 − 3（Other operating (income) expense, net 3，未入字段）；gap = opInc 52,763 − (gross 55,165 − rd 1,855 − sga 544) = −3，|gap|/revenue = 0.0047% < 1% → 不入 bridge_gap_baseline。税前利润 55,249 = 52,763 + interest income 1,064 + other non-operating income 1,422；55,249 − 8,038 = 47,211。",
+      "【8-K 交叉验证】2026-12-17 8-K（accn 0000723125-26-000042）ex99.1 a2027q1ex991-pressrelease.htm 业绩稿：\"first quarter of fiscal 2027, which ended December 3, 2026\"，GAAP 表 Revenue $63,613；Gross margin 55,165；Operating income 52,763；Net income 47,211 —— 与 10-Q 一致。另有 10-Q MD&A Results of Operations 表 First Quarter 2027 列：Revenue 63,613；Gross margin 55,165；R&D 1,855；SG&A 544；Operating income 52,763；Net income 47,211。"
+    ]
+  },
+  "results": [
+    {
+      "ticker": "MU",
+      "name": "Micron Technology, Inc.",
+      "currency": "USD-M",
+      "report_type": "FY2027 Q1 Form 10-Q (quarter ended 2026-12-03)",
+      "notice_date": "2026-12-18",
+      "newQuarters": [
+        {
+          "end": "2026-12-03",
+          "periodType": "q",
+          "derivation": "direct",
+          "revenue": 63613,
+          "gross": 55165,
+          "opInc": 52763,
+          "netInc": 47211,
+          "rd": 1855,
+          "sga": 544,
+          "tax": 8038
+        }
+      ]
+    }
+  ],
+  "companyNotes": [
+    {
+      "ticker": "MU",
+      "append": "FY2027 Q1（2026-09-04..2026-12-03，10-Q accn 0000723125-26-000044，2026-12-18 提交，USD-M）：①来源为 SEC 10-Q 原文 iXBRL 实例（mu-20261203_htm.xml）的 us-gaap 单季 facts：RevenueFromContractWithCustomerExcludingAssessedTax 63,613；CostOfGoodsAndServicesSold 8,448；GrossProfit 55,165；OperatingIncomeLoss 52,763；ResearchAndDevelopmentExpense 1,855；SellingGeneralAndAdministrativeExpense 544；IncomeTaxExpenseBenefit 8,038；NetIncomeLoss 47,211（USD ÷ 1,000,000），与 10-Q 合并利润表 Three months ended December 3, 2026 列逐项一致（context c-1 = 2026-09-04..2026-12-03，无维度）→ derivation:\"direct\"；②10-Q 表列：Revenue 63,613；Cost of goods sold 8,448；Gross margin 55,165；Research and development 1,855；Selling, general, and administrative 544；Other operating (income) expense, net 3；Operating income 52,763；Income tax (provision) benefit 8,038；Net income 47,211；③桥缺口 = 52,763 − (55,165 − 1,855 − 544) = −3（0.0047% 营收，<1%），由未入字段的 Other operating (income) expense, net 3 构成，未入基线；④同表 2025-11-27 对比列 13,643 / 5,997 / 7,646 / 6,136 / 1,171 / 337 / 829 / 5,240 与站内 2025-11-27 历史行一致；⑤8-K 2026-12-17 accn 0000723125-26-000042 ex99.1 业绩稿 GAAP 同数（Revenue 63,613 / Gross margin 55,165 / Operating income 52,763 / Net income 47,211）；⑥新行照 AVGO 先例写 periodType:\"q\"、derivation:\"direct\"，历史 68 行无 periodType 属遗留未动，USD-M 不写 fxToUsd/fxDate。"
+    }
+  ]
+}
