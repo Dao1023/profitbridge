@@ -1,0 +1,219 @@
+{
+  "scannedAt": "2026-12-22T23:00:13.890Z",
+  "siteUpdated": "2026-12-18",
+  "counts": {
+    "total": 93,
+    "scanned": 83,
+    "newPeriods": 0,
+    "fillCandidates": 0,
+    "filingAlerts": 13,
+    "longTermMissing": 0,
+    "errors": 0,
+    "skipped": 10
+  },
+  "newPeriods": [],
+  "fillCandidates": [],
+  "filingAlerts": [
+    {
+      "ticker": "BIDU",
+      "name": "Baidu, Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-22",
+      "count": 5,
+      "recent": [
+        "2026-12-22",
+        "2026-12-16",
+        "2026-12-10"
+      ]
+    },
+    {
+      "ticker": "BILI",
+      "name": "Bilibili Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-22",
+      "count": 2,
+      "recent": [
+        "2026-12-22",
+        "2026-12-07"
+      ]
+    },
+    {
+      "ticker": "STM",
+      "name": "STMicroelectronics N.V.",
+      "market": "US",
+      "latestSixK": "2026-12-21",
+      "count": 4,
+      "recent": [
+        "2026-12-21",
+        "2026-12-16",
+        "2026-12-16"
+      ]
+    },
+    {
+      "ticker": "ZH",
+      "name": "Zhihu Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-21",
+      "count": 3,
+      "recent": [
+        "2026-12-21",
+        "2026-12-14",
+        "2026-12-07"
+      ]
+    },
+    {
+      "ticker": "PDD",
+      "name": "PDD Holdings Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-18",
+      "count": 2,
+      "recent": [
+        "2026-12-18",
+        "2026-12-09"
+      ]
+    },
+    {
+      "ticker": "NTES",
+      "name": "NetEase, Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-17",
+      "count": 5,
+      "recent": [
+        "2026-12-17",
+        "2026-12-11",
+        "2026-12-07"
+      ]
+    },
+    {
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "market": "US",
+      "latestSixK": "2026-12-17",
+      "count": 3,
+      "recent": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-10"
+      ]
+    },
+    {
+      "ticker": "LI",
+      "name": "Li Auto Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-15",
+      "count": 3,
+      "recent": [
+        "2026-12-15",
+        "2026-12-07",
+        "2026-12-01"
+      ]
+    },
+    {
+      "ticker": "JD",
+      "name": "JD.com, Inc.",
+      "market": "US",
+      "latestSixK": "2026-12-15",
+      "count": 1,
+      "recent": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "ticker": "SONY",
+      "name": "Sony Group Corp",
+      "market": "US",
+      "latestSixK": "2026-12-14",
+      "count": 2,
+      "recent": [
+        "2026-12-14",
+        "2026-12-03"
+      ]
+    },
+    {
+      "ticker": "SPOT",
+      "name": "Spotify Technology S.A.",
+      "market": "US",
+      "latestSixK": "2026-12-09",
+      "count": 1,
+      "recent": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "ticker": "BABA",
+      "name": "Alibaba Group Holding Ltd",
+      "market": "US",
+      "latestSixK": "2026-12-04",
+      "count": 2,
+      "recent": [
+        "2026-12-04",
+        "2026-12-01"
+      ]
+    },
+    {
+      "ticker": "TCOM",
+      "name": "Trip.com Group Limited",
+      "market": "US",
+      "latestSixK": "2026-12-02",
+      "count": 2,
+      "recent": [
+        "2026-12-02",
+        "2026-12-02"
+      ]
+    }
+  ],
+  "longTermMissing": [],
+  "errors": [],
+  "skipped": [
+    {
+      "ticker": "000660.KS",
+      "market": "KR",
+      "reason": "KR：未接免费数据源"
+    },
+    {
+      "ticker": "005930.KS",
+      "market": "KR",
+      "reason": "KR：未接免费数据源"
+    },
+    {
+      "ticker": "066570.KS",
+      "market": "KR",
+      "reason": "KR：未接免费数据源"
+    },
+    {
+      "ticker": "2330.TW",
+      "market": "TW",
+      "reason": "TW：无 CIK（未接台股源）"
+    },
+    {
+      "ticker": "2454.TW",
+      "market": "TW",
+      "reason": "TW：无 CIK（未接台股源）"
+    },
+    {
+      "ticker": "HUAWEI",
+      "market": "US",
+      "reason": "私有/无 CIK（人工关注）"
+    },
+    {
+      "ticker": "LEGO",
+      "market": "US",
+      "reason": "私有/无 CIK（人工关注）"
+    },
+    {
+      "ticker": "MC.PA",
+      "market": "EU",
+      "reason": "EU：无 CIK（未接欧股源）"
+    },
+    {
+      "ticker": "NESN.SW",
+      "market": "EU",
+      "reason": "EU：无 CIK（未接欧股源）"
+    },
+    {
+      "ticker": "SGCC",
+      "market": "US",
+      "reason": "私有/无 CIK（人工关注）"
+    }
+  ]
+}
